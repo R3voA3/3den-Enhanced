@@ -8,8 +8,6 @@
         "editor.insertSpaces": true,
         "editor.detectIndentation": false,
         "files.autoSave": "onFocusChange",
-        "files.insertFinalNewline": true,
-        "files.trimFinalNewlines": true,
         "editor.renderFinalNewline": "dimmed",
         "files.associations": {
             "*.cpp": "arma-config",
