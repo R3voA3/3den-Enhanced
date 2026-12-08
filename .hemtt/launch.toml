@@ -21,8 +21,26 @@ workshop = [
 
 parameters = [
     "-limitFPS=60",
-    "-language=english"
+    "-language=English"
 ]
+
+# English
+# Czech
+# French
+# Spanish
+# Italian
+# Polish
+# Portuguese
+# Russian
+# German
+# Korean
+# Chinese
+# Chinesesimp
+# Turkish
+# Slovak
+# Hungarian
+# Ukrainian
+# Latin
 
 mission = "3denEnhanced.VR" # Mission to launch directly into the editor with
 executable = "arma3_x64"
