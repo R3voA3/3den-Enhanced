@@ -1,17 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="ENH">
     <Package name="Main">
+        <!-- Always A -->
         <Key ID="STR_ENH_BASE_CONTROLS_TITLE_A">
             <English>A</English>
+            <Czech>A</Czech>
             <French>A</French>
+            <Spanish>A</Spanish>
+            <Italian>A</Italian>
+            <Polish>A</Polish>
+            <Portuguese>A</Portuguese>
+            <Russian>A</Russian>
             <German>A</German>
+            <Korean>A</Korean>
+            <Chinese>A</Chinese>
+            <Chinesesimp>A</Chinesesimp>
+            <Turkish>A</Turkish>
+            <Slovak>A</Slovak>
+            <Hungarian>A</Hungarian>
             <Ukrainian>A</Ukrainian>
+            <Latin>A</Latin>
         </Key>
+        <!-- Always R -->
         <Key ID="STR_ENH_BASE_CONTROLS_TITLE_R">
             <English>R</English>
+            <Czech>R</Czech>
             <French>R</French>
+            <Spanish>R</Spanish>
+            <Italian>R</Italian>
+            <Polish>R</Polish>
+            <Portuguese>R</Portuguese>
+            <Russian>R</Russian>
             <German>R</German>
+            <Korean>R</Korean>
+            <Chinese>R</Chinese>
+            <Chinesesimp>R</Chinesesimp>
+            <Turkish>R</Turkish>
+            <Slovak>R</Slovak>
+            <Hungarian>R</Hungarian>
             <Ukrainian>R</Ukrainian>
+            <Latin>R</Latin>
         </Key>
         <Key ID="STR_ENH_BUTTON_PASTE_ARRAY_FROM_CLIPBOARD">
             <English>Paste a three dimensional array [x, y, z] from the clipboard content.</English>
@@ -5064,17 +5092,25 @@
             <Chinesesimp>调试选项</Chinesesimp>
             <Ukrainian>Налагодження</Ukrainian>
         </Key>
+        <!-- Always use English translation -->
         <Key ID="STR_ENH_MAIN_DESCRIPTIONEXT">
             <English>Description.ext</English>
+            <Czech>Description.ext</Czech>
             <French>Description.ext</French>
             <Spanish>Description.ext</Spanish>
             <Italian>Description.ext</Italian>
             <Polish>Description.ext</Polish>
+            <Portuguese>Description.ext</Portuguese>
             <Russian>Description.ext</Russian>
             <German>Description.ext</German>
+            <Korean>Description.ext</Korean>
             <Chinese>Description.ext</Chinese>
             <Chinesesimp>Description.ext</Chinesesimp>
+            <Turkish>Description.ext</Turkish>
+            <Slovak>Description.ext</Slovak>
+            <Hungarian>Description.ext</Hungarian>
             <Ukrainian>Description.ext</Ukrainian>
+            <Latin>Description.ext</Latin>
         </Key>
         <Key ID="STR_ENH_MAIN_DISABLEAI_AIMINGERROR_DISPLAYNAME">
             <English>Aiming Error</English>
@@ -10971,6 +11007,7 @@
             <Chinesesimp>是</Chinesesimp>
             <Ukrainian>Так</Ukrainian>
         </Key>
+        <!-- Always use English translation -->
         <Key ID="STR_ENH_MAIN_ZEUSADDONS_CFGPATCHES">
             <English>CfgPatches</English>
             <Czech>CfgPatches</Czech>
@@ -10978,11 +11015,17 @@
             <Spanish>CfgPatches</Spanish>
             <Italian>CfgPatches</Italian>
             <Polish>CfgPatches</Polish>
+            <Portuguese>CfgPatches</Portuguese>
             <Russian>CfgPatches</Russian>
             <German>CfgPatches</German>
+            <Korean>CfgPatches</Korean>
             <Chinese>CfgPatches</Chinese>
             <Chinesesimp>CfgPatches</Chinesesimp>
+            <Turkish>CfgPatches</Turkish>
+            <Slovak>CfgPatches</Slovak>
+            <Hungarian>CfgPatches</Hungarian>
             <Ukrainian>CfgPatches</Ukrainian>
+            <Latin>CfgPatches</Latin>
         </Key>
         <Key ID="STR_ENH_MAIN_ZEUSADDONS_CONTENT">
             <English>Content</English>

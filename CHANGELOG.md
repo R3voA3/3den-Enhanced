@@ -1,3 +1,7 @@
+# 8.8.5
+- Applied various fixed suggested by HEMTT 1.24
+- Updated various translations
+
 # 8.8.4
 ## ADDED
 - "Attach Object" custom connection
