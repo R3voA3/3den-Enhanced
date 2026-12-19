@@ -1,0 +1,10 @@
+name = "To-Do"
+severity = "Help"
+message = "Unresolved todo. Consider creating an issue on GitHub (https://github.com/R3voA3/3den-Enhanced/issues/new)."
+label = "To-Do"
+
+[sqf.file]
+patterns = ["(?i)//\\s*todo"]
+
+[config.file]
+patterns = ["(?i)//\\s*todo"]

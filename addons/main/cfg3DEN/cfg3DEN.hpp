@@ -106,7 +106,7 @@ class Cfg3DEN
         #include "\x\enh\addons\main\cfg3DEN\controls\sliderMulti120.hpp"
         #include "\x\enh\addons\main\cfg3DEN\controls\sliderMultiZero.hpp"
         #include "\x\enh\addons\main\cfg3DEN\controls\SPR.hpp"
-        #include "\x\enh\addons\main\cfg3DEN\controls\subCategoryNoHeader_Fixed.hpp"
+        #include "\x\enh\addons\main\cfg3DEN\controls\subCategoryNoHeader_fixed.hpp"
     };
     class Connections
     {
