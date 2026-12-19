@@ -1,3 +1,7 @@
+# 8.8.5
+## CHANGED
+- Added missing translations via AI and DeepL
+
 # 8.8.4
 ## ADDED
 - "Attach Object" custom connection
