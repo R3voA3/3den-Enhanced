@@ -1,3 +1,7 @@
+# 8.8.6
+## CHANGED
+- Fixed Group markers not working due to netID being identical for all groups on mission start
+
 # 8.8.5
 ## CHANGED
 - Added missing translations via AI and DeepL

@@ -21,7 +21,7 @@ workshop = [
 
 parameters = [
     "-limitFPS=60",
-    "-language=english"
+    "-language=English"
 ]
 
 mission = "3denEnhanced.VR" # Mission to launch directly into the editor with
@@ -75,6 +75,5 @@ parameters = [
 extends = "default"
 parameters = [
     "-server",
-    "-port=2302",
-    "-config=C:\\Users\\rober\\OneDrive\\Repositories\\3den-Enhanced\\.hemtt\\server.cfg"
+    "-port=2302"
 ]
