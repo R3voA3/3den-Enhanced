@@ -29,7 +29,7 @@ class ENH_GroupMarker
                 ];\
                 private _marker = createMarkerLocal\
                 [\
-                    format ['ENH_Group_Marker_%1', hashValue _this],\
+                    format ['ENH_Group_Marker_%1', hashValue systemTime],\
                     [0, 0]\
                 ];\
                 _markerText = _markerText call BIS_fnc_localize;\
@@ -88,7 +88,7 @@ class ENH_GroupMarker
                     ]\
                 ];\
             }";
-            defaultValue = "['', 'Default', '', true, true]";
+            defaultValue = "['', 'Default', groupID _this, true, true]";
         };
     };
 };
