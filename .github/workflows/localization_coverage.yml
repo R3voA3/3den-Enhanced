@@ -27,6 +27,8 @@ jobs:
         uses: arma-actions/hemtt@v1
         with:
           version: latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Authenticated API requests to avoid rate limits
 
       - name: Generate coverage report
         run: |
