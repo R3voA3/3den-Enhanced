@@ -1,4 +1,4 @@
-# 8.8.65
+# 8.8.6
 ## CHANGED
 - Fixed Group markers not working due to netID being identical for all groups on mission start
 
