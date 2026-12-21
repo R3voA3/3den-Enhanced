@@ -284,13 +284,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Removed unused menu strip entries from ESE
 
-## [8.1.1]
+## [8.1.1] - 2024-12-31
 
 ### Changed
 
 - Fixed config error when opening marker attributes
 
-## [8.1.0]
+## [8.1.0] - 2024-12-27
 
 ### Added
 
@@ -1248,6 +1248,7 @@ menu
 - Updated Spanish translation (Thanks to arv187)
 - Tweaked some functions
 - Several fixes for Single Player respawn
+
 ### Removed
 
 - Remove obsolete functions
@@ -1588,6 +1589,7 @@ menu
 ### Removed
 
 - Stay on Position attribute. It was not behaving as expected
+
 ### Known Issues
 
 - Event Code Attribute does not work on dedicated servers
@@ -1699,6 +1701,7 @@ menu
 - 3den Radio has got an incremental seach now
 - 3den Enhanced is now using the CBA versioning system (Only if CBA is used)
 - New functions viewer with incremental search, new design, tree view etc
+
 ### Changed
 
 - Log object info tool has been overhauled and uses display3denCopy now
@@ -1735,7 +1738,7 @@ menu
 - A few missing translations in the menu strip
 - Missing 3den Radio translation
 
-## [3.0.01]
+## [3.0.1]
 
 - Added new logo (Steam)
 
@@ -2061,14 +2064,14 @@ menu
 - Fixed the dynamic group attribute
 - A few new help links
 
-## [1.6 HOTFIX]
+## [1.6.1] - 2016-09-24
 
 ### Changed
 
 - Warning messages would not be displayed properly
 - Added missing server key
 
-## [1.6] - 2016-09-24
+## [1.6] - 2016-09-23
 
 ### Changed
 
@@ -2204,6 +2207,7 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
 - Flyby mission attribute
 - Added setMass attribute
 - Added advanced briefing att
+
 ## [1.4] - 2016-05-13
 
 ### Changed
