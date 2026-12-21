@@ -470,8 +470,6 @@ current session
 
 ## [7.8.2] - 2023-09-24
 
-### Added
-
 ### Changed
 
 - Fixed missing translation in Placement Tools UI
@@ -1556,8 +1554,6 @@ menu
 - Function used for the Location List was completely overhauled
 - Ambient Flyby attribute was overhauled, it can no be disabled by a missionNamespace variable, see tooltip
 
-### Removed
-
 ### Known Issues
 
 - Event Code Attribute does not work on dedicated servers
@@ -1961,8 +1957,6 @@ menu
 - All custom UIs are now using the same defines in order to make them consistent
 - Various translation tweaks
 
-### Removed
-
 ## [1.9] - 2017-05-25
 
 ### Added
@@ -1982,8 +1976,6 @@ menu
 - Briefing editor can now be securily be closed by pressing Ctrl + B or ESC
 - A new template can now be loaded by double clicking on the template list, preventing unwanted loading and overwriting
 - Improved code behind time multiplier control
-
-### Removed
 
 ## [1.8] - 2017-03-24
 
