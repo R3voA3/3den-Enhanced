@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Fixed Group markers not working due to netID being identical for all groups on mission start
+- Fixed Group markers not working due to netID being identical for all groups at mission start
 
 ## [8.8.5] - 2026-12-19
 
