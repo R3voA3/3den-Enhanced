@@ -23,6 +23,7 @@ private _display = uiNamespace getVariable ["ENH_Display_FunctionsViewer", displ
 private _configIndex = profileNamespace getVariable ["ENH_FunctionsViewer_ConfigIndex", 0];
 private _modeIndex = profileNamespace getVariable ["ENH_FunctionsViewer_ModeIndex", 0];
 private _showOtherFiles = profileNamespace getVariable ["ENH_FunctionsViewer_ShowOtherFiles", false];
+private _publicOnly = profileNamespace getVariable ["ENH_FunctionsViewer_PublicOnly", false];
 private _ctrlTV = CTRL(IDC_FUNCTIONSVIEWER_LIST);
 private _counter = 0;
 
@@ -73,9 +74,10 @@ else
             private _addons = [];
             private _categories = [];
             {
-                _x params ["_configStr", "_addon", "_category", "_fncShort", "_fncLong", "_path", "_preInit", "_preStart", "_postInit", "_recompile", "_logo"];
+                _x params ["_configStr", "_addon", "_category", "_fncShort", "_fncLong", "_path", "_preInit", "_preStart", "_postInit", "_recompile", "_public", "_logo"];
                 if (_configStr == (["configFile", "missionConfigFile", "campaignConfigFile"] select _configIndex)) then
                 {
+                    if (_publicOnly && !_public) exitWith {};
                     if (_addonOld isEqualTo []) then {_addonOld = _addon};
                     if (_addon in _addons) then
                     {
@@ -127,10 +129,11 @@ else
             private _categoryOld = [];
             private _categoryIndex = [];
             {
-                _x params ["_configStr", "", "_category", "_fncShort", "_fncLong", "_path", "_preInit", "_preStart", "_postInit", "_recompile", "_logo"];
+                _x params ["_configStr", "", "_category", "_fncShort", "_fncLong", "_path", "_preInit", "_preStart", "_postInit", "_recompile", "_public", "_logo"];
 
                 if (_configStr == (["configFile", "missionConfigFile", "campaignConfigFile"] select _configIndex)) then
                 {
+                    if (_publicOnly && !_public) exitWith {};
                     if (_categoryOld isEqualTo []) then {_categoryOld = _category};
                     if (_category in _categories) then
                     {
@@ -157,9 +160,10 @@ else
         case 2:
         {
             {
-                _x params ["_configStr", "", "", "_fncShort", "_fncLong", "_path", "_preInit", "_preStart", "_postInit", "_recompile", "_logo"];
+                _x params ["_configStr", "", "", "_fncShort", "_fncLong", "_path", "_preInit", "_preStart", "_postInit", "_recompile", "_public", "_logo"];
                 if (_configStr == (["configFile", "missionConfigFile", "campaignConfigFile"] select _configIndex)) then
                 {
+                    if (_publicOnly && !_public) exitWith {};
                     private _fncIndex = _ctrlTV tvAdd [[], _fncShort];
                     _ctrlTV tvSetPictureRight [[_fncIndex], _logo];
                     _ctrlTV tvSetTooltip [[_fncIndex], format ["PreInit:%1 PreStart:%2 PostInit:%3 Recompile:%4", _preInit, _preStart, _postInit, _recompile]];// Do not localize
