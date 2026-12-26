@@ -1,7 +1,7 @@
 class ENH_CfgMusic: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_cfgMusic_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_cfgMusic_onAttributeSave";
+    attributeSave = "call ENH_fnc_cfgMusic_onAttributeSave";
     h = QUOTE(12 * CTRL_DEFAULT_H + 10 * pixelH);
     class Controls: Controls
     {

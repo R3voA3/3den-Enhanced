@@ -1,7 +1,7 @@
 class ENH_MarkerShape: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_markerShape_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_markerShape_onAttributeSave";
+    attributeSave = "call ENH_fnc_markerShape_onAttributeSave";
     h = QUOTE(8 * CTRL_DEFAULT_H + 5 * pixelH);
     class Controls: Controls
     {
@@ -40,7 +40,7 @@ class ENH_MarkerShape: Title
                 "$STR_ENH_MAIN_MARKER_SHAPE_DECAGON"
             };
             style = QUOTE(ST_CENTER + ST_PICTURE + ST_KEEP_ASPECT_RATIO);
-            onLoad = "_this call ENH_fnc_markerShape_onAttributeLoad";
+            onLoad = "call ENH_fnc_markerShape_onAttributeLoad";
         };
     };
 };

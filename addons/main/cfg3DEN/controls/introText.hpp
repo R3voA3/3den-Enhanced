@@ -1,7 +1,7 @@
 class ENH_IntroText: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_introText_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_introText_onAttributeSave";
+    attributeSave = "call ENH_fnc_introText_onAttributeSave";
     h = QUOTE(10 * CTRL_DEFAULT_H + 30 * pixelH);
     class Controls: Controls
     {

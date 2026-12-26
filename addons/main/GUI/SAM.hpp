@@ -1,7 +1,7 @@
 class ENH_SAM
 {
     idd = IDD_SAM;
-    onLoad = "_this call ENH_fnc_SAM";
+    onLoad = "call ENH_fnc_SAM";
     class ControlsBackground
     {
         DISABLE_BACKGROUND

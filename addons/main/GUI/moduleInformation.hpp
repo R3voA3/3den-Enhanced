@@ -1,7 +1,7 @@
 class ENH_ModuleInformation
 {
     idd = IDD_MODULEINFORMATION;
-    onLoad = "_this call ENH_fnc_MI_onLoad";
+    onLoad = "call ENH_fnc_MI_onLoad";
     class ControlsBackground
     {
         DISABLE_BACKGROUND

@@ -3,7 +3,7 @@
 class ENH_FunctionsViewer
 {
     idd = IDD_FUNCTIONSVIEWER;
-    onLoad = "_this call ENH_fnc_functionsViewer_onLoad";
+    onLoad = "call ENH_fnc_functionsViewer_onLoad";
     class ControlsBackground
     {
         class Header: ctrlStaticTitle
@@ -77,7 +77,7 @@ class ENH_FunctionsViewer
                 {
                     text = "$STR_USRACT_CURATOR_COLLAPSE_PARENT";
                     shortcuts[] = {INPUT_CTRL_OFFSET + DIK_B};
-                    action = "_this call ENH_fnc_functionsViewer_togglePanel";
+                    action = "call ENH_fnc_functionsViewer_togglePanel";
                     picture = "\a3\ui_f_orange\data\igui\rscingameui\elevationarrow_ca.paa";
                 };
                 class CollapseAll
@@ -113,7 +113,7 @@ class ENH_FunctionsViewer
                 {
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_COPYFUNCTION_TEXT";
                     shortcuts[] = {INPUT_CTRL_OFFSET + DIK_C};
-                    action = "_this call ENH_fnc_functionsViewer_copy";
+                    action = "call ENH_fnc_functionsViewer_copy";
                 };
                 class LegacyFunctionsViewer
                 {
@@ -255,7 +255,7 @@ class ENH_FunctionsViewer
             y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
             w = QUOTE(40 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onKeyUp = "_this call ENH_fnc_functionsViewer_searchKey";
+            onKeyUp = "call ENH_fnc_functionsViewer_searchKey";
         };
         class SearchText: ctrlStatic
         {

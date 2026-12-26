@@ -1,7 +1,7 @@
 class ENH_AttributeSearch
 {
     idd = IDD_ATTRIBUTESEARCH;
-    onLoad = "_this call ENH_fnc_attributeSearch_onLoad";
+    onLoad = "call ENH_fnc_attributeSearch_onLoad";
     class ControlsBackground
     {
         DISABLE_BACKGROUND

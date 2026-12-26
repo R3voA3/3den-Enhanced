@@ -1,7 +1,7 @@
 class ENH_VariableViewer
 {
     idd = IDD_VARIABLEVIEWER;
-    onLoad = "_this call ENH_fnc_variableViewer_onLoad";
+    onLoad = "call ENH_fnc_variableViewer_onLoad";
     class ControlsBackground
     {
         DISABLE_BACKGROUND

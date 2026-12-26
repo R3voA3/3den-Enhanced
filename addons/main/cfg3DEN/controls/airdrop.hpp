@@ -1,7 +1,7 @@
 class ENH_Airdrop: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_airdrop_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_airdrop_onAttributeSave";
+    attributeSave = "call ENH_fnc_airdrop_onAttributeSave";
     h = QUOTE(11 * CTRL_DEFAULT_H + 35 * pixelH);
     class Controls: Controls
     {

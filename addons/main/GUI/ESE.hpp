@@ -280,7 +280,7 @@ class ENH_ESE
                 {
                     text = "$STR_A3_CFGEDITORSUBCATEGORIES_EDSUBCAT_ASSAULTRIFLES0";
                     picture = "\x\enh\addons\main\data\weapons\assaultRifle_ca.paa";
-                    action = "_this call ENH_fnc_ESE_changeFilter";
+                    action = "call ENH_fnc_ESE_changeFilter";
                     data = "AssaultRifle";
                 };
                 class MGs: ARs
@@ -451,7 +451,7 @@ class ENH_ESE
             y = QUOTE(WINDOW_TOPAbs + WINDOW_HAbs - 3 * CTRL_DEFAULT_H - GRID_H);
             w = QUOTE(5 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onLBSelChanged = "_this call ENH_fnc_ESE_onModFilterChanged";
+            onLBSelChanged = "call ENH_fnc_ESE_onModFilterChanged";
         };
         class Search: ctrlEdit
         {
@@ -460,7 +460,7 @@ class ENH_ESE
             y = QUOTE(WINDOW_TOPAbs + WINDOW_HAbs - 3 * CTRL_DEFAULT_H - GRID_H);
             w = QUOTE(40 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onKeyUp = "_this call ENH_fnc_ESE_search";
+            onKeyUp = "call ENH_fnc_ESE_search";
         };
         class ButtonSearch: ctrlButtonSearch
         {
@@ -469,7 +469,7 @@ class ENH_ESE
             y = QUOTE(WINDOW_TOPAbs + WINDOW_HAbs - 3 * CTRL_DEFAULT_H - GRID_H);
             w = QUOTE(5 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onButtonClick = "_this call ENH_fnc_ESE_resetSearch";
+            onButtonClick = "call ENH_fnc_ESE_resetSearch";
         };
         class Save: ctrlButton
         {
