@@ -116,7 +116,7 @@ switch _mode do
             params ["_display"];
             private _displayTemplateData = _display createDisplay "ENH_TemplateData";
 
-            waitUntil {isNull _displayTemplateData};
+            waitUntil [{isNull _displayTemplateData}, NO_TIMEOUT, SMALL_DELAY];
 
             private _title = uiNamespace getVariable ["ENH_TitleValue", ""];
             private _description = uiNamespace getVariable ["ENH_DescriptionValue", ""];

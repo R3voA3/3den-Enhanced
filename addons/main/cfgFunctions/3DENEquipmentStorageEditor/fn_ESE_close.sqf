@@ -31,7 +31,7 @@ if (_currentValue isNotEqualTo _setValue) then
             {
                 spawn
                 {
-                    waitUntil [{!isNull DISPLAY_ESE}, -1, 0.01];
+                    waitUntil [{!isNull DISPLAY_ESE}, NO_TIMEOUT, SMALL_DELAY];
                     DISPLAY_ESE closeDisplay 1
                 }
             }

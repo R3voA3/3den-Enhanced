@@ -90,7 +90,7 @@ ENH_fnc_selectionFilter_editAttributes =
 
     // Close display first, otherwise Arma 3 will crash
     (ctrlParent _ctrlButton) closeDisplay 0;
-    waitUntil [{isNull ctrlParent _ctrlButton}, -1, 0.01];
+    waitUntil [{isNull ctrlParent _ctrlButton}, NO_TIMEOUT, SMALL_DELAY];
 
     // Open attributes
     do3DENAction "OpenAttributes";

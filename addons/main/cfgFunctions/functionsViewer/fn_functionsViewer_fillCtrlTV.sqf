@@ -186,7 +186,7 @@ if (_previousSearchText != "") then
     // Small delay, otherwise tree view is not updated properly
     [_ctrlSearch, _previousSearchText] spawn
     {
-        sleep 0.01;
+        sleep SMALL_DELAY;
         _this#0 ctrlSetText _this#1;
     };
 };

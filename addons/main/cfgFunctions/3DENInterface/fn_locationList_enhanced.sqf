@@ -38,7 +38,7 @@ switch _mode do
             };
         }];
 
-        waitUntil [{isNull _displayInputName}, -1, 0.01];
+        waitUntil [{isNull _displayInputName}, NO_TIMEOUT, SMALL_DELAY];
 
         if (ENH_LocationsList_AddNew_Name == "") exitWith {};
 

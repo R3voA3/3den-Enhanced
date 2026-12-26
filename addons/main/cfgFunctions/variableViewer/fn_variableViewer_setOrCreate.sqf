@@ -36,7 +36,7 @@ if (_varValue isEqualTo "") exitWith {false};
 
 _display call ENH_fnc_variableViewer_messageConfirm;
 
-waitUntil {!isNil "ENH_VariableViewer_Modify_Confirmed"};
+waitUntil [{!isNil "ENH_VariableViewer_Modify_Confirmed"}, NO_TIMEOUT, SMALL_DELAY];
 
 private _namespace = call ENH_fnc_variableViewer_getNamespace;
 private _valueTypeNew = call compile _varValue;

@@ -24,7 +24,7 @@ switch _mode do
         {
             private _displayTemplateData = (uiNamespace getVariable "ENH_Display_ESE") createDisplay "ENH_TemplateData";
 
-            waitUntil [{isNull _displayTemplateData}, -1, 0.01];
+            waitUntil [{isNull _displayTemplateData}, NO_TIMEOUT, SMALL_DELAY];
 
             private _title = uiNamespace getVariable ["ENH_TitleValue", ""];
             private _description = uiNamespace getVariable ["ENH_DescriptionValue", ""];
