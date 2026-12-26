@@ -1,18 +1,33 @@
-# 8.8.6
-## CHANGED
-- Fixed Group markers not working due to netID being identical for all groups on mission start
+# Changelog
 
-# 8.8.5
-## CHANGED
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [8.8.6] - 2026-12-20
+
+### Changed
+
+- Fixed Group markers not working due to netID being identical for all groups at mission start
+
+## [8.8.5] - 2026-12-19
+
+### Changed
+
 - Added missing translations via AI and DeepL
 
-# 8.8.4
-## ADDED
+## [8.8.4] - 2026-11-28
+
+### Added
+
 - "Attach Object" custom connection
 - "Attach Marker" custom connection
 - Ukrainian translation by smitt14ua
 
-## CHANGED
+### Changed
+
 - Fixed various wrong translations, thanks to smitt14ua
 - The search field in the Equipment Storage editor now also supports searching by class name (#537)
     - Use "class " prefix to match filter against the item class name
@@ -24,27 +39,35 @@
     - If the vehicle gets destroyed or the unit is no longer in it, the text is adjusted accordingly
     - Code now runs unscheduled every 5 frames, configureable via ENH_GroupMarker_FrameInterval
 
-# 8.8.3
-## CHANGED
+## [8.8.3] - 2026-10-26
+
+### Changed
+
 - minor optimizations
 - fixed "Delete Crew" function not working
 
-# 8.8.2
-## CHANGED
+## [8.8.2] - 2026-09-13
+
+### Changed
+
 - Re-added legacy Garrison tool
 - Legacy Garrison tool
     - Fixed wrong building count in UI
     - Area trigger is now removed reliably when UI is closed or a new trigger is created
 
-# 8.8.1
-## CHANGED
+## [8.8.1] - 2026-09-09
+
+### Changed
+
 - Default Layer attribute had no default value defined causing layers to get mangled
 - Hints were not showing in preview even though debug info was empty
 - Debug Options are now using a custom control to display the information instead of a hint
 - Fixed fn_EH_onEditableEntityAdded triggering on mission load
 
-# 8.8.0
-## ADDED
+## [8.8.0] - 2026-08-22
+
+### Added
+
 - Hold Action now supports radius
 - Save Loadout Attribute
     - Ability to restore loadout the player died with
@@ -58,7 +81,8 @@
 - Disable AI feature flags "HEARING", "COMMAND" and "FIREWEAPON"
 - Larger multi edit boxes for comments and scenario attributes
 
-## CHANGED
+### Changed
+
 - Advanced Equipment Editor
     - Re-added hidden items
     - Improved various functions
@@ -113,19 +137,25 @@
 - Adjusted control order in multi row edit boxes
 - Improved function to log entity information
 
-## REMOVED
+### Removed
+
 - Removed legacy garrison feature. Garrison2 feature (Shortcut: G) was added earlier.
 
-# 8.7.1
-## ADDED
+## [8.7.1] - 2025-07-23
+
+### Added
+
 - Added fn_iterTree.sqf (internal use only)
 - CTRL + ALT + SPACE opens 3DEN Command Palette now, in addition to ALT + SPACE
 
-## FIXED
+### Fixed
+
 - Config popup error when filling the mod filter in Eden Editor
 
-# 8.7.0
-## ADDED
+## [8.7.0] - 2025-07-22
+
+### Added
+
 - **3DEN Command Palette**
     - Access almost all Eden Editor commands
     - Add custom commands
@@ -134,7 +164,8 @@
 - Added a setting to adjust attribute title width if it's too long. Enabled by default. Disabled it in Preferences -> Interface
 - Added a search to the hold action icon picker
 
-## CHANGED
+### Changed
+
 - Asset Browser's mod filter no longer shows mods that don't add assets
 - Fixed links to Steam and GitHub would not work when accessed through the menu strip
 - Fixed missing translation for the Stance attribute in the preferences
@@ -148,33 +179,43 @@
 - Search button in the favorites tab had no functionality
 - Updated French translation by Alfred-Neuman
 
-## REMOVED
+### Removed
+
 - Shortcuts UI in favour of the 3DEN Command Palette (shortcuts can be viewed there too)
 
-# 8.6.2
-## CHANGED
+## [8.6.2] - 2025-06-24
+
+### Changed
+
 - When marker preview setting is changed in preferences, changes are applied immediately now
 - Custom Marker Color and Shape preview was overhauled. Instead of modifying the marker, a small icon will now appear next to the tooltip on hover
 
-# 8.6.1
-## CHANGED
+## [8.6.1] - 2025-06-19
+
+### Changed
+
 - Fixed CBA Addon options and ACE Arsenal not working in Eden Editor due to a function returning true at the wrong place
 - Renamed variable name of new "Show Marker Color and Shape" attribute (You need to update your setting if you changed it)
 
-# 8.6.0
-## ADDED
+## [8.6.0] - 2025-06-19
+
+### Added
+
 - Custom marker color attribute
 - Custom marker shape attribute
     - By default, custom marker shapes and colors are displayed when hovering over them, this can be disabled in the Preferences -> Interface
     - Note that custom shapes are not available for markers of type ICON
 
-# 8.5.0
-## ADDED
+## [8.5.0] - 2025-06-15
+
+### Added
+
 - Custom icons for the hold action attribute can now be defined in the Editor preferences -> Misc.
 - Icon picker to the hold action attribute  #435
 - ENH_fnc_iconPicker, a simple Icon Picker
 
-## CHANGED
+### Changed
+
 - Fixed delete crew tool would not work on UAVs/UAV Turrets (Thanks hypoxia125) #433
 - Fixed that unit traits and attributes would conflict with ACE (Thanks Nomas-X for the detailed issue) #436
 - Fixed tooltips for the input list attribute control were swapped
@@ -182,8 +223,10 @@
 - Fixed that AI attributes would have no effect when an entity is transferred to a headless client (Thanks KJW)
 - Minor script optimizations and formatting improvements
 
-# 8.4.0
-## ADDED
+## [8.4.0] - 2025-05-04
+
+### Added
+
 - Added localization for garrison combo entries
 - New Garrison tool
     - Garrison any building by simply dragging all selected entities onto it after pressing the "G" key
@@ -197,17 +240,21 @@
         - Automatic grouping into layers
         - Automatic grouping (Currently broken in A3)
 
-## CHANGED
+### Changed
+
 - French translation update by Alfred-Neuman
 - Fixed drawing of building positions wouldn't work
 
-# 8.3.0
-## ADDED
+## [8.3.0] - 2025-04-08
+
+### Added
+
 - The "Editable Objects (Zeus)" has been expanded. You can now either add only pre-placed objects to Zeus or include all objects continuously.
 - ENH_fnc_initSearchControls to easily set up a search with an image button and an edit box as used everywhere in Eden Editor
 - Function to parse array3 from clipboard
 
-## CHANGED
+### Changed
+
 - Replaced mission sqm blacklist attribute with a scenario specific checkbox (General -> Misc.). If multiple people are working on the same scenario not everyone has to specifically set the blacklist
 - Fixed CBA macro file would create a dependency and crash the game when trying to preprocess certain files
 - Moved open ACE Arsenal code to unscheduled execution to fix an issue with shift being detected and adding always 5 items in ACE Arsenal (Thanks Komodo for the report)
@@ -227,19 +274,26 @@
 - Fixed that the first control in the advanced damage attribute would overlap the description
 - Fixed event handler from casualties attribute would not get removed properly, sometimes executing the mission ending multiple times
 
-# 8.2.0
-## ADDED
+## [8.2.0]
+
+### Added
+
 - The ability to make hold actions persistent
 
-## CHANGED
+### Changed
+
 - Removed unused menu strip entries from ESE
 
-# 8.1.1
-## CHANGED
+## [8.1.1] - 2024-12-31
+
+### Changed
+
 - Fixed config error when opening marker attributes
 
-# 8.1.0
-## ADDED
+## [8.1.0] - 2024-12-27
+
+### Added
+
 - Attribute can now be disabled by adding additional optional pbo files to the main folder ([Documentation](https://github.com/R3voA3/3den-Enhanced/wiki/Removing-Attributes))
 
 - Shortcut to open ACE Arsenal if ACE is loaded (CTRL + SHIFT + L)
@@ -251,24 +305,31 @@
     - Added collapse and expand tree control buttons
     - Added button to open https://ui.perfetto.dev/ in default browser (Profiling.exe only)
 
-## CHANGED
+### Changed
+
 - Minimap is now hidden when arsenal is opened
 
-# 8.0.2
-## CHANGED
+## [8.0.2]
+
+### Changed
+
 - Allow Unit Traits To Be Set To 0
     - Adds new control "ENH_SliderMultiZero"
 
-# 8.0.1
-## CHANGED
+## [8.0.1] - 2024-11-09
+
+### Changed
+
 - Name Objects UI
     - Unable to set variable names
     - Added support for Layer naming
     - Added last used index is now saved
     - Code optimization
 
-# 8.0.0
-## ADDED
+## [8.0.0] - 2024-10-12
+
+### Added
+
 - Added support for script files for all 3DEN event handlers. See [the documentation](https://github.com/R3voA3/3den-Enhanced/wiki/Event-Scripts)
 - Added object event handler attributes
 - Added group event handler attributes
@@ -280,7 +341,8 @@
 - Added fuel consumption coef. attribute
 - Added InputList attribute control
 
-## CHANGED
+### Changed
+
 - Optimizations
     - 3den Enhanced is now build with HEMTT
     - Fixed various config and macro issues
@@ -337,7 +399,8 @@
     - Changed shortcut for Placement Tools from CTRL + L to CTRL + ALT + L (CBA compatibility)
     - SPR attribute controls are now enabled/disabled depending on ruleset
 
-## REMOVED
+### Removed
+
 - Removed Enable Minimap Attribute, it was merged with the Minimap Size attribute
 - Customization via userconfig
 - WIP scripts and UIs
@@ -346,54 +409,69 @@
 - Menustrip customization
 - ENH_init3DENMissionPreview.sqf is no longer supported. Use ENH_onMissionPreview.sqf instead!
 
-# 7.8.8
-## CHANGED
+## [7.8.8] - 2023-12-29
+
+### Changed
+
 - Tweaked Dynamic Simulation debug mode
 - Minimap is disabled by default. Enable it via the Preferences (CTRL + K)
 
-# 7.8.7
-## CHANGED
+## [7.8.7] - 2023-12-27
+
+### Changed
+
 - Tweaked Dynamic Simulation debug mode
 - Minimap is disabled by default. Enable it via the Preferences (CTRL + K)
 
-# 7.8.6
-## ADDED
+## [7.8.6] - 2023-12-27
+
+### Added
+
 - Added a Minimap to Eden Editor. Can be disabled in the Editor preferences
 - Backup of mission.sqm now supports custom path outside of mission folder (Thanks to klausman)
 - Added tool to show area markers in 3D space via triggers to the menu strip
 
-## CHANGED
+### Changed
+
 - Fixed SPR attribute would be saved to mission.sqm even though it was not enabled to begin with
 - Fixed Dynamic Skill attribute would be saved to mission.sqm even though it was not enabled to begin with
 - Dynamic Simulation debug option has been improved in various ways
 
-# 7.8.5
-## CHANGED
+## [7.8.5] - 2023-10-27
+
+### Changed
+
 - Fixed entity counter
 
-# 7.8.4
-## CHANGED
+## [7.8.4] - 2023-10-26
+
+### Changed
+
 - Move tools from root of context menu into a subfolder so that the context menu is even on very small screen fully accessable
 - Improved display3DENPublishMissionSelectImage
 - Turned version info into a button so it won't overlap on small screens. Clicking the button will show more information about
 current session
 
-# 7.8.3
-## CHANGED
+## [7.8.3] - 2023-10-09
+
+### Changed
+
 - Mission Backup attribute will now create backup files in mission root in a folder called ".enh_mission_sqm_backups". Existing backups will not be moved!
 - Increased 3DEN Radio UI height
 - Fixed Entity Counter positioning
 - Header and Close button in Placement Tools UI are now static
 
-## REMOVED
+### Removed
+
 - Batch Replace
 - Action Creator
 - Steam Description Generator
 - Create Object Tool
 
-# 7.8.2
-## ADDED
-## CHANGED
+## [7.8.2] - 2023-09-24
+
+### Changed
+
 - Fixed missing translation in Placement Tools UI
 - Fixed description of Advanced Damage attribute would be cut off
 - Updated Placement Tools functions
@@ -408,7 +486,8 @@ current session
 - Tweaked Inventory Manager Error messaged on opening
 - Session Timer control was changed to an icon. Tooltip shows session time
 
-# 7.8.1
+## [7.8.1] - 2023-09-18
+
 # ADDED
 
 # CHANGED
@@ -416,8 +495,10 @@ current session
 - Fixed RPT errors
 - Fixed Move to Layer UI not working
 
-# 7.8.0
-## CHANGED
+## [7.8.0] - 2023-09-16
+
+### Changed
+
 - Increased the size of EditMulti5 to be as big as EditCodeMulti5
 - Variable Viewer has its background disabled again
 - Added preview to Face and Unit Insignia attributes
@@ -443,14 +524,17 @@ current session
 - Improved Texture Finder UI
 - Removed flickering when texture preview is updated
 
-# 7.7.9
-## ADDED
+## [7.7.9] - 2023-09-12
+
+### Added
+
 - Variable to freed hostage that holds the player object of who freed it _hostage getVariable ["ENH_WasFreedBy", objNull]; #263
 - New marker attributes Hide on Start and Conditional Show (thanks to hypoxia125)
 - Variable Viewer now also lists logics/modules
 - **Added an editor setting to enable auto backup of mission.sqm every time the scenario is saved/autosaved. Please report any issues with it ASAP**
 
-## CHANGED
+### Changed
+
 - Code for allowSprint attribute
 - Stay on Position attribute is now again enabled for MP
 - Code for marker draw priority
@@ -476,18 +560,22 @@ current session
 - Mod is now 100% translated in Chinese and Chinese Simplefied
 - Variable Viewer has been rewritten
 
-## REMOVED
+### Removed
+
 - Menu strip entry of WIP feature
 - Unused file
 ---
 # HAPPY 10TH ANNIVERSARY ARMA 3
 ---
 
-# 7.7.8
-## ADDED
+## [7.7.8] - 2023-07-16
+
+### Added
+
 - Shortcut ALT+O now opens the scenario folder
 
-## CHANGED
+### Changed
+
 - Fixed link to changelog
 - Fixed missing translation in menu strip
 - Texture Finder is now creating a loading
@@ -497,8 +585,10 @@ current session
 - Added sqfc support where possible
 - Entity counter is no longer shown on very small screen with large UI size
 
-# 7.7.7
-## CHANGED
+## [7.7.7] - 2023-06-04
+
+### Changed
+
 - updated Spanish translation thanks to regiregi22
 - tweaked statusbar
 - added support for "ENH_init3DENMissionPreview.sqf" event script. Place this script in your folder and it will automatically be executed on mission preview
@@ -511,8 +601,10 @@ current session
     - Increased UI size
     - Increase texture count from ~10k to around ~47k in vanilla
 
-# 7.7.6
-## CHANGED
+## [7.7.6] - 2023-05-21
+
+### Changed
+
 - Vehicle Inventory Manager overhaul
     - Renamed to Equipment Storage Editor (to give it a similar name as the vanilla attribute)
     - Increased UI size
@@ -528,27 +620,35 @@ current session
 - Save Loadout attribute: Removed debugging, code cleanup
 - added missing file to GUI Export
 
-## REMOVED
+### Removed
+
 - removed workaround to mute notification as
 the volume can now be changed in the options
 menu
 - Extraction UI as there are compositions which do exactly that
 
-# 7.7.5
-## CHANGED
+## [7.7.5] - 2023-05-20
+
+### Changed
+
 - Fixed ugly preview image for favorites list
 
-# 7.7.4.1
-## CHANGED
+## [7.7.4.1]
+
+### Changed
+
 - Camera direction in statusbar now always has three digits
 - Removed obsolete Location list function call
 - Fixed incorrect version number
 
-# 7.7.4
-## ADDED
+## [7.7.4]
+
+### Added
+
 - Status bar now shows the camera direction
 
-## CHANGED
+### Changed
+
 - Shortcuts UI is now larger
 - Added missing footer control to Shortcuts UI
 - Changed width of distance gauge in status bar
@@ -560,11 +660,14 @@ menu
 - Updated Polish translation, thanks to genjonakasone
 - The scenario UI (Load/Save) is now using almost the full screen width to make sure folks with a complex folder structure can still navigate through it
 
-## REMOVED
+### Removed
+
 - Removed 3DEN Cam Positions UI
 
-# 7.7.3
-## ADDED
+## [7.7.3]
+
+### Added
+
 - Dynamic Simulation Debug Mode now also works for objects
 - CTRL + SPACE added as shortcut to snap entities to surface
 - Added Select all Layers button to the left panel
@@ -577,30 +680,41 @@ menu
     - Works now with 1 (trigger, markers) and 3 (object, system) dimensional attributes
     - Preserves orientation around X and Y
 
-# 7.7.2
-## ADDED
+## [7.7.2] - 2023-02-02
+
+### Added
+
 - Names of entries in the Asset Browser are now also shown as tooltip top prevent them from being cut off (Variable Names wouldn't be visible in some cases)
 
-## CHANGED
+### Changed
+
 - Dynamic Simulation Debug mode now shows activation distance for all units that can trigger dynamic simulation
 - Dynamic Simulation Debug mode now also shows number of units and vehicles that can trigger dynamic simulation
 - Trigger areas and trigger statements are now drawn on the map
 
-# 7.7.1
-## CHANGED
+## [7.7.1] - 2023-01-03
+
+### Changed
+
 - Remove markerName attribute from Search Attributes GUI
 - Fixed twitching of units that get killed during Ambient Animation
 
-# 7.7.0
-## CHANGED
+## [7.7.0] - 2022-12-31
+
+### Changed
+
 - The Move Here context menu entry will now also center the map (if it's open) on the selected position
 
-# 7.6.9
-## CHANGED
+## [7.6.9] - 2022-11-28
+
+### Changed
+
 - Muted incredible loud notification sounds until fixed by BI. This can be disabled via userconfig
 
-# 7.6.8
-## CHANGED
+## [7.6.8] - 2022-11-20
+
+### Changed
+
 - Edit Attributes button in Search Attributes UI (SAUI) was sometimes not initialised correctly
 - Entities in the SAUI are now better displayed
 - Fixed script error when selecting groups in the SAUI
@@ -615,120 +729,167 @@ menu
 - Texture Finder UI can no longer be moved (dragged)
 - Image Preview in Texture Finder UI is not properly positioned
 
-## REMOVED
+### Removed
+
 - Removed Recompile Functions menu strip entry
 - Obsolete configs and functions
 - Config Viewer customisation due to incompatibility with other mods that modify it
 
-# 7.6.7
-## ADDED
+## [7.6.7] - 2022-11-14
+
+### Added
+
 - Added a tool to find all entities with code attributes such as onActivation, waypoint condition (own attributes can be added, see function header ENH_fnc_attributeSearch_onLoad)
 
-# 7.6.6
-## CHANGED
+## [7.6.6] - 2022-11-09
+
+### Changed
+
 - Fixed Group Attribute code being exported sqf even though it was disabled (Thanks Expunged)
 
-# 7.6.5
-## CHANGED
+## [7.6.5] - 2022-11-01
+
+### Changed
+
 - Removed init msg for Debug Options
 - Improved Debug Options code
 
-# 7.6.4
-## CHANGED
+## [7.6.4] - 2022-10-30
+
+### Changed
+
 - Fixed typo in translation
 - Remove unused files
 - Fixed script error in Show Groups debug option script
 
-# 7.6.3
-## CHANGED
+## [7.6.3] - 2022-10-02
+
+### Changed
+
 - Fixed missing semicolon (thanks to kju)
 - removed duplicated entries in stringtable (thanks to kju)
 
-# 7.6.2
-## ADDED
+## [7.6.2] - 2022-09-24
+
+### Added
+
 - Added Selection Manager. Accessible through the context menu -> select.
 
-# 7.6.1
-## ADDED
+## [7.6.1] - 2022-09-09
+
+### Added
+
 - Added tool to quickly toggle local object attribute
 
-## CHANGED
+### Changed
+
 - Simplified menu strip
 - Removed vanilla UI tools because of scripting errors inside the GUIs
 
-# 7.6
-## CHANGED
+## [7.6] - 2022-08-28
+
+### Changed
+
 - Draw units and waypoints debug option was updated and merged into on option
 - Log active script does now open a dialog for direct copy for easier access
 - Object scaling should now work again in SP
 - Measure distance tool was updated
 
-# 7.5.1
-## CHANGED
+## [7.5.1] - 2022-07-10
+
+### Changed
+
 - Disabled Set Object Scale attribute in multiplayer
 
-# 7.5
-## CHANGED
+## [7.5] - 2022-07-10
+
+### Changed
+
 - Improved locality handling of several object attributes
 - Enable Gun Lights attribute now check if the slot of the gun light is already filled. This allows units to use modded gun light attachments.
 
-# 7.4
-## CHANGED
+## [7.4] - 2022-07-09
+
+### Changed
+
 - Small tweak to Export GUI defines UI
 - Hopefully fixed objectScale not working in MP
 
-# 7.3
-## CHANGED
+## [7.3] - 2022-06-21
+
+### Changed
+
 - Updated Create Object UI
 - Updated Camera Position UI
 
-# 7.2
-## CHANGED
+## [7.2] - 2022-06-19
+
+### Changed
+
 - Updated batch replace UI
 
-# 7.1
-## CHANGED
+## [7.1] - 2022-06-19
+
+### Changed
+
 - Fixed that Debug Options wouldn't get initialized
 - Fixed missing ; in Move to Layer UI
 
-# 7.0
-## CHANGED
+## [7.0] - 2022-06-18
+
+### Changed
+
 - Debug Options now work in Eden Multiplayer hosted
 - Fixed a bug with recompiling functions in functions viewer
 - Move to Layer UI now uses tree view with search
 - Move to Layer UI size increased
 
-# 6.9
-## ADDED
+## [6.9] - 2022-05-26
+
+### Added
+
 - The ability to move entities into layers from the context menu
 
-## CHANGED
+### Changed
+
 - Increased initial delay for object scaling. Attempt to fix issue in MP
 
-# 6.8
-## CHANGED
+## [6.8] - 2022-02-02
+
+### Changed
+
 - Fixed that terrain quality would reset itself
 
-# 6.7
-## CHANGED
+## [6.7] - 2021-12-29
+
+### Changed
+
 - Optimizations in regards to setPos vs setPos*
 - Fixed bug with feature type attribute (Thanks to IllidanS4)
 
-# 6.6
-## CHANGED
+## [6.6] - 2021-11-28
+
+### Changed
+
 - Updated Spanish translation. Thanks to arv187!
 - Fixed wrong control size in Texture Viewer GUI
 
-# 6.5
-## CHANGED
+## [6.5] - 2021-10-22
+
+### Changed
+
 - Updated Chinese translation thanks to mihuan-0
 
-# 6.4.1
-## CHANGED
+## [6.4.1] - 2021-10-13
+
+### Changed
+
 - Fixed a script error with ESE if ACE was used
 
-# 6.4
-## CHANGED
+## [6.4] - 2021-10-13
+
+### Changed
+
 - Fixed missing ; in display3DEN
 - Fixed ENH_AllowSprint being available for non Brain objects
 - It's no longer possible to use the search in the Texture viewer before the list is fully filled
@@ -738,8 +899,10 @@ menu
 - Improved the Texture Viewer UI by adding better feedback to indicate when loading is done
 - Some other visual tweaks to the Texture Viewer
 
-# 6.2
-## ADDED
+## [6.2] - 2021-10-05
+
+### Added
+
 - A simple GUI to create Eden Entities that are not present in the Asset Browser e.g. (scope = 0)
 - Readded object scaling for objects without simulation
 - Alignment tools
@@ -749,7 +912,8 @@ menu
 - Some basic pylon tools
 - Some basic vehicle customization tools
 
-## CHANGED
+### Changed
+
 - Fixed an issue that would make the Functions Viewer use an incorrect path in some rare cases
 - Fixed incorrect line count in Functions Viewer
 - Fixed to small control height in Functions Viewer if function was really short
@@ -816,12 +980,16 @@ menu
 - Fixed an issue that would cause Export GUI Defines UI to export wrong values
 - Export GUI Defines now uses display3denCopy
 
-# 6.1.1
-## REMOVED
+## [6.1.1] - 2021-06-06
+
+### Removed
+
 - Removed Object Scaling attribute. There is an issue with Export Mission to SQF. See https://feedback.bistudio.com/T158949.
 
-# 6.1
-## ADDED
+## [6.1] - 2021-06-04
+
+### Added
+
 - Tool to quickly toggle the playable state of multiple units
 - Vehicle Inventory Manager now has an option to export all items in format of ACE Arsenal. Just import the value into the ACE Arsenal attribute
 - Added debugging mode for Dynamic Simulation during preview
@@ -832,7 +1000,8 @@ menu
 - More ambient animations
 - Object scaling for objects without simulation
 
-## CHANGED
+### Changed
+
 - Found some stray semicolons and put them back in the correct place
 - Fixed an issue with a missing texture. Blame Lou for reporting it ;)
 - Fixed an issue with 3den Radio when mod name was too long
@@ -848,11 +1017,14 @@ menu
 - Removed all debug logs
 - Fixed an issue with SPR where the side of the unit which is respawning was incorrect
 
-## REMOVED
+### Removed
+
 - Removed shortcut from recompile all functions tool
 
-# 6.0
-## CHANGED
+## [6.0] - 2021-05-02
+
+### Changed
+
 - Vehicle Inventory Manager (ESE)
     - Is now able to create a full arsenal with selected addon items
     - Is using HashMaps where possible now to improve performance when many items are available
@@ -865,12 +1037,15 @@ menu
 - Fixed an issue with the briefing attribute
 - Changed "Enable Captive Mode" tooltip to better descripe the behaviour
 
-# 5.9
-## ADDED
+## [5.9] - 2021-04-27
+
+### Added
+
 - Added an attribute to change sound volume of environment sounds
 - Added GUI to quickly view all Eden Editor shortcuts (ALT + F1)
 
-## CHANGED
+### Changed
+
 - ChineseImp translation was updated
 - Unit icons are now drawn above the unit
 - Debug waypoints improvements
@@ -892,12 +1067,15 @@ menu
 - Slight performance improvement of the Inventory Manager
 - Inventory Manager now also lists Oldman specific objects
 
-# 5.8
-## ADDED
+## [5.8] - 2021-03-07
+
+### Added
+
 - Added a tool to display vehicle hitpoints. Useful for the Advance Damage attribute
 - Added missing translations for Advanced Damage attribute
 
-## CHANGED
+### Changed
+
 - Markers for 3D Path debugging are not oriented correctly
 - Debug Option "Show FPS" is now in the "Draw" category
 - Remove a debug message which was still left in code
@@ -907,8 +1085,10 @@ menu
 - Draw functions optimized
 - Fixed and issue with "Generate Steam Mission Description" function. It now auto pastes the description into the "Publish Scenario Window". Additionally, it now supports all DLCs (Was fixed by a hotfix)
 
-# 5.7
-## ADDED
+## [5.7] - 2021-02-24
+
+### Added
+
 - It is now possible to customize the available functionalities though an OPTIONAL userconfig. See https://github.com/R3voA3/3den-Enhanced/wiki/Customisation
 - Added editor setting Dynamic View Distance. It removes the need to change view distance inside the editor by changing view distance depending on camera height
 - Briefing attribute
@@ -919,7 +1099,8 @@ menu
 - Added a debug options to draw trigger areas during preview
 - Added new Advanced Damage attribute to replace the old system. The new attribute gets all available hit points dynamically and adds attribute controls for them
 
-## CHANGED
+### Changed
+
 - Batch Rename tool can now also rename markers
 - Credits were moved to the 3den Enhanced Wiki
 - FAQ was moved to the 3den Enhanced Wiki
@@ -1007,18 +1188,22 @@ menu
 - Briefing Editor
     - Fixed missing localisation key
 
-## REMOVED
+### Removed
+
 - Credits GUI and all related functions
 - Unused functions and config entries
 
-# 5.6
-## ADDED
+## [5.6] - 2020-10-14
+
+### Added
+
 - Vehicle Inventory Manager
 - Added support for 3den Enhanced - Optionals. It will allow users to hide attributes and menu strip entries. Thanks to Freddo3000 (https://github.com/Freddo3000) for the idea and the help
 - It's now possible to search a function in the Functions Viewer for a specific keyword
 - Added CfgSentences Browser
 
-## CHANGED
+### Changed
+
 - Texture Finder will no longer list some textures multiple times
 - Debug path attributes now uses is3DENPreview command to make sure it only runs in the editor
 - Debug Options use is3DENPreview now
@@ -1038,32 +1223,43 @@ menu
 - SPR Tickets attribute will only show for objectBrain
 - Menu Strip was tidied up a bit
 
-# 5.5
-## CHANGED
+## [5.5] - 2020-05-21
+
+### Changed
+
 - Italian translation was updated by zagor64bz
 - Fixed a bug which caused Hold Action attribute to be always created in mission.sqm
 
-# 5.4
-## CHANGED
+## [5.4] - 2020-05-04
+
+### Changed
+
 - Many translation tweaks, thanks to Poslovitch
 - Fixed an issue with randomize directon tool
 
-# 5.3
-## CHANGED
+## [5.3] - 2020-04-09
+
+### Changed
+
 - ENH_fnc_setOrientation can now reverse and randomise directions
 - "Show Radio Message" would be cut off in the extraction GUI
 - Updated Spanish translation (Thanks to arv187)
 - Tweaked some functions
 - Several fixes for Single Player respawn
-## REMOVED
+
+### Removed
+
 - Remove obsolete functions
 
-# 5.2
-## ADDED
+## [5.2] - 2020-03-28
+
+### Added
+
 - Tool to export loadouts in config format (Prior this change it would export in format of CfgRespawnInventory)
 - Added tool to quickly export mission parameters (https://community.bistudio.com/wiki/Arma_3_Mission_Parameters)
 
-## CHANGED
+### Changed
+
 - It's no longer possible to switch to a unit which is about to respawn (Single Player Revive)
 - Optimized Make Hostage attribute condition
 - Handling of location list was changed
@@ -1077,17 +1273,21 @@ menu
 - Fixed some RPT spam
 - Increase GUI height of Placement Tools
 
-## REMOVED
+### Removed
+
 - Removed some old, obsolete functions
 
-# 5.1
-## ADDED
+## [5.1] - 2020-03-12
+
+### Added
+
 - Added Single Player Respawn
 - Added debug option to skip time
 - Added debug option to change time multiplier
 - Added Variable Browser to debug options
 
-## CHANGED
+### Changed
+
 - Debug options are now using BIS_fnc_holdAction
 - Updated icon for debug options and tweaked several values
 - Lenght of "laser beams" indicating view and aiming direction was shortened
@@ -1099,8 +1299,10 @@ menu
 - Debug option Teleport now teleports the player to the position at the center of the action icon
 - Mission Ending attribute was only counting units killed by a player
 
-# 5.0
-## ADDED
+## [5.0] - 2020-02-24
+
+### Added
+
 - Context menu tool to move camera into first person view of selected entity
 - Added shortcuts to GUIs to preview controls styles and types (menu strip)
 - Added Debug Option to draw icons of nearby units and vehicles together with some basic information
@@ -1115,7 +1317,8 @@ menu
 - Added option to collapse entity list (left panel) on startup
 - Added option to hide left and rigt panel on startup
 
-## CHANGED
+### Changed
+
 - 3DEN Camera Positions UI now properly checks for incorrect description
 - Icons updated
 - Texture Finder
@@ -1146,40 +1349,55 @@ menu
 - Module Information GUI got tweaked so that the description doesn't extent over the bottom of the control
 - Fill Area tools max area was increased from 500x500 to 10.000 by 10.000
 
-# 4.9
-## ADDED
+## [4.9] - 2020-01-17
+
+### Added
+
 - Menu strip entry for additional 3rd party tools
 - A UI to save 3den Camera positions in. You can use it to save interesting places
 
-# 4.8
-## CHANGED
+## [4.8] - 2020-01-03
+
+### Changed
+
 - Updated Spanish translation by arv187
 
-# 4.7
-## ADDED
+## [4.7] - 2019-12-29
+
+### Added
+
 - An attribute to disable AIs radio protocol
 
-## CHANGED
+### Changed
+
 - Fixed mission semicolons in some configs
 - Units using ambient animation will now reliably exit their animation if enemies are nearby
 
-# 4.6
-## CHANGED
+## [4.6] - 2019-11-24
+
+### Changed
+
 - Fixed incorrect labeling of Dynamic Skill controls
 - Added check to prevent player from exiting hostage state
 
-# 4.5
-## CHANGED
+## [4.5] - 2019-10-10
+
+### Changed
+
 - Animations will now be exited when unit enters combat mode
 
-# 4.4
-## CHANGED
+## [4.4] - 2019-10-06
+
+### Changed
+
 - Fixed Log position 3D tool
 - Fixed Log classes as string tool
 - Improved performance of functions viewer
 
-# 4.3
-## ADDED
+## [4.3] - 2019-10-01
+
+### Added
+
 - Scenario Attributes Manager
 - Link to Mission Optimisation Biki page
 - DisableAI "radioprotocol"
@@ -1189,7 +1407,8 @@ menu
 - Script Commands Viewer to menu strip -> tools -> utilities
 - A function to convert floats to time format minutes:seconds
 
-## CHANGED
+### Changed
+
 - Combo Box controls were replaced with Toolbox controls if possible
 - Code cleanup
 - Debug console now uses CTRL+D as shortcut (Same as CBA)
@@ -1266,14 +1485,17 @@ menu
 - Fixed missing shortcuts for some tools
 - Fixed Switch Time would not properly set overcast, rain and fog to 0. Change is forced now- Song duration in 3den Radio is no displayed in format minutes:seconds (00:00)
 
-## REMOVED
+### Removed
+
 - Import/Export scenario attributes. Scenario Attribute Manager takes care of that now
 - Removed on Event Code Attributes (Too complex for a simple attribute)
 - Color Picker was removed. Use https://forums.bohemia.net/forums/topic/222104-color-picker/ instead
 - Removed weapon sway and recoil attribute due to issues on dedicated server
 
-# 4.2
-## CHANGED
+## [4.2] - 2019-05-18
+
+### Changed
+
 - Updated credits
 - Briefing Editor: If marker has no name, the variable name is displayed instead
 - Condition for Airdrop attribute is now checked every second. Instead of every frame
@@ -1284,23 +1506,28 @@ menu
 - Debug Console now uses the Eden Enhanced Functions Viewer
 - ENH_fnc_FunctionsViewer was split into multiple function files
 
-## REMOVED
+### Removed
+
 - Export Inventory to Config GUI->Wasn't needed any longer
 - Removed obsolete Icons
 
-## KNOWN ISSUES
+### Known Issues
+
 - Event Code Attribute does not work on dedicated servers
 - Stay on Position attribute sometimes fails on dedicated server
 
-# 4.1
-## ADDED
+## [4.1] - 2019-05-16
+
+### Added
+
 - Tools to remove heargear, googles and weapons from characters
 - Tool to generate mission description for the Steam page (Steam formatting is not supported because A3 does not support it)
 - Move to To-do List attribute for comments
 - Link to ARMAnet Eden Editor tutorial to the help section
 - Brand new Placement Tools GUI
 
-## CHANGED
+### Changed
+
 - Debug Path attribute now also draws map markers
 - Log Mission Attributes was moved from the context menu to the menu strip
 - Some localisation tweaks
@@ -1327,39 +1554,50 @@ menu
 - Function used for the Location List was completely overhauled
 - Ambient Flyby attribute was overhauled, it can no be disabled by a missionNamespace variable, see tooltip
 
-## REMOVED
+### Known Issues
 
-## KNOWN ISSUES
 - Event Code Attribute does not work on dedicated servers
 - Stay on Position attribute sometimes fails on dedicated server
 
-# 4.0
-## CHANGED
+## [4.0] - 2019-04-20
+
+### Changed
+
 - Feature Type attribute would sometimes cause issues because of wrong datatype. Type STRING and NUMBER can now be handled for backwards compatibility
 - Readded Stay on Position attribute
 
-## KNOWN ISSUES
+### Known Issues
+
 - Event Code Attribute does not work on dedicated servers
 - Stay on Position attribute sometime fails on dedicated server
 
-# 3.9
-## ADDED
+## [3.9] - 2019-04-18
+
+### Added
+
 - DiableAI "NVG" attribute
 - Disable AI "LIGHTS" attribute
 
-## CHANGED
+### Changed
+
 - Updated translation, thanks to IllidanS4
 
-## REMOVED
+### Removed
+
 - Stay on Position attribute. It was not behaving as expected
-## KNOWN ISSUES
+
+### Known Issues
+
 - Event Code Attribute does not work on dedicated servers
 
-# 3.8
-## ADDED
+## [3.8] - 2019-03-10
+
+### Added
+
 - Polish translation by Kofeina101
 
-## CHANGED
+### Changed
+
 - Reduced distance from which a hostage can be freed from 15m to 2m
 - If the hostage is dead, it cannot be freed anymore
 - Some localisation fixes
@@ -1367,17 +1605,22 @@ menu
 - Credits have they own UI now because CfgORBAT wouldn't work sometimes
 - It's now possible to measure distance between two entities
 
-# 3.7
-## ADDED
+## [3.7] - 2019-02-14
+
+### Added
+
 - Translation of credits
 
-## CHANGED
+### Changed
+
 - Expanded French translation thanks to pokertour
 - Updated some French, Czech and Chinesesimple thanks to TaktischerSpeck
 - Name of the pbo changed from 3den Enhanced to 3den_enhanced to prevent a crash on linux server (Thanks to Dedmen)
 
-# 3.6
-## ADDED
+## [3.6] - 2019-01-06
+
+### Added
+
 - Added new function ENH_fnc_all3DENSelected
 - A control to the statusbar which shows number of selected entities
 - A tool to export and import mission attributes
@@ -1385,7 +1628,8 @@ menu
 - Many missing translations
 - New function ENH_fnc_exportWithLB
 
-## CHANGED
+### Changed
+
 - Some shortcuts were changed for pattern tools
 - Improved translation of some context menu entries
 - Order of some context menu entries was changed
@@ -1398,49 +1642,64 @@ menu
 - Updated all log functions
 - 3den Enhanced function viewer now correctly restores last viewed function
 
-## REMOVED
+### Removed
+
 - Removed obsolete functions
 - Show mission stats tool. It's now in the statusbar
 
-# 3.5
-## CHANGED
+## [3.5] - 2018-12-26
+
+### Changed
+
 - Added "A3_Data_F_Sams_Loadorder" to CfgPatches to prevent overwriting of config entries
 
-## ADDED
+### Added
+
 - Added link to 3den Enhanced Youtube videos (Menu Strip -> About 3den Enhanced)
 - Added Action Creator GUI
 - Added Path Debugging attribute
 
-# 3.4
-## CHANGED
+## [3.4] - 2018-08-29
+
+### Changed
+
 - Added missing semicolon
 - Chinese translation was added by Jason Bert
 - Updated credits
 - On preview debug attribute state was not shared between different missions
 
-## ADDED
+### Added
+
 - Loadout tool to remove NVGs from several units at once
 - Loadout tool to remove vests from several units at once
 - Added link to 3den Enhanced Youtube videos (Menu Strip -> About 3den Enhanced)
 - Added Action Creator GUI
 - Added Path Debugging attribute
 
-# 3.3
-## CHANGED
+## [3.3] - 2018-07-26
+
+### Changed
+
 - Some shortcuts were interfering with vanilla shortcuts
 
-# 3.2
-## CHANGED
+## [3.2] - 2018-07-25
+
+### Changed
+
 - Fixed some issues with new shortcuts
 
-# 3.1
-## ADDED
+## [3.1] - 2018-07-25
+
+### Added
+
 - Added missing attribute to disable map indicators
 - Respawn tickets for civilian side
 - 3den Radio has got an incremental seach now
 - 3den Enhanced is now using the CBA versioning system (Only if CBA is used)
 - New functions viewer with incremental search, new design, tree view etc
-## CHANGED
+
+### Changed
+
 - Log object info tool has been overhauled and uses display3denCopy now
 - Pattern tools can now be used multiple times without reloading the GUI
 - Serveral logic errors in pattern tools GUI and its functions
@@ -1460,11 +1719,13 @@ menu
 - Added search icon next to search edit control in 3den Radio
 - 3den Radio will now loop through playlist again one enabled
 
-## REMOVED
+### Removed
+
 - Disable team switch attribute, it's already available in the multiplayer attribute section
 - Obsolete functions
 
-## TRANSLATION
+### Changed
+
 - Removed obsolete translations
 - Changed German translation of respawn tickets
 - Improved german translation of task patrol tooltip
@@ -1473,14 +1734,18 @@ menu
 - A few missing translations in the menu strip
 - Missing 3den Radio translation
 
-# 3.0.01
+## [3.0.1]
+
 - Added new logo (Steam)
 
-# 3.0
-## ADDED
+## [3.0] - 2018-06-23
+
+### Added
+
 - Credits (Menu Strip -> About 3den Enhanced -> Credits...) Shows all contributors. If I forgot about someone please let me know- Added tool to log map grid position to clipboard
 
-## CHANGED
+### Changed
+
 - Some base defines clean up
 - Right-clicking on a group icon will now also show "Garrison Buildings..."
 - Log 3den Entity ID is now available for all Eden entities
@@ -1494,15 +1759,20 @@ menu
 - New mod logo/icon
 - DebugOptions - Player was not able to edit objects in Zeus interface
 
-## REMOVED
+### Removed
+
 - Obsolete function
 
-# 2.9
-## ADDED
+## [2.9] - 2018-05-19
+
+### Added
+
 - Link to FAQ
 
-# 2.8
-## CHANGED
+## [2.8] - 2018-05-19
+
+### Changed
+
 - Fixed error message caused by the visibility attribute
 - Improved disableAI attribute expression, thanks to shukari
 - Fixed issue with Eden removing Zeus in multiplayer
@@ -1511,13 +1781,15 @@ menu
 - Replaced icons in menu strip to indicate folders better
 - Session timer was not working after preview ended
 
-## ADDED
+### Added
+
 - Menu strip tool to quickly toggle simple object state
 - Context menu tool to log 2D positions of selected entities to clipboard
 - Added help entry for description.ext
 - "About 3den++" menu strip category
 
-## REMOVED
+### Removed
+
 - Removed "Export Arsenal Templates" was not ment to be released
 - Tool to grab compositions (Was not working reliably)
 - Removed changelog UI
@@ -1525,8 +1797,10 @@ menu
 - Removed assets overview from help menu. It's quicker to just search for object directly within the Eden interface
 - Obsolete function call via Eden EH
 
-# 2.7
-## ADDED
+## [2.7] - 2018-02-28
+
+### Added
+
 - It's now possible to either export GUI base classes of Eden, default or all
 - Added missing translation
 - Tool to quickly clear chat. Very handy when debugging via systemChat in the Editor
@@ -1545,7 +1819,8 @@ menu
     - Show awareness of all sides
     - Options to quickly kill all units of given side during scenario preview
 
-## CHANGED
+### Changed
+
 - Removed obsolete function call from ENH_Changelog GUI
 - Changed/removed some icons from menu strip
 - Reordered menu strip tools for easier access
@@ -1557,20 +1832,24 @@ menu
 - Translation cleanup
 - Translation improvements
 
-## REMOVED
+### Removed
+
 - Export/import camera parameters (Functionality is available through the vanilla "Splendid Camera")
 - Obsolete translations
 - FPS gauge in Eden (It's available now during preview)
 - Removed debug triggers (They are available now during preview, see "Preferences")
 
-# 2.6
-## ADDED
+## [2.6] - 2017-12-25
+
+### Added
+
 - Tool to export selected Eden objects to sqf format(Thanks to Theassassinzz for sharing)
 - Context menu function to show Eden entity ID
 - Attribute to remove entity from garbage collector
 - The location list has been expanded and now shows more points of interest
 
-## CHANGED
+### Changed
+
 - AI will now exit animations when damaged or in combat mode
 - Fixed issue with garrison function not detecting building positions in some cases (Thanks to http://steamcommunity.com/id/Aestheticwww)
 - Several translation improvements
@@ -1582,8 +1861,10 @@ menu
     If map is opened, then markers are drawn from point A to B showing the direct path
 - Several menu entriess were missing "..." to indicate they are opening a new window
 
-# 2.5
-## ADDED
+## [2.5] - 2017-09-09
+
+### Added
+
 - Attribute which adds all alive entities to allCurators regulary during a mission
 - Color picker. Can be found in the debug tools category
 - Attribute to disable team switch
@@ -1594,7 +1875,8 @@ menu
 - Context menu entry to quickly group selected entities to the player unit
 - Translation for debug triggers
 
-## CHANGED
+### Changed
+
 - Some default attribute values
 - Pattern tools feature has got its own GUI now
 - Some attributes are now hidden where not appropriate
@@ -1605,38 +1887,49 @@ menu
 - Improved reveal code (debug trigger)
 - Updated Czech translation, thanks to XerXesCZ
 
-## REMOVED
+### Removed
+
 - Pattern tool settings from preferences menu
 - Some functions became obsolete with the new pattern tool GUI
 - Removed "Stay on road" attribute (The command seems to not have the desired effect and causes more issues)
 - Hide terrain objects trigger (There is a vanilla module for this)
 
-# 2.4
-## CHANGED
+## [2.4] - 2017-07-15
+
+### Changed
+
 - "Arsenal" and "Add Gun Light" attributes were missing there default values
 
-# 2.3
-## CHANGED
+## [2.3] - 2017-07-14
+
+### Changed
+
 - "Arsenal" and "Add Gun Light" attribute should not be activated by default
 
-# 2.2
-## ADDED
+## [2.2] - 2017-07-09
+
+### Added
+
 - Tool to log positions of multiple objects
 
-## CHANGED
+### Changed
+
 - Garrison function feature now a custom UI
 - ENH_fnc_garrisonNearest.sqf has been improved
 - One wasn't able to play a song from the playlist via double click
 - "Measure Distance" tool now also works when the map is opened
 - "Establishing Shot" attribute has been overhauled and should now be less performance hungry and more reliable
 
-## REMOVED
+### Removed
+
 - Garrison settings were removed from the preferences menu
 - Removed obsolete controls
 - Removed "Remove x items" attributes. Conflict with Eden editor behaviour
 
-# 2.1
-## CHANGED
+## [2.1] - 2017-06-17
+
+### Changed
+
 - Replaced 3den Radio defines with variables to improve performance
 - Changelog can now be viewed in game (Menu Strip -> Help -> 3den Enhanced Changelog)
 - Added shortcut for opening 3den Radio (ALT-R)
@@ -1647,11 +1940,14 @@ menu
 - "batch naming" features now a GUI, making the naming of large quantities of entities much quicker
 - New mod logo & picture
 
-## REMOVED
+### Removed
+
 - Removed batch naming from preferences
 
-# 2.0
-## CHANGED
+## [2.0]
+
+### Changed
+
 - Updated Spanish translation (kudos to arv187)
 - Fixed some log entries
 - Volume of 3den Radio can no be controlled more precisely via the arrows
@@ -1661,10 +1957,10 @@ menu
 - All custom UIs are now using the same defines in order to make them consistent
 - Various translation tweaks
 
-## REMOVED
+## [1.9] - 2017-05-25
 
-# 1.9
-## ADDED
+### Added
+
 - Attribute to set weapon sway coef
 - Tool to quickly name multiple entities
 - Debug trigger for healing and repairing
@@ -1673,17 +1969,18 @@ menu
 - Added attribute to set weapon recoil coef
 - Addes spanish translation (kudos to arv187)
 
-## CHANGED
+### Changed
+
 - Debug trigger "Toggle Invulnerability" is now using isDamageAllowed and also applies to player vehicle
 - Fixed error when debug trigger "Reveal Units" was activated twice within short time
 - Briefing editor can now be securily be closed by pressing Ctrl + B or ESC
 - A new template can now be loaded by double clicking on the template list, preventing unwanted loading and overwriting
 - Improved code behind time multiplier control
 
-## REMOVED
+## [1.8] - 2017-03-24
 
-# 1.8
-## ADDED
+### Added
+
 - Scripting examples by Foxhound International (Help section)
 - Readded the UAV intro (establishing shot), hopefully working more reliably than before
 - The intro text attribute now supports a new type of intro text used in the Apex Protocol campaign
@@ -1696,7 +1993,8 @@ menu
 - Added French translation thanks to Artenis
 - New tool to create "debug triggers" to make testing missions easier for beginners
 
-## CHANGED
+### Changed
+
 - Fixed issue with invisible logic creation causing low FPS in missions with many players
 - Improved random patrol function
 - Sound volume and random music attribute will no longer run on headless clients
@@ -1736,7 +2034,8 @@ menu
 - Task patrol is now using BIS_fnc_taskPatrol
 - Updated stringtable.xml
 
-## REMOVED
+### Removed
+
 - Tutorials
 - Preload arsenal settings
 - Warning messages
@@ -1744,23 +2043,30 @@ menu
 - Log class name tool (Functionality already exists)
 - Ambient animations (Too many issues in multiplayer and general incompatibility with Eden)
 
-# 1.7
-## ADDED
+## [1.7] - 2016-10-08
+
+### Added
+
 - Tool to display module description
 - Save gear on respawn (readded)
 
-## CHANGED
+### Changed
+
 - Fixed issue with toggle grass function
 - Fixed the dynamic group attribute
 - A few new help links
 
-# 1.6 HOTFIX
-## CHANGED
+## [1.6.1] - 2016-09-24
+
+### Changed
+
 - Warning messages would not be displayed properly
 - Added missing server key
 
-# 1.6
-## CHANGED
+## [1.6] - 2016-09-23
+
+### Changed
+
 - Fixed position of song name display
 - Display for name of currently played song is now integrated into the EDEN statusbar, should now properly scale with different resolutions and display sizes
 - Improved delay attribute for intro text
@@ -1794,7 +2100,8 @@ menu
 - Fixed an issue with grass not being visible
 - The code for all mission attribute was overhauled. It should now properly execute for each JIP player without effecting players which were ingame already
 
-## ADDED
+### Added
+
 - Added tool to set all selected entities to ATL/ASL 0
 - Select new song button for the 3den Radio (Implemented into the status bar)
 - One can now set the combat mode and formation of a random patrol
@@ -1828,7 +2135,8 @@ menu
 - Added a tool to export and import eden camera params, like position, direction and pitch/bank. Mainly for debug purpose, but be creative. The output can also be pasted into BIS' Splendid Camera
 - Added tool to quickly toggle Grass on/off (This will not effect the mission in any way)
 
-## REMOVED
+### Removed
+
 - Removed suppression level att- Removed fatigue level att- Removed obsolete entries from the stringtable.xml
 - Removed side attribute from ambient fly by (Will always be civilian anyway)
 - Removed rainbow att. (Functionality was not 100% clear to the user)
@@ -1844,8 +2152,10 @@ menu
 - Duplicated entry in stringtable.xml
 - Removed some none-working animations
 
-# 1.5
-## CHANGED
+## [1.5] - 2016-06-03
+
+### Changed
+
 - CfgPatches was changed to the up-to-date format
 - 3den Enhanced tools now have their own folder
 - Default insignia is an empty string now
@@ -1871,7 +2181,8 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
 - Improve ENH_fnc_playMusic, it now filters out classes which have no soundtrack defined and it's slightly faster
 - Insignias are now also read from the local missionConfigfile
 
-## ADDED
+### Added
+
 - Tool to recompile functions
 - Five animations
 - Several new functions for internal use
@@ -1888,30 +2199,39 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
 - Flyby mission attribute
 - Added setMass attribute
 - Added advanced briefing att
-# 1.4
-## CHANGED
+
+## [1.4] - 2016-05-13
+
+### Changed
+
 - Fixed position of time multiplier attribute
 - Time multiplier edit box is now properly formatted
 - Fixed position of song name display
 - Fixed position of view distance setting attribute
 - Removed some obsolete code from control configs
 
-## ADDED
+### Added
+
 - Added attribute for rainbow probability
 - Added insignia attribute
 - Added preference attribute to enable preloading of the Arsenal -> Preferences-> Misc
 
-## TRANSLATION
+### Changed
+
 - Added translation for rainbow attribute
 - Added translation for insignia attribute
 - Corrected camouCoef & audibleCoef tooltip
 
-# 1.3.1
-## CHANGED
+## [1.3.1] - 2016-05-01
+
+### Changed
+
 - Fixed a bug which would reset the unit traits controls
 
-# 1.3
-## ADDED
+## [1.3] - 2016-04-29
+
+### Added
+
 - One can now define a delay for the intro text attribute
 - Attribute for unit traits
 
@@ -1919,26 +2239,31 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
     A unit can now be taken hostage. Every player including JIP will have an action to free the Hostage Mission designers can check whether the unit is hostage or not by retrieving the following variable:
     _unit getVariable "ENH_isHostage"; (true, is hostage/false, isn't hostage)
 
-## CHANGED
+### Changed
+
 - UAV intro center position attribute tooltip was using a wrong string
 - Removed the tooltip from Advanced Damage Attributes
 - UAV intro loiter direction is now using a better control
 
-## TRANSLATION
+### Changed
+
 - Added German translation for "Hide Map Objects" context menu entry
 - Added German translation for unit traits attribute
 - Added German translation for intro text delay
 - Updated French translation (thanks to solentis)
 
-# 1.2.1
+## [1.2.1]
+
 - Completely overhauled the garrison function
 1. Select the units/objects you want to place in houses and place them near the buildings
 2. Open the Context menu (right click on one of the selected units) -> select Edit -> Garrison Buildings
 3. Objects/Units will now be automatically placed inside buildings; you'll receive a message if some units/objects could not be placed.
 4. The size and coverage of the area can be changed in the preferences menu of Eden
 
-# 1.2
-## ADDED
+## [1.2] - 2016-04-22
+
+### Added
+
 - Function to quickly garrison placed building. Settings can be changed in the preferences
 - Attribute to toggle map object IDs on/off
 - Attribute to turn off/on vehicles engines
@@ -1955,7 +2280,8 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
 - Version check function
 - French translation
 
-## CHANGED
+### Changed
+
 - Added check to prevent vanilla fog to be overwritten by advanced fog
 - Music loop is not restarted every time the preference settings are confirmed
 - Some attributes were executed where not needed
@@ -1975,11 +2301,14 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
 - New server key
 - Log classname function would not return classname of logics and modules
 
-## REMOVED
+### Removed
+
 - Custom compositions
 
-# 1.1
-## ADDED
+## [1.1] - 2016-03-07
+
+### Added
+
 - Time multiplier to environment attribute
 - Advanced fog settings to environment attributes- Remove map attribute
 - Remove GPS attribute
@@ -2000,7 +2329,8 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
 - Fatigue level attribute
 - Attribute to enable headlights of empty vehicles
 
-## CHANGED
+### Changed
+
 - Renamed some attributes
 - Save gear now also works on dedicated, not only on hosted server (Thanks to larrow!)
 - Crew in immobile is now only shown for vehicle entities
@@ -2010,6 +2340,7 @@ NOTE: There are still quite a few bugs with the ambient anims. However, those I 
 - Shortened ambient anim init time
 - Removed some ambient animation that would not work, e.g sit and treat_injured
 
-## REMOVED
+### Removed
+
 - Removed composition tool
 - Removed custom triggers (If used, remove those from your mission, otherwise it won't run without 3den Enhanced mod, sorry for the inconvenience that caused)
