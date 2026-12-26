@@ -94,9 +94,7 @@ private _textResolution = format
     getResolution # 9
 ];
 
-private _textVideoSettings = [];
-
-_textVideoSettings = getVideoOptions apply
+private _textVideoSettings = getVideoOptions apply
 {
     format ["%1: %2", _x, _y];
 };

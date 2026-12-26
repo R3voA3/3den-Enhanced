@@ -1,10 +1,10 @@
 class ENH_SelectionFilter
 {
     idd = IDD_SELECTIONMANAGER;
-    onLoad = "_this call ENH_fnc_selectionFilter_init";
+    onLoad = "call ENH_fnc_selectionFilter_init";
     class ControlsBackground
     {
-    class Header: ctrlStaticTitle
+        class Header: ctrlStaticTitle
         {
             text = "$STR_ENH_MAIN_SELECTIONFILTER";
             x = QUOTE(CENTER_X - 0.5 * 68 * GRID_W);
@@ -38,7 +38,7 @@ class ENH_SelectionFilter
             h = QUOTE(CTRL_DEFAULT_H);
             TEXTURES("\a3\3den\data\displays\display3den\panelright\modeobjects_ca.paa")
             checked = 1;
-            onCheckedChanged = "_this call ENH_fnc_selectionFilter_onCheckedChanged";
+            onCheckedChanged = "call ENH_fnc_selectionFilter_onCheckedChanged";
             tooltip = "$STR_3DEN_OBJECT_TEXTPLURAL";
         };
         class FilterGroups: FilterObjects
@@ -115,7 +115,7 @@ class ENH_SelectionFilter
             x = QUOTE(CENTER_X - 0.5 * 68 * GRID_W + 62 * GRID_W);
             text = "\a3\ui_f\data\gui\rsc\rscdisplayarcademap\icon_exit_cross_ca.paa";
             colorBackground[] = {0.7, 0, 0, 1};
-            onButtonClick = "_this call ENH_fnc_selectionFilter_cancel";
+            onButtonClick = "call ENH_fnc_selectionFilter_cancel";
             tooltip = "$STR_ENH_MAIN_SELECTIONFILTER_RESTORESELECTION";
         };
     };

@@ -23,8 +23,6 @@ private _fncPath = CTRL(IDC_FUNCTIONSVIEWER_PATH);
 // Of one of the controls has no text, something is wrong. Exit!
 if (([_fncCode, _fncName, _fncPath] find "") > -1) exitWith {};
 
-_export = "// " + ctrlText _fncName + endl + "// " + ctrlText _fncPath + endl + endl + ctrlText _fncCode;
-
-copyToClipboard _export;
+copyToClipboard ("// " + ctrlText _fncName + endl + "// " + ctrlText _fncPath + endl + endl + ctrlText _fncCode);
 
 playSound "FD_Finish_F";

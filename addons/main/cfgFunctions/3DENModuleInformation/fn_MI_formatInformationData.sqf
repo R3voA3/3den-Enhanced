@@ -17,8 +17,6 @@
 
 params [["_data", createHashMap]];
 
-private _displayName = "";
-
 // Display Name
 private _displayName = _data get "displayName";
 private _optional = _data get "optional";

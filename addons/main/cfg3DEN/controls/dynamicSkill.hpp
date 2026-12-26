@@ -1,7 +1,7 @@
 class ENH_DynamicSkill: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_dynamicSkill_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_dynamicSkill_onAttributeSave";
+    attributeSave = "call ENH_fnc_dynamicSkill_onAttributeSave";
     h = QUOTE(17 * CTRL_DEFAULT_H + 90 * pixelH);
     class Controls: Controls
     {

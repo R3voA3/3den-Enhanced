@@ -28,25 +28,25 @@ if !(_importList isEqualType [] && _importList isEqualTypeAll "") exitWith
 
 private _configs = _importList apply
 {
-    if (isClass(configFile >> "CfgWeapons" >> _x)) then
+    if (isClass (configFile >> "CfgWeapons" >> _x)) then
     {
         configFile >> "CfgWeapons" >> _x
     }
     else
     {
-        if (isClass(configFile >> "CfgMagazines" >> _x)) then
+        if (isClass (configFile >> "CfgMagazines" >> _x)) then
         {
             configFile >> "CfgMagazines" >> _x
         }
         else
         {
-            if (isClass(configFile >> "CfgGlasses" >> _x)) then
+            if (isClass (configFile >> "CfgGlasses" >> _x)) then
             {
                 configFile >> "CfgGlasses" >> _x
             }
             else
             {
-                if (isClass(configFile >> "CfgVehicles" >> _x)) then
+                if (isClass (configFile >> "CfgVehicles" >> _x)) then
                 {
                     configFile >> "CfgVehicles" >> _x
                 }

@@ -1,7 +1,7 @@
 class ENH_MapIndicators: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_mapIndicators_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_mapIndicators_onAttributeSave";
+    attributeSave = "call ENH_fnc_mapIndicators_onAttributeSave";
     h = QUOTE(4 * CTRL_DEFAULT_H + 20 * pixelH);
     class Controls: Controls
     {

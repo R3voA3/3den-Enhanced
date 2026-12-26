@@ -200,7 +200,7 @@ class ENH_PlacementToolsGroup: ctrlControlsGroup
                     idc = IDC_PLACEMENTTOOLS_ORIENTATION;
                     y = QUOTE(15 * CTRL_DEFAULT_H + 16 * GRID_H);
                 };
-                    class RandomOrientaton: ctrlButton
+                class RandomOrientaton: ctrlButton
                 {
                     idc = IDC_PLACEMENTTOOLS_RANDOMORIENTATION;
                     text = "$STR_ENH_MAIN_TOOLS_PLACEMENTTOOLS_RANDOM";

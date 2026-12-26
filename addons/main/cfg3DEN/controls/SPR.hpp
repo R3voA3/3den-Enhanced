@@ -1,7 +1,7 @@
 class ENH_SPR: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_SPR_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_SPR_onAttributeSave";
+    attributeSave = "call ENH_fnc_SPR_onAttributeSave";
     h = QUOTE(10 * CTRL_DEFAULT_H + 35 * pixelH);
     class Controls: Controls
     {

@@ -288,7 +288,7 @@ switch _mode do
         collect3DENHistory
         {
             {
-                _pos = _center getPos [_radius, _angle];
+                private _pos = _center getPos [_radius, _angle];
                 _x set3DENAttribute ["Position", _pos];
                 _x set3DENAttribute ["Rotation", [0, 0, _angle]];
                 _angle = _angle + _angleStep;

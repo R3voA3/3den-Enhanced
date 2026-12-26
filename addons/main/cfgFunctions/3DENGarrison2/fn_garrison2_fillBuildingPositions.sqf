@@ -27,7 +27,6 @@ private _movedEntities = [];
 ] collect3DENHistory
 {
     private _buildingPositions = _building buildingPos -1;
-    private _noneEmptyPositionFound = false;
 
     // Settings
     private _groupTogether = profileNamespace getVariable ["ENH_EditorPreferences_Garrison2_GroupTogether", false];

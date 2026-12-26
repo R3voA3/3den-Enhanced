@@ -63,7 +63,7 @@ _ctrlEdit ctrlSetPosition
 
 _ctrlButtonSearch ctrlSetPosition
 [
-    (UI_W - 1 - 5 - 6- 6) * GRID_W,
+    (UI_W - 1 - 5 - 6 - 6) * GRID_W,
     GRID_H,
     5 * GRID_W,
     5 * GRID_H
@@ -113,61 +113,61 @@ if ((_rootDisplay getVariable ["ENH_3DENCommandPalette_Commands", []]) isEqualTo
 _ctrlEdit ctrlAddEventHandler ["EditChanged", ENH_fnc_3DENCommandPalette_search];
 
 _ctrlButtonExit ctrlAddEventHandler ["ButtonClick",
-{
-    findDisplay IDD_DISPLAY3DEN getVariable "ENH_3DENCommandPalette_Display" closeDisplay 1;
+    {
+        findDisplay IDD_DISPLAY3DEN getVariable "ENH_3DENCommandPalette_Display" closeDisplay 1;
 }];
 
 _rootDisplay displayAddEventHandler ["KeyDown",
-{
-    params ["_rootDisplay", "_key"];
-
-    if !(_key in [DIK_UP, DIK_DOWN]) exitWith {true};
-
-    private _ctrlGroupCommands = _rootDisplay getVariable ["ENH_3DENCommandPalette_ControlGroupCommands", controlNull];
-    private _buttonIndex = _rootDisplay getVariable ["ENH_3DENCommandPalette_ButtonIndex", -1];
-    private _allButtons = _rootDisplay getVariable ["ENH_3DENCommandPalette_CommandButtons", []];
-
-    // Search didn't find anything, so no buttons
-    if (_allButtons isEqualTo []) exitWith {};
-
-    if (_key == DIK_DOWN) then
     {
-        _buttonIndex = _buttonIndex + 1 min (count _allButtons - 1);
-    }
-    else
-    {
-        _buttonIndex = _buttonIndex - 1 max 0;
-    };
+        params ["_rootDisplay", "_key"];
 
-    private _targetButton = _allButtons select _buttonIndex;
+        if !(_key in [DIK_UP, DIK_DOWN]) exitWith {true};
 
-    // We need to delay the focusing by a frame, otherwise engine focusing will overwrite our focus
-    addMissionEventHandler ["EachFrame",
-    {
-        _thisArgs params ["_targetButton", "_frameNo"];
+        private _ctrlGroupCommands = _rootDisplay getVariable ["ENH_3DENCommandPalette_ControlGroupCommands", controlNull];
+        private _buttonIndex = _rootDisplay getVariable ["ENH_3DENCommandPalette_ButtonIndex", -1];
+        private _allButtons = _rootDisplay getVariable ["ENH_3DENCommandPalette_CommandButtons", []];
 
-        if (diag_frameNo >= (_frameNo + 1)) then
+        // Search didn't find anything, so no buttons
+        if (_allButtons isEqualTo []) exitWith {};
+
+        if (_key == DIK_DOWN) then
         {
-            ctrlSetFocus _targetButton;
-            removeMissionEventHandler [_thisEvent, _thisEventHandler];
+            _buttonIndex = _buttonIndex + 1 min (count _allButtons - 1);
+        }
+        else
+        {
+            _buttonIndex = _buttonIndex - 1 max 0;
         };
-    }, [_targetButton, diag_frameNo]];
 
-    // Reset previous background color if it was set
-    ((_rootDisplay getVariable ["ENH_3DENCommandPalette_TargetButton", controlNull]) getVariable ["Background", controlNull]) ctrlSetBackgroundColor [0, 0, 0, 0.3];
+        private _targetButton = _allButtons select _buttonIndex;
 
-    (_targetButton getVariable "Background") ctrlSetBackgroundColor
-    [
-        profileNamespace getVariable ["GUI_BCG_RGB_R", 0.77],
-        profileNamespace getVariable ["GUI_BCG_RGB_G", 0.51],
-        profileNamespace getVariable ["GUI_BCG_RGB_B", 0.08],
-        1
-    ];
+        // We need to delay the focusing by a frame, otherwise engine focusing will overwrite our focus
+        addMissionEventHandler ["EachFrame",
+            {
+                _thisArgs params ["_targetButton", "_frameNo"];
 
-    _ctrlGroupCommands ctrlSetScrollValues [1 / (count _allButtons) * _buttonIndex, -1];
+                if (diag_frameNo >= (_frameNo + 1)) then
+                {
+                    ctrlSetFocus _targetButton;
+                    removeMissionEventHandler [_thisEvent, _thisEventHandler];
+                };
+            }, [_targetButton, diag_frameNo]];
 
-    _rootDisplay setVariable ["ENH_3DENCommandPalette_ButtonIndex", _buttonIndex];
-    _rootDisplay setVariable ["ENH_3DENCommandPalette_TargetButton", _targetButton];
+        // Reset previous background color if it was set
+        ((_rootDisplay getVariable ["ENH_3DENCommandPalette_TargetButton", controlNull]) getVariable ["Background", controlNull]) ctrlSetBackgroundColor [0, 0, 0, 0.3];
+
+        (_targetButton getVariable "Background") ctrlSetBackgroundColor
+        [
+            profileNamespace getVariable ["GUI_BCG_RGB_R", 0.77],
+            profileNamespace getVariable ["GUI_BCG_RGB_G", 0.51],
+            profileNamespace getVariable ["GUI_BCG_RGB_B", 0.08],
+            1
+        ];
+
+        _ctrlGroupCommands ctrlSetScrollValues [1 / (count _allButtons) * _buttonIndex, -1];
+
+        _rootDisplay setVariable ["ENH_3DENCommandPalette_ButtonIndex", _buttonIndex];
+        _rootDisplay setVariable ["ENH_3DENCommandPalette_TargetButton", _targetButton];
 }];
 
 _ctrlGroup ctrlCommit 0;

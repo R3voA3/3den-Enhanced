@@ -1,7 +1,7 @@
 class MarkerColor2: Title
 {
     h = QUOTE(6 * CTRL_DEFAULT_H + 30 * pixelH);
-    onLoad = "_this call ENH_fnc_markerColor_onAttributeLoad";
+    onLoad = "call ENH_fnc_markerColor_onAttributeLoad";
     class Controls
     {
         class Value: ctrlEdit
@@ -11,7 +11,7 @@ class MarkerColor2: Title
             x = QUOTE(ATTRIBUTE_TITLE_W * GRID_W);
             w = QUOTE(ATTRIBUTE_CONTENT_W  * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onEditChanged = "_this call ENH_fnc_markerColor_editChanged";
+            onEditChanged = "call ENH_fnc_markerColor_editChanged";
         };
         class SliderRed: ctrlXSliderH
         {

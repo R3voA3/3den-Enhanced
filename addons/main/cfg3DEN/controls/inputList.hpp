@@ -1,7 +1,7 @@
 class ENH_InputList: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_inputList_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_inputList_onAttributeSave";
+    attributeSave = "call ENH_fnc_inputList_onAttributeSave";
     h = QUOTE(6 * CTRL_DEFAULT_H + 10 * pixelH);
     class Controls: Controls
     {
@@ -34,7 +34,7 @@ class ENH_InputList: Title
             y = QUOTE(5 * CTRL_DEFAULT_H + 5 * pixelH);
             w = QUOTE(5 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onButtonClick = "_this call ENH_fnc_inputList_remove";
+            onButtonClick = "call ENH_fnc_inputList_remove";
         };
         class Add: Remove
         {
@@ -42,7 +42,7 @@ class ENH_InputList: Title
             text = "\x\enh\addons\main\data\plus_ca.paa";
             tooltip = "$STR_ENH_MAIN_INPUTLIST_ADD_TOOLTIP";
             x = QUOTE((ATTRIBUTE_TITLE_W + ATTRIBUTE_CONTENT_W - 10) * GRID_W - 2 * pixelW);
-            onButtonClick = "_this call ENH_fnc_inputList_add";
+            onButtonClick = "call ENH_fnc_inputList_add";
         };
     };
 };

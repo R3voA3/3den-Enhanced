@@ -17,16 +17,17 @@
 */
 
 params ["_control", "_selectedIndex"];
-_tv = (ctrlParent _control displayCtrl IDC_SENTENCESBROWSER_LIST);
-_tvFavorites = (ctrlParent _control displayCtrl IDC_SENTENCESBROWSER_FAVORITES);
 
-_tv ctrlEnable ([true, false] select _selectedIndex);
-_tv ctrlSetFade _selectedIndex;
+private _ctrlTV = (ctrlParent _control displayCtrl IDC_SENTENCESBROWSER_LIST);
+private _ctrlTVFavorites = (ctrlParent _control displayCtrl IDC_SENTENCESBROWSER_FAVORITES);
 
-_tvFavorites ctrlEnable ([false, true] select _selectedIndex);
-_tvFavorites ctrlSetFade ([1, 0] select _selectedIndex);
+_ctrlTV ctrlEnable ([true, false] select _selectedIndex);
+_ctrlTV ctrlSetFade _selectedIndex;
 
-_tvFavorites ctrlCommit 0;
-_tv ctrlCommit 0;
+_ctrlTVFavorites ctrlEnable ([false, true] select _selectedIndex);
+_ctrlTVFavorites ctrlSetFade ([1, 0] select _selectedIndex);
 
-uiNamespace setVariable ["ENH_CFGS_ActiveList", [_tv, _tvFavorites] select _selectedIndex];
+_ctrlTVFavorites ctrlCommit 0;
+_ctrlTV ctrlCommit 0;
+
+uiNamespace setVariable ["ENH_CFGS_ActiveList", [_ctrlTV, _ctrlTVFavorites] select _selectedIndex];

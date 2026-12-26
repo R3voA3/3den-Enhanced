@@ -69,7 +69,7 @@ class ENH_ToggleIsLocalOnly
     picture = "";
     action = "[['Object'], ['isLocalOnly']] call ENH_fnc_toggleAttributes";
     shortcuts[] = {INPUT_ALT_OFFSET + DIK_L};
-     wikiDescription = "Toggles the local only attribute of all selected entities.";
+    wikiDescription = "Toggles the local only attribute of all selected entities.";
 };
 class ENH_ToggleAIFeatures
 {

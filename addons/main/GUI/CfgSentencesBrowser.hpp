@@ -1,7 +1,7 @@
 class ENH_CfgSentencesBrowser
 {
     idd = IDD_SENTENCESBROWSER;
-    onLoad = "_this call ENH_fnc_CFGS_onLoad";
+    onLoad = "call ENH_fnc_CFGS_onLoad";
     onUnload = "profileNamespace setVariable ['ENH_CFGS_Favorites', ENH_CFGS_Favorites];";
     class ControlsBackground
     {
@@ -50,7 +50,7 @@ class ENH_CfgSentencesBrowser
             h = QUOTE(CTRL_DEFAULT_H);
             strings[] = {"$STR_A3_WL_PARAM19_TITLE", "$STR_3DEN_FAVORITE_TEXTPLURAL"};
             colorSelectedBg[] = {0.2, 0.2, 0.2, 1};
-            onToolBoxSelChanged = "_this call ENH_fnc_CFGS_changePage";
+            onToolBoxSelChanged = "call ENH_fnc_CFGS_changePage";
         };
         class List: ctrlTree
         {
@@ -91,7 +91,7 @@ class ENH_CfgSentencesBrowser
             y = QUOTE(WINDOW_TOPAbs + WINDOW_PREVIEW_HAbs - 3 * CTRL_DEFAULT_H - GRID_H);
             w = QUOTE(22 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onLBselChanged = "_this call ENH_fnc_CFGS_changeFilter";
+            onLBselChanged = "call ENH_fnc_CFGS_changeFilter";
             class Items
             {
                 class All

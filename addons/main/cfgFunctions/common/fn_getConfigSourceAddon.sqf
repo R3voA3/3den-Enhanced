@@ -22,7 +22,6 @@
 params [["_config", configNull]];
 
 // Get the DLC, make sure it's a DLC and was not modified by a mod (CBA, ACE)
-private _addonClass = "";
 private _sourceConfigs = configSourceAddonList _config;
 
 // Exit if there are no source addons
@@ -33,7 +32,7 @@ private _mods = configSourceModList (configFile >> "CfgPatches" >> _sourceConfig
 // Exit if there are no mods
 if (_mods isEqualTo []) exitWith {[]};
 
-_addonClass = _mods # 0;
+private _addonClass = _mods # 0;
 
 // Exit if class name is empty (Vanilla Arma 3)
 if (_addonClass == "") exitWith {[]};

@@ -31,8 +31,6 @@ private _cursorPosASL =
     parseNumber ctrlText (_display3DEN displayCtrl IDC_DISPLAY3DEN_STATUSBAR_Z)
 ];
 
-_cursorPosASLtemp = _cursorPosASL;
-
 private _building = nearestBuilding _cursorPosASL;
 
 if (_building buildingPos -1 isEqualTo []) then

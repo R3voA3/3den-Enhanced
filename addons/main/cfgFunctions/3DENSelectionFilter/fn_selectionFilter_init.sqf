@@ -18,7 +18,7 @@
 params ["_display"];
 
 // Store selection for later use
-ENH_selectionFilter_currentSelection = [[],[],[],[],[],[],[],[]];
+ENH_selectionFilter_currentSelection = [[], [], [], [], [], [], [], []];
 
 ENH_selectionFilter_currentSelection set [0, get3DENSelected "Object" apply {get3DENEntityID _x}];
 ENH_selectionFilter_currentSelection set [1, get3DENSelected "Group" apply {get3DENEntityID _x}];
@@ -90,7 +90,7 @@ ENH_fnc_selectionFilter_editAttributes =
 
     // Close display first, otherwise Arma 3 will crash
     (ctrlParent _ctrlButton) closeDisplay 0;
-    waitUntil {isNull ctrlParent _ctrlButton};
+    waitUntil [{isNull ctrlParent _ctrlButton}, NO_TIMEOUT, SMALL_DELAY];
 
     // Open attributes
     do3DENAction "OpenAttributes";

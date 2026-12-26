@@ -27,7 +27,7 @@ spawn
             private _displayClass = _x;
             private _display = findDisplay IDD_DISPLAY3DEN createDisplay _displayClass;
 
-            waitUntil {!isNull _display};
+            waitUntil [{!isNull _display}, NO_TIMEOUT, SMALL_DELAY];
 
             diag_log "#############################################################";
             diag_log "#############################################################";

@@ -34,7 +34,7 @@ private _config = configNull;
     };
 
     // Check if there are actually custom attributes in this config
-    if ([_config, 3] call BIS_fnc_returnChildren select {configName _x select [0, 3] == "ENH"} isEqualTo [] ) then {continue};
+    if ([_config, 3] call BIS_fnc_returnChildren select {configName _x select [0, 3] == "ENH"} isEqualTo []) then {continue};
 
     _export = _export + format ["= %1 Attributes =", _class] + endl;
 

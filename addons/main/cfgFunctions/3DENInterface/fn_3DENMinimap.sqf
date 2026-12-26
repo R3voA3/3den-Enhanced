@@ -54,7 +54,7 @@ private _code =
     if !_hide then
     {
         // This hides the circle that indicates player position.
-        if !(is3DENPreview || {is3DENMultiplayer }) then {disableMapIndicators [true, false, false, false]};
+        if !(is3DENPreview || { is3DENMultiplayer }) then {disableMapIndicators [true, false, false, false]};
 
         private _scale = linearConversion
         [

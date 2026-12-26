@@ -36,7 +36,7 @@ private _newIndex = if (_increment < 0) then
 }
 else
 {
-    (_currentIndex + _increment) min (_indicesCount -1);
+    (_currentIndex + _increment) min (_indicesCount - 1);
 };
 
 (CTRL(IDC_FUNCTIONSVIEWER_SEARCHTEXT)) ctrlSetText format ["%1 / %2", _newIndex + 1, _indicesCount];

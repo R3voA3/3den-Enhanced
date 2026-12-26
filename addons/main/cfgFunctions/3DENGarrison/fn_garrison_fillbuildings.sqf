@@ -25,7 +25,7 @@ private _enablePath = [true, false] select (lbCurSel CTRL(IDC_GARRISON_PATH));
 // Set entity attributes
 private _fnc_setAttributes =
 {
-params ["_entity", "_pos", "_unitPos"];
+    params ["_entity", "_pos", "_unitPos"];
 
     _entity set3DENAttribute ["position", _pos];
     _entity set3DENAttribute ["unitPos", if (_unitPos == 4) then {selectRandom [0, 1, 2, 3]} else {_unitPos}];
@@ -62,7 +62,7 @@ private _fnc_getBuildingsPositions =
 {
     switch _mode do
     {
-        case 0:// CLOSEST BUILDING
+        case 0: // CLOSEST BUILDING
         {
             private _positions = true call _fnc_getBuildingsPositions;
             {
@@ -73,7 +73,7 @@ private _fnc_getBuildingsPositions =
                 [_x, _pos, _unitPos] call _fnc_setAttributes;
             } forEach ENH_Garrison_SelectedEntities;
         };
-        case 1:// FROM CENTER
+        case 1: // FROM CENTER
         {
             private _positions = false call _fnc_getBuildingsPositions;
             {
@@ -84,7 +84,7 @@ private _fnc_getBuildingsPositions =
                 [_x, _pos, _unitPos] call _fnc_setAttributes;
             } forEach ENH_Garrison_SelectedEntities;
         };
-        case 2:// RANDOM
+        case 2: // RANDOM
         {
             private _positions = false call _fnc_getBuildingsPositions;
             {
