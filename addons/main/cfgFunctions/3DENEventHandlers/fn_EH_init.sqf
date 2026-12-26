@@ -24,15 +24,15 @@ private _code =
     params ["_display3DEN"];
 
     // Direction
-    private _dir = round getDir get3DENCamera;
-    private _dir = switch (count str _dir) do
+    private _cameraDirection = round getDir get3DENCamera;
+    private _cameraDirectionText = switch (count str _cameraDirection) do
     {
-        case 1: {format ["00%1 °", _dir]};
-        case 2: {format ["0%1 °", _dir]};
-        default {format ["%1 °", _dir]};
+        case 1: {format ["00%1 °", _cameraDirection]};
+        case 2: {format ["0%1 °", _cameraDirection]};
+        default {format ["%1 °", _cameraDirection]};
     };
 
-    _display3DEN displayCtrl IDC_STATUSBAR_CAMDIR ctrlSetText _dir;
+    _display3DEN displayCtrl IDC_STATUSBAR_CAMDIR ctrlSetText _cameraDirectionText;
 
     // Session timer
     _display3DEN displayCtrl IDC_STATUSBAR_SESSIONTIMER ctrlSetTooltip format
@@ -147,7 +147,7 @@ _display3DEN displayAddEventHandler ["KeyDown",
 {
     params ["", "_key", "", "_ctrl", "_alt"];
 
-    if (_ctrl && {_alt && {_key == DIK_SPACE}}) then
+    if (_ctrl && _alt && _key == DIK_SPACE) then
     {
         call ENH_fnc_3DENCommandPalette_init;
     };
