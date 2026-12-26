@@ -37,3 +37,6 @@ options.check_ui_namespace = false
 options.ignore = [
     "ENH_fnc_internal*",
 ]
+
+[sqf.cognitive_complexity]
+enabled = false
