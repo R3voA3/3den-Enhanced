@@ -22,10 +22,10 @@ private _toReplace = get3DENSelected "Object";
     if (_classIdx == -1) exitWith {};
 
     private _class = _attributes # _classIdx # 1;
-    
+
     delete3DENEntities [_entity];
 
-    private _newEntity = create3DENEntity ["Object", _class, [0,0,0], true];
+    private _newEntity = create3DENEntity ["Object", _class, [0, 0, 0], true];
     {
         _newEntity set3DENAttribute _x;
     } forEach _attributes;

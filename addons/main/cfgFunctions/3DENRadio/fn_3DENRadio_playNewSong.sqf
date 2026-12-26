@@ -19,7 +19,6 @@
 
 params [["_songData", ["", "", ""], [true, []], 3]];
 
-
 // If param is bool, a random song is wanted otherwise it's a songclass selected from the listNBox
 if (_songData isEqualType true) then
 {

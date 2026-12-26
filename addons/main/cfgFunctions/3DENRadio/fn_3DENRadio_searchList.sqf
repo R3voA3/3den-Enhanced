@@ -38,7 +38,7 @@ lbClear _ctrlSongList;
     if (_songName == "") then {_songName = _class};
     if ((toUpper _songName find _filter) >= 0 || _filter == "") then
     {
-        _duration =  getNumber (_x >> "duration");
+        _duration = getNumber (_x >> "duration");
         _durationStr = _duration call ENH_fnc_floatToTime;
         _theme = getText (configFile >> "CfgMusicClasses" >> getText (_x >> "musicClass") >> "displayName");
 
@@ -55,7 +55,7 @@ lbClear _ctrlSongList;
             _ctrlSongList lnbSetPicture [[_row, 4], "\a3\3den\data\controls\ctrlcheckbox\baseline_texturechecked_ca.paa"];
         }
         else
-        {// This is a workaround right now because picture can not be removed once it was added, just replaced
+        { // This is a workaround right now because picture can not be removed once it was added, just replaced
             _ctrlSongList lnbSetPicture [[_row, 4], "\a3\3den\data\controls\ctrlcheckbox\baseline_textureunchecked_ca.paa"];
         };
         _ctrlSongList lnbSetValue [[_row, 4], parseNumber (IN_PLAYLIST)];

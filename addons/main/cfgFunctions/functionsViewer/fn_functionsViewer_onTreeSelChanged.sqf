@@ -36,7 +36,7 @@ if (_data isEqualTo "") exitWith {CTRL(IDC_FUNCTIONSVIEWER_MENU) menuEnable [[2,
 CTRL(IDC_FUNCTIONSVIEWER_GROUP) ctrlSetScrollValues [0, 0];
 
 _data = call compile _data;
-_data params ["_fileName", "_filePath"];// Filename is also Function name
+_data params ["_fileName", "_filePath"]; // Filename is also Function name
 
 CTRL(IDC_FUNCTIONSVIEWER_NAME) ctrlSetText _fileName;
 CTRL(IDC_FUNCTIONSVIEWER_PATH) ctrlSetText _filePath;

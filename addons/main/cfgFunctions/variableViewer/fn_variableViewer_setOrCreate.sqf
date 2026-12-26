@@ -20,7 +20,10 @@ params ["_ctrlButton"];
 
 private _display = ctrlParent _ctrlButton;
 private _ctrlLNB = CTRL(IDC_VARIABLEVIEWER_LIST);
-private _varName = ctrlText CTRL(IDC_VARIABLEVIEWER_VARIABLENAME);// Does not support groups, objects and locations, only real data types like string, number, array
+
+// Does not support groups, objects and locations, only real data types like string, number, array
+private _varName = ctrlText CTRL(IDC_VARIABLEVIEWER_VARIABLENAME);
+
 private _varValue = ctrlText CTRL(IDC_VARIABLEVIEWER_VARIABLEVALUE);
 
 private _varType = _ctrlLNB lnbText [lnbCurSelRow _ctrlLNB, 2];

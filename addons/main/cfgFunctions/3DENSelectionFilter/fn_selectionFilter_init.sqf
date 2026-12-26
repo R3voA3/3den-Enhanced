@@ -18,7 +18,7 @@
 params ["_display"];
 
 // Store selection for later use
-ENH_selectionFilter_currentSelection = [[],[],[],[],[],[],[],[]];
+ENH_selectionFilter_currentSelection = [[], [], [], [], [], [], [], []];
 
 ENH_selectionFilter_currentSelection set [0, get3DENSelected "Object" apply {get3DENEntityID _x}];
 ENH_selectionFilter_currentSelection set [1, get3DENSelected "Group" apply {get3DENEntityID _x}];

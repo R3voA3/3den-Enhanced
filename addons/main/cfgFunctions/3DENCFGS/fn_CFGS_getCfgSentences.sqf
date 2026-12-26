@@ -51,4 +51,4 @@ tvClear _ctrlTV;
 } forEach ("true" configClasses (configFile >> "CfgSentences"));
 
 _ctrlTV tvSort [[], false];
-_ctrlCount ctrlSetText ("#" +  str _counter);
+_ctrlCount ctrlSetText ("#" + str _counter);

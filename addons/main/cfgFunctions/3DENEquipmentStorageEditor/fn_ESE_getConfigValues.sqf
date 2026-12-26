@@ -17,7 +17,7 @@
 
 params [["_input", [], []]];
 
-private _addons = [["", localize "$STR_3DEN_ATTRIBUTES_DEFAULT_UNCHANGED_TEXT", ""]];// Everything
+private _addons = [["", localize "$STR_3DEN_ATTRIBUTES_DEFAULT_UNCHANGED_TEXT", ""]]; // Everything
 private _itemsHashMap = createHashMap;
 
 _input apply
