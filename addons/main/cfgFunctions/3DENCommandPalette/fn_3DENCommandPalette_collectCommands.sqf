@@ -263,7 +263,6 @@ private _commands = [];
     {
         call
         {
-            private _configString = toLower str _x;
             if (_rootConfig == "missionConfigFile" || _rootConfig == "Cfg3DEN") exitWith
             {
                 _description = localize "$STR_ENH_MAIN_3DEN_COMMAND_PALETTE_CUSTOM_COMMAND";
