@@ -13179,6 +13179,9 @@
             <Hungarian>Fájl előfeldolgozása sorszámokkal</Hungarian>
             <Ukrainian>Препроцесувати з номерами рядків</Ukrainian>
         </Key>
+        <Key ID="STR_ENH_MAIN_FUNCTIONSVIEWER_PUBLICONLY">
+            <English>Public only</English>
+        </Key>
         <Key ID="STR_ENH_MAIN_FUNCTIONSVIEWER_RECOMPILEALL_TEXT">
             <English>Recompile All</English>
             <Czech>Překompilovat vše</Czech>
