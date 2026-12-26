@@ -53,7 +53,7 @@ else
     }
     else
     {
-        _tv tvDelete _selectedPath; // Remove from favorits
+        _tv tvDelete _selectedPath; // Remove from favorites
         ENH_CFGS_Favorites = ENH_CFGS_Favorites - [[_text, _configStr]];
         ["ENH_ActionPerformed"] call BIS_fnc_3DENNotification;
     };
