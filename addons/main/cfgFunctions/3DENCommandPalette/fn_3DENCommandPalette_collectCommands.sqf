@@ -235,10 +235,10 @@ private _commands = [];
     if (getText (_config >> "weblink") != "") then {continue};
 
     // Entries that have no action nor data are folders or separators
-    if (_action == "" && {_data == ""}) then {continue};
+    if (_action == "" && _data == "") then {continue};
 
     // Entries that have no action but data might be 3DENActions
-    if (_action == "" && {_data != ""}) then
+    if (_action == "" && _data != "") then
     {
         // Check if the data entry is a valid 3den action
         if (toLower _data in _3DENActions) then
@@ -264,7 +264,7 @@ private _commands = [];
         call
         {
             private _configString = toLower str _x;
-            if (_rootConfig == "missionConfigFile" || {_rootConfig == "Cfg3DEN"}) exitWith
+            if (_rootConfig == "missionConfigFile" || _rootConfig == "Cfg3DEN") exitWith
             {
                 _description = localize "$STR_ENH_MAIN_3DEN_COMMAND_PALETTE_CUSTOM_COMMAND";
             };

@@ -37,7 +37,7 @@ lbClear _ctrlItems;
 {
     _x params ["_configName", "_displayName", "_picture", "_addonClass", "_addonIcon", "_descriptionShort"];
 
-    if (_filter == "" || {_filter == "MOD " || {_filter == "CLASS "}}) then
+    if (_filter == "" || _filter == "MOD " || _filter == "CLASS ") then
     {
         ADD_ENTRY;
     }
