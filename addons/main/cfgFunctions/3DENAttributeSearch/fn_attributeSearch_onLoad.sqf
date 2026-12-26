@@ -129,7 +129,7 @@ CTRL(IDC_ATTRIBUTESEARCH_COUNTER) ctrlSetText format ["%1/%2", ENH_AttributeSear
 // Wait until button was initialised and set its text and state
 _display spawn
 {
-    waitUntil {!isNull (_this displayCtrl IDC_ATTRIBUTESEARCH_EDITATTRIBUTES)};
+    waitUntil [{!isNull (_this displayCtrl IDC_ATTRIBUTESEARCH_EDITATTRIBUTES)}, -1, 0.01];
     _this displayCtrl IDC_ATTRIBUTESEARCH_EDITATTRIBUTES ctrlEnable false;
     _this displayCtrl IDC_ATTRIBUTESEARCH_EDITATTRIBUTES ctrlSetText format ["%1...", localize "STR_3DEN_Display3DEN_MenuBar_Attributes_text"];
 };
@@ -206,14 +206,14 @@ ENH_fnc_attributeSearch_editAttributes =
     spawn
     {
         (uiNamespace getVariable ["ENH_AttributeSearch_Display", displayNull]) closeDisplay 1;
-        waitUntil {isNull (uiNamespace getVariable ["ENH_AttributeSearch_Display", displayNull])};
+        waitUntil [{isNull (uiNamespace getVariable ["ENH_AttributeSearch_Display", displayNull])}, -1, 0.01];
         do3DENAction "OpenAttributes";
 
         // Wait until Edit Attributes display is present
-        waitUntil {!isNull findDisplay IDD_DISPLAY3DENEDITATTRIBUTES};
+        waitUntil [{!isNull findDisplay IDD_DISPLAY3DENEDITATTRIBUTES}, -1, 0.01];
 
         // Wait until Edit Attributes display is destroyed
-        waitUntil {isNull findDisplay IDD_DISPLAY3DENEDITATTRIBUTES};
+        waitUntil [{isNull findDisplay IDD_DISPLAY3DENEDITATTRIBUTES}, -1, 0.01];
 
         // Create attribute search display again
         findDisplay IDD_DISPLAY3DEN createDisplay "ENH_AttributeSearch";
