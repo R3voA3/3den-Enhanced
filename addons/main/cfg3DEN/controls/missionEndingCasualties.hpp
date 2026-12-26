@@ -16,7 +16,7 @@ class ENH_MissionEnding_Casualties: Title
             x = QUOTE(ATTRIBUTE_TITLE_W * GRID_W);
             w = QUOTE((ATTRIBUTE_CONTENT_W - EDIT_W) * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-             sliderPosition = 5;
+            sliderPosition = 5;
             sliderRange[] = {1, 100};
             sliderStep = 1;
             lineSize = 1;

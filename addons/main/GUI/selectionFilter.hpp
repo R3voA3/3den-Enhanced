@@ -4,7 +4,7 @@ class ENH_SelectionFilter
     onLoad = "_this call ENH_fnc_selectionFilter_init";
     class ControlsBackground
     {
-    class Header: ctrlStaticTitle
+        class Header: ctrlStaticTitle
         {
             text = "$STR_ENH_MAIN_SELECTIONFILTER";
             x = QUOTE(CENTER_X - 0.5 * 68 * GRID_W);

@@ -67,7 +67,7 @@ class ENH_UnitTraits
             property = "ENH_unitTraits_loadCoef";
             expression = "if !(isClass (configFile >> 'CfgPatches' >> 'ace_common')) then {[_this, ['LoadCoef', _value]] remoteExec ['setUnitTrait', _this]}";
         };
-        class ENH_StaminaDrainCoef : ENH_Camouflage // Disabled when ACE is loaded
+        class ENH_StaminaDrainCoef: ENH_Camouflage // Disabled when ACE is loaded
         {
             displayName = "$STR_ENH_MAIN_STAMINADRAINCOEF_DISPLAYNAME";
             tooltip = "$STR_ENH_MAIN_STAMINADRAINCOEF_TOOLTIP";

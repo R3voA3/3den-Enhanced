@@ -16,7 +16,7 @@ class ENH_IntroText: Title
             x = QUOTE(ATTRIBUTE_TITLE_W * GRID_W);
             w = QUOTE((ATTRIBUTE_CONTENT_W - EDIT_W_WIDE) * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-             sliderPosition = 0;
+            sliderPosition = 0;
             sliderRange[] = {0, 360};
             sliderStep = 1;
             lineSize = 1;
