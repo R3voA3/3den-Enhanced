@@ -31,7 +31,8 @@ private _cursorPosASL =
     parseNumber ctrlText (_display3DEN displayCtrl IDC_DISPLAY3DEN_STATUSBAR_Z)
 ];
 
-_cursorPosASLtemp = _cursorPosASL;
+// TODO: UNUSED? 2026-12-26 R3vo
+private _cursorPosASLtemp = _cursorPosASL;
 
 private _building = nearestBuilding _cursorPosASL;
 

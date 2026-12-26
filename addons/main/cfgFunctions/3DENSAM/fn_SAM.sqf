@@ -69,7 +69,7 @@ switch _mode do
 
         // Attributes are stored as string. Call and compile them to convert them to an array
         _templateData = call compile _templateData;
-        _attributes = _templateData # 2;
+        private _attributes = _templateData # 2;
 
         if (_templateData isEqualTo []) exitWith {false};
 
@@ -157,7 +157,7 @@ switch _mode do
         if (_index isEqualTo -1) exitWith {};
 
         // Data is string but needs to be array
-        _data = call compile (_ctrlLB lbData _index);
+        private _data = call compile (_ctrlLB lbData _index);
 
         // We don't need the title and description of the template, only the attributes
         _data = _data # 2;
@@ -219,9 +219,7 @@ switch _mode do
         if (count _tvPath < 2) exitWith {};
 
         // Data is string, we need an array, so compiling it is
-        _attributeData = call compile (CTRL(IDC_SAM_ATTRIBUTES) tvData _tvPath);// ["Section", "PropertyName", value];
-
-        set3DENMissionAttributes [_attributeData];
+        set3DENMissionAttributes [call compile (CTRL(IDC_SAM_ATTRIBUTES) tvData _tvPath)]; // ["Section", "PropertyName", value];
 
         playSound SOUND_FEEDBACK;
     };
