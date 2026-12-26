@@ -32,3 +32,8 @@ enabled = false
 [sqf.calling_user_code]
 options.ignore = ["ENH_3DENRadio_Enabled", "ENH_FunctionsViewer_ConfigIndex"]
 options.check_ui_namespace = false
+
+[sqf.function_unused]
+options.ignore = [
+    "ENH_fnc_internal*",
+]
