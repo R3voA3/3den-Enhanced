@@ -1,7 +1,7 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
- * Author: 3den Enhanced
+ * Author: R3vo
  * Adds, deletes, views, or initializes locations in the Eden Editor location list.
  *
  * Arguments:

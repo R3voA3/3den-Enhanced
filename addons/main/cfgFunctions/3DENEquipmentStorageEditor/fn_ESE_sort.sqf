@@ -1,7 +1,7 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
- * Author: 3den Enhanced
+ * Author: R3vo
  * Sorts the inventory list by name, class, count, mod, or type.
  *
  * Arguments:

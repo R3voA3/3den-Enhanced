@@ -1,7 +1,7 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
- * Author: 3den Enhanced
+ * Author: R3vo
  * Initializes the garrison UI, helper trigger, and Eden event handlers.
  *
  * Arguments:

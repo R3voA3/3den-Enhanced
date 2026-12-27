@@ -1,7 +1,7 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
- * Author: 3den Enhanced
+ * Author: R3vo
  * Updates the garrison UI with the number of nearby buildings, positions, and selected entities.
  *
  * Arguments:

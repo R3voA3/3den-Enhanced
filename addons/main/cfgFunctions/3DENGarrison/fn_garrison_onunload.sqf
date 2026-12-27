@@ -1,7 +1,7 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
- * Author: 3den Enhanced
+ * Author: R3vo
  * Removes the garrison UI event handlers and helper trigger, then saves the blacklist.
  *
  * Arguments:

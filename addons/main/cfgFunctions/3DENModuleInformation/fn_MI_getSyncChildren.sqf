@@ -1,7 +1,7 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
- * Author: 3den Enhanced
+ * Author: R3vo
  * Gets a module's synchronization children from its module description
  * config when available, falling back to the module config itself.
  *

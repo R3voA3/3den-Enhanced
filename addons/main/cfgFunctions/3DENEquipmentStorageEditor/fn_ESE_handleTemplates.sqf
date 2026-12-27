@@ -1,7 +1,7 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
- * Author: 3den Enhanced
+ * Author: R3vo
  * Creates, deletes, previews, or updates equipment storage templates.
  *
  * Arguments:
