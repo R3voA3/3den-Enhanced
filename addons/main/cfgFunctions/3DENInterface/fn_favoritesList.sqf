@@ -227,7 +227,7 @@ switch _mode do
 
         {
             private _key = _x;
-            _y params [["_entityType", ""], ["_markerType", ""]];
+            _y params [["_entityType", ""]];
 
             private _indexFolder = 0;
             private _displayName = "";

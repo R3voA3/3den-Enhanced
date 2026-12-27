@@ -16,7 +16,7 @@
     BOOLEAN or NOTHING - True on success, false if left mouse button was not pressed
 */
 
-params ["_display3DEN", "_button"];
+params ["", "_button"];
 
 // Only left mouse button counts
 if (_button != 0) exitWith {false};

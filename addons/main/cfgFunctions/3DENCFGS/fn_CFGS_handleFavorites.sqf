@@ -39,7 +39,6 @@ else
 
     if (ctrlClassName _tv == "List") then // Add to favorites
     {
-        private _tvFavorites = (ctrlParent _tv displayCtrl IDC_SENTENCESBROWSER_FAVORITES);
         if ((ENH_CFGS_Favorites find [_text, _configStr]) > -1) exitWith {false};
 
         ENH_CFGS_Favorites pushBack [_text, _configStr];

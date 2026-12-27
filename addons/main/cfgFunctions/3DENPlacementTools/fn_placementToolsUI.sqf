@@ -101,7 +101,7 @@ switch _mode do
         }];
 
         {
-            _x params ["_idc", "_setting"];
+            _x params ["", "_setting"];
             CTRL_idc ctrlSetText str (ENH_PlacementTools_Settings get _setting);
         } forEach
         [
