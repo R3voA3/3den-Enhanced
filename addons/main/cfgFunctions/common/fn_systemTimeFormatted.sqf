@@ -10,7 +10,7 @@
  * Return Value:
  * Formatted time <STRING>
  *
- * Public: No
+ * Public: Yes
  */
 
 params [["_tArr", systemTime]];

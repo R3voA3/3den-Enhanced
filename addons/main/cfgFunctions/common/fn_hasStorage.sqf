@@ -10,7 +10,7 @@
  * Return Value:
  * true if it has storage, false if not <BOOLEAN>
  *
- * Public: No
+ * Public: Yes
  */
 
 params ["_object"];

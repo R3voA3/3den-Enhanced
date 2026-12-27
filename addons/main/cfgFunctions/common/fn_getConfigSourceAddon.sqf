@@ -14,7 +14,7 @@
  * Addon image/icon <2: STRING>
  * In case of not addon (vanilla) an empty array is returned
  *
- * Public: No
+ * Public: Yes
  */
 
 params [["_config", configNull]];

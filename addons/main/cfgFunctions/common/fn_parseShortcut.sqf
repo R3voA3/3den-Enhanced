@@ -10,7 +10,7 @@
  * Return Value:
  * Formatted shortcut, empty string if no shortcut was provided <STRING>
  *
- * Public: No
+ * Public: Yes
  */
 
 params [["_rawShortCuts", [], [[]]]];

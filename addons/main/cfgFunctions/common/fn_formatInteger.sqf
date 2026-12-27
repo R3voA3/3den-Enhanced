@@ -14,7 +14,7 @@
  * Example:
  * [125, 4] call ENH_fnc_formatInteger; // "0125"
  *
- * Public: No
+ * Public: Yes
  */
 
 params ["_integer", ["_digitCount", 3]];

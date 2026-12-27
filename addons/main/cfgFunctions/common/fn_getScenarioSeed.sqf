@@ -10,7 +10,7 @@
  * Return Value:
  * Scenario seed, or an empty string if mission.sqm or the seed is unavailable <STRING>
  *
- * Public: No
+ * Public: Yes
  */
 
 if (!fileExists "mission.sqm") exitWith {""};

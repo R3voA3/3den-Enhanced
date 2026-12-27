@@ -15,7 +15,7 @@
  * Example:
  * [_ctrlEdit, _ctrlButton, ENH_fnc_3DENRadio_searchList] call ENH_fnc_initSearchControls;
  *
- * Public: No
+ * Public: Yes
  */
 
 params

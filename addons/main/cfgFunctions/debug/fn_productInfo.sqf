@@ -10,7 +10,7 @@
  * Return Value:
  * -
  *
- * Public: No
+ * Public: Yes
  */
 
 private _patches = "true" configClasses (configFile >> "CfgPatches");

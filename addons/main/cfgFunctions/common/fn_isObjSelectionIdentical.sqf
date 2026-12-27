@@ -10,7 +10,7 @@
  * Return Value:
  * True if identical, false if not <BOOLEAN>
  *
- * Public: No
+ * Public: Yes
  */
 
 private _objs = get3DENSelected "Object" apply {typeOf _x};

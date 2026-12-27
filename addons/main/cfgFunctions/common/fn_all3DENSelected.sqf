@@ -14,7 +14,7 @@
  * Example:
  * [] call ENH_fnc_all3DENSelected; // Returns all selected entities no matter what type
  *
- * Public: No
+ * Public: Yes
  */
 
 params [["_whiteList", ["Object", "Group", "Trigger", "Logic", "Waypoint", "Marker"]]];

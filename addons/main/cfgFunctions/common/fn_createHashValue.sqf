@@ -10,7 +10,7 @@
  * Return Value:
  * A hash value <STRING>
  *
- * Public: No
+ * Public: Yes
  */
 
 hashValue (systemTime joinString "")

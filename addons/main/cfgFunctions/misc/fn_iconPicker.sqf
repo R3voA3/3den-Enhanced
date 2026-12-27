@@ -18,7 +18,7 @@
  * Return Value:
  * True on success, false if failed <BOOLEAN>
  *
- * Public: No
+ * Public: Yes
  */
 
 params

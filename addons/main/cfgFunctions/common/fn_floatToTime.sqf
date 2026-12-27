@@ -10,7 +10,7 @@
  * Return Value:
  * Time in format "Minutes:Seconds" <STRING>
  *
- * Public: No
+ * Public: Yes
  */
 
 params ["_toConvert"];

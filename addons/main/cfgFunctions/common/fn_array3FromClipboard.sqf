@@ -14,7 +14,7 @@
  * Example:
  * -
  *
- * Public: No
+ * Public: Yes
  */
 
 if isMultiplayer exitWith {[]};
