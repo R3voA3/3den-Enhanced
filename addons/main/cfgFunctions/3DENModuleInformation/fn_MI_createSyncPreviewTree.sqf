@@ -1,21 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-09-30
-
-    Description:
-    Creates a tree view displaying how the module should be synced in the
-    Module Information UI.
-
-    Parameter(s):
-    0: DISPLAY - ENH_ModuleInformation
-    1: STRING - Class name of the main module from CfgVehicles
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Creates a tree view displaying how the module should be synced in the
+ * Module Information UI.
+ *
+ * Arguments:
+ * 0: ENH_ModuleInformation <DISPLAY>
+ * 1: Class name of the main module from CfgVehicles <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 if (!is3DEN) exitWith {};
 

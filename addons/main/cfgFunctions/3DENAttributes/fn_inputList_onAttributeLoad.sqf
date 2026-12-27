@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-07-15
-
-    Description:
-    Fill attributes listbox from string or array value.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-    1: ARRAY, STRING - Attribute value
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Fill attributes listbox from string or array value.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ * 1: Attribute value <ARRAY, STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup", "_value"];
 

@@ -1,18 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-11-07
-    Description:
-    Recompiles all 3den Enhanced functions.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True on success, false if failed
-*/
+ * Author: R3vo
+ * Recompiles all 3den Enhanced functions.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True on success, false if failed <BOOLEAN>
+ *
+ * Public: No
+ */
 
 if !is3DEN exitWith {false};
 

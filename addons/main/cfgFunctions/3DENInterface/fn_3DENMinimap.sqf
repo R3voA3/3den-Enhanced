@@ -1,21 +1,20 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2023-12-14
-    Description:
-    Shows a minimap in Eden editor.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-
-    Examples:
-    NOTHING
-*/
+ * Author: R3vo
+ * Shows a minimap in Eden editor.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Example:
+ * NOTHING
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

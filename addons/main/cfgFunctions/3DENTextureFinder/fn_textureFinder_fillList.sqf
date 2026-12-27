@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Used by the ENH_TextureFinder GUI. Fills the GUI with all found textures. Spawned onLoad of the GUI.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_TextureFinder GUI. Fills the GUI with all found textures. Spawned onLoad of the GUI.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define TINY [0, 512]
 #define SMALL [513, 1024]

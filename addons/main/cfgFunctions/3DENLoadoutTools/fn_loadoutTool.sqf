@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Copies loadout from selected units and applies it to all selected ones (Tools can be selected in the menu strip).
-
-    Parameter(s):
-    STRING - _this - "copy", "apply"
-
-    Returns:
-    BOOLEAN - true / false
-*/
+ * Author: R3vo
+ * Copies loadout from selected units and applies it to all selected ones (Tools can be selected in the menu strip).
+ *
+ * Arguments:
+ * STRING - _this - "copy", "apply"
+ *
+ * Return Value:
+ * true / false <BOOLEAN>
+ *
+ * Public: No
+ */
 
 #define CHECK_MAN _x isKindOf "Man"
 

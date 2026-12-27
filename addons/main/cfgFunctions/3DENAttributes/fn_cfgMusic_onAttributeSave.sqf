@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-07-15
-
-    Description:
-    Used by the CfgMusic attribute.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-
-    Returns:
-    ARRAY - Attribute value, array of CfgMusic classes
-*/
+ * Author: R3vo
+ * Used by the CfgMusic attribute.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ *
+ * Return Value:
+ * Attribute value, array of CfgMusic classes <ARRAY>
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup"];
 

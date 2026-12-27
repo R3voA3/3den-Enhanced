@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-10-20
-
-    Description:
-    Used by the CfgSentences Browser GUI. Searches through CfgSentences and retrieves all classes.
-
-    Parameter(s):
-    0: STRING - Filter, can be ALL or anything else
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the CfgSentences Browser GUI. Searches through CfgSentences and retrieves all classes.
+ *
+ * Arguments:
+ * 0: Filter, can be ALL or anything else <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 private _display = uiNamespace getVariable ["ENH_CFGS_Display", displayNull];
 private _ctrlTV = CTRL(IDC_SENTENCESBROWSER_LIST);

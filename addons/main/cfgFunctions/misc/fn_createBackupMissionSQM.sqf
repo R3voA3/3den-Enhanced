@@ -1,18 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2023-09-10
-    Description:
-    Invokes the Pythia function that creates a backup of the current mission.sqm.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True on success, false if failed
-*/
+ * Author: R3vo
+ * Invokes the Pythia function that creates a backup of the current mission.sqm.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True on success, false if failed <BOOLEAN>
+ *
+ * Public: No
+ */
 
 // Just to be sure
 if (!is3DEN) exitWith {false};

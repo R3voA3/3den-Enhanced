@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-07-15
-
-    Description:
-    Used by the group marker attribute. Called when the attribute is loaded.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-    1: ARRAY - Attribute value
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the group marker attribute. Called when the attribute is loaded.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ * 1: Attribute value <ARRAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup", "_value"];
 _value params ["_typeValue", "_colorValue", "_textValue", "_showGroupSize", "_showGroupVehicle"];

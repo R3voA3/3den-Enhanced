@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-09-09
-
-    Description:
-    Removes an entry from the listbox
-
-    Parameter(s):
-    0: CONTROL - Button control
-
-    Returns:
-    BOOLEAN - True if the entry was removed, false if no entry was selected
-*/
+ * Author: R3vo
+ * Removes an entry from the listbox
+ *
+ * Arguments:
+ * 0: Button control <CONTROL>
+ *
+ * Return Value:
+ * True if the entry was removed, false if no entry was selected <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_ctrlButton"];
 

@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-07-13
-
-    Description:
-    Filters the command palette.
-
-    Parameter(s):
-    0: CONTROL: Edit control
-    1: STRING: Search string
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Filters the command palette.
+ *
+ * Arguments:
+ * 0: CONTROL: Edit control
+ * 1: STRING: Search string
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlEdit", "_searchText"];
 

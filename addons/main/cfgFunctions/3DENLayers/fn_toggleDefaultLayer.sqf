@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2026-04-18
-
-    Description:
-    Sets selected layer as default layer.
-
-    Parameter(s):
-    BOOLEAN: True to set selected layer as default, false to remove default layer.
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Sets selected layer as default layer.
+ *
+ * Arguments:
+ * BOOLEAN: True to set selected layer as default, false to remove default layer.
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_setDefaultLayer", [true]]];
 

@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    A function to quickly disable grass while editing.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - true / false
-*/
+ * Author: R3vo
+ * A function to quickly disable grass while editing.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * true / false <BOOLEAN>
+ *
+ * Public: No
+ */
 
 if !(is3DEN) exitWith {false};
 

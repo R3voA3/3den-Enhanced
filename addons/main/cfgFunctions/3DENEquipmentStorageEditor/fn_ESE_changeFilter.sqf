@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-06-14
-
-    Description:
-    Used by the ENH_ESE GUI. Filters the item list.
-
-    Parameter(s):
-    0: CONTROL - Menu Strip
-    1: ARRAY - Selected path
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Filters the item list.
+ *
+ * Arguments:
+ * 0: Menu Strip <CONTROL>
+ * 1: Selected path <ARRAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_ctrlMenuStrip", "_path"];

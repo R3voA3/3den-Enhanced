@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-09-25
-
-    Description:
-    Creates the sync preview in the Module Information GUI.
-
-    Parameter(s):
-    0: DISPLAY - Module Information GUI
-    1: STRING - Module class
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Creates the sync preview in the Module Information GUI.
+ *
+ * Arguments:
+ * 0: Module Information GUI <DISPLAY>
+ * 1: Module class <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define R1 15
 #define ICON_SIZE 6

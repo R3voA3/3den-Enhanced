@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-09-27
-
-    Description:
-    Gets raw data of module or sync entity.
-
-    Parameter(s):
-    0: CONFIG - Module config
-
-    Returns:
-    HASHMAP - Information data
-*/
+ * Author: R3vo
+ * Gets raw data of module or sync entity.
+ *
+ * Arguments:
+ * 0: Module config <CONFIG>
+ *
+ * Return Value:
+ * Information data <HASHMAP>
+ *
+ * Public: No
+ */
 
 params ["_cfgModule"];
 

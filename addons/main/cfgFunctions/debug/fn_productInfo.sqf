@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-08-20
-
-    Description:
-    Retrieves data of currently used Arma 3 version and formats this information so it can directly be used in bug reports or similar.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Retrieves data of currently used Arma 3 version and formats this information so it can directly be used in bug reports or similar.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 private _patches = "true" configClasses (configFile >> "CfgPatches");
 private _name = "";

@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Handles the playlist of 3DENRadio GUI.
-
-    Parameter(s):
-    0: CONTROL - ListNBox
-    1: NUMBER - Key
-
-    Returns:
-    -
+ * Author: R3vo
+ * Handles the playlist of 3DENRadio GUI.
+ *
+ * Arguments:
+ * 0: ListNBox <CONTROL>
+ * 1: Key <NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
  */
 
 #define IN_PLAYLIST [_songName, _songClass, _songDuration] in _playlist

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-06-18
-
-    Description:
-    Shows custom shape when hovering over a marker.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - true, or false if disabled
-*/
+ * Author: R3vo
+ * Shows custom shape when hovering over a marker.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * true, or false if disabled <BOOLEAN>
+ *
+ * Public: No
+ */
 
 if !(profileNamespace getVariable ["ENH_EditorPreferences_Interface_ShowCustomMarkerShape", true]) exitWith
 {

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-05-30
-
-    Description:
-    Used by ENH_3DENRadio GUI. Selects and plays a new song from playlist.
-
-    Parameter(s):
-    0: ARRAY OR BOOLEAN - Boolean -> Random song is selected, ARRAY -> [_songName, _songClass, _songDuration]
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by ENH_3DENRadio GUI. Selects and plays a new song from playlist.
+ *
+ * Arguments:
+ * 0: Boolean -> Random song is selected, ARRAY -> [_songName, _songClass, _songDuration] <ARRAY OR BOOLEAN>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define DURATION uiNamespace getVariable ["ENH_3DENRadio_CurrentSongDuration", 0]
 

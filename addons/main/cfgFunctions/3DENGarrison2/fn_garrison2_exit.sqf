@@ -1,22 +1,20 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-01
-
-    Description:
-    Exits garrison mode.
-
-    Parameter(s):
-    0: NUMBER - Exit code
-        0: Normal exit mode
-        1: Exit due to switching to 2D view
-        2: Exit due to no entities being selected
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Exits garrison mode.
+ *
+ * Arguments:
+ * 0: Exit code <NUMBER>
+ * 0: Normal exit mode
+ * 1: Exit due to switching to 2D view
+ * 2: Exit due to no entities being selected
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params [["_exitCode", 0]];
 

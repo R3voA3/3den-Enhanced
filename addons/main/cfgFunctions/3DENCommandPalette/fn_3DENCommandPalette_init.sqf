@@ -2,19 +2,17 @@
 #include "\x\enh\addons\main\cfgFunctions\3DENCommandPalette\defines.inc"
 
 /*
-    Author: R3vo
-
-    Date: 2025-06-21
-
-    Description:
-    Opens the 3DEN Command Palette.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Opens the 3DEN Command Palette.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

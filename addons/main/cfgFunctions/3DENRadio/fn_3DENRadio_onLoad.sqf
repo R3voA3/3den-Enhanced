@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Initialises the 3den Radio GUI.
-
-    Parameter(s):
-    0: DISPLAY - 3DEN Radio
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Initialises the 3den Radio GUI.
+ *
+ * Arguments:
+ * 0: 3DEN Radio <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

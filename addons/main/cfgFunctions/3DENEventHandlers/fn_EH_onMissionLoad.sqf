@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-06-05
-
-    Description:
-    Is called by Eden event handler onMissionLoad.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Is called by Eden event handler onMissionLoad.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 // Initialize ambient animations
 call ENH_fnc_ambientAnimations_initInEditor;

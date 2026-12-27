@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-11-04
-
-    Description:
-    Updates Functions Viewer key controls according to found keys.
-
-    Parameter(s):
-    0: CONTROL - Button
-    1: NUMBER - Increment
-
-    Returns:
-    BOOLEAN - true
-*/
+ * Author: R3vo
+ * Updates Functions Viewer key controls according to found keys.
+ *
+ * Arguments:
+ * 0: Button <CONTROL>
+ * 1: Increment <NUMBER>
+ *
+ * Return Value:
+ * true <BOOLEAN>
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_ctrlButton", "_increment"];

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-11-04
-
-    Description:
-    Searches code in Functions Viewer for specific key word.
-
-    Parameter(s):
-    0: CONTROL - Search
-
-    Returns:
-    BOOLEAN - true
-*/
+ * Author: R3vo
+ * Searches code in Functions Viewer for specific key word.
+ *
+ * Arguments:
+ * 0: Search <CONTROL>
+ *
+ * Return Value:
+ * true <BOOLEAN>
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_ctrlSearchCode"];

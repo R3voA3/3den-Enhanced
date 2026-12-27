@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-06-27
-
-    Description:
-    Returns systemTime or systemTimeUTC into a formatted string.
-
-    Parameter(s):
-    0: ARRAY - systemTime or systemTimeUTC, default systemTime
-
-    Returns:
-    STRING - Formatted time
-*/
+ * Author: R3vo
+ * Returns systemTime or systemTimeUTC into a formatted string.
+ *
+ * Arguments:
+ * 0: systemTime or systemTimeUTC, default systemTime <ARRAY>
+ *
+ * Return Value:
+ * Formatted time <STRING>
+ *
+ * Public: No
+ */
 
 params [["_tArr", systemTime]];
 

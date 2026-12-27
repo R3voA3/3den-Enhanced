@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2022-04-11
-
-    Description:
-    Fills the listbox with existing layers, except system layers.
-
-    Parameter(s):
-    0: CONTROL - Listbox control
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Fills the listbox with existing layers, except system layers.
+ *
+ * Arguments:
+ * 0: Listbox control <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

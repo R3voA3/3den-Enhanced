@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-06-14
-
-    Description:
-    Used by the ENH_ESE GUI. Used to remove items from inventory listbox.
-
-    Parameter(s):
-    0: NUMBER - The amount that should be removed
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Used to remove items from inventory listbox.
+ *
+ * Arguments:
+ * 0: The amount that should be removed <NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-07-13
-
-    Description:
-    Fills the mod filter list in the Asset Browser. Compared to vanilla it omits addons without units or weapons.
-
-    Parameter(s):
-    0: CONTROL - The filter control
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Fills the mod filter list in the Asset Browser. Compared to vanilla it omits addons without units or weapons.
+ *
+ * Arguments:
+ * 0: The filter control <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_ctrlMods", controlNull]];
 

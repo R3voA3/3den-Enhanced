@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-02
-
-    Description:
-    Handles placing of entities in building if all conditions are met.
-
-    Parameter(s):
-    0: DISPLAY - Eden Editor display
-    1: NUMBER - Mouse button ID
-
-    Returns:
-    BOOLEAN or NOTHING - True on success, false if left mouse button was not pressed
-*/
+ * Author: R3vo
+ * Handles placing of entities in building if all conditions are met.
+ *
+ * Arguments:
+ * 0: Eden Editor display <DISPLAY>
+ * 1: Mouse button ID <NUMBER>
+ *
+ * Return Value:
+ * True on success, false if left mouse button was not pressed <BOOLEAN OR NOTHING>
+ *
+ * Public: No
+ */
 
 params ["_display3DEN", "_button"];
 

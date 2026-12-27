@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-06-28
-
-    Description:
-    Prevents the equipment storage editor from being accidentally closed and shows a warning.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Prevents the equipment storage editor from being accidentally closed and shows a warning.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define DISPLAY_ESE (uiNamespace getVariable "ENH_Display_ESE")
 

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-09-27
-
-    Description:
-    Returns formatted module or sync entity information.
-
-    Parameter(s):
-    0: HASHMAP - Information data returned by ENH_fnc_MI_getInformationData.
-
-    Returns:
-    STRUCTURED TEXT - Formatted information
-*/
+ * Author: R3vo
+ * Returns formatted module or sync entity information.
+ *
+ * Arguments:
+ * 0: Information data returned by ENH_fnc_MI_getInformationData. <HASHMAP>
+ *
+ * Return Value:
+ * Formatted information <STRUCTURED TEXT>
+ *
+ * Public: No
+ */
 
 params [["_data", createHashMap]];
 

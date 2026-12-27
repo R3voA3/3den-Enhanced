@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Used by the ENH_ModuleInformation GUI. Called onLoad.
-
-    Parameter(s):
-    0: DISPLAY - Module Information GUI
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ModuleInformation GUI. Called onLoad.
+ *
+ * Arguments:
+ * 0: Module Information GUI <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

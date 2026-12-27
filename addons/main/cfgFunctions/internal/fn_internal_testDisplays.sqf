@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2023-06-01
-
-    Description:
-    Opens all ENH displays to check for missing ;, translations or UI sizes.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Opens all ENH displays to check for missing ;, translations or UI sizes.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 if (!is3DEN) exitWith {};
 

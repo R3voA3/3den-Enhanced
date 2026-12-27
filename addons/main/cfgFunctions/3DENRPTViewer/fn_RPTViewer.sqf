@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-05-03
-
-    Description:
-    Handles the RPTViewer GUI.
-
-    Parameter(s):
-    0: STRING - Mode, can be "open" or "update"
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Handles the RPTViewer GUI.
+ *
+ * Arguments:
+ * 0: Mode, can be "open" or "update" <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define LINES (uiNamespace getVariable ["ENH_RPTViewer_Lines", 100])
 

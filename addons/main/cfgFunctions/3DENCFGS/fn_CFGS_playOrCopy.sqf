@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-10-20
-
-    Description:
-    Used by the CfgSentences Browser GUI to play the selected sentence or copy it to the clipboard.
-
-    Parameter(s):
-    0: STRING - Mode, "play" to play the sentence, anything else to copy it
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the CfgSentences Browser GUI to play the selected sentence or copy it to the clipboard.
+ *
+ * Arguments:
+ * 0: Mode, "play" to play the sentence, anything else to copy it <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_mode"];
 

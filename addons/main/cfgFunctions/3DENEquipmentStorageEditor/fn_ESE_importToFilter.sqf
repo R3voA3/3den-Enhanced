@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: Pixelated_Grunt
-
-    Date: 2024-08-29
-
-    Description:
-    Used by the ENH_ESE GUI. Import a list from clipboard to the available list (left panel).
-    The import list is same as ACE arsenal export format i.e. ["item1", "item2"].
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: Pixelated_Grunt
+ * Used by the ENH_ESE GUI. Import a list from clipboard to the available list (left panel).
+ * The import list is same as ACE arsenal export format i.e. ["item1", "item2"].
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 private _allAttributes = [true] call ENH_fnc_ESE_parseClipboardValues;
 private _display = uiNamespace getVariable ["ENH_Display_ESE", displayNull];

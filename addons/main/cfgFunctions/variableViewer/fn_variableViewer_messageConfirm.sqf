@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-02-11
-
-    Description:
-    Used by the ENH_VariableViewer GUI. Shows a message which the user needs to confirm or deny.
-
-    Parameter(s):
-    0: DISPLAY - ENH_VariableViewer GUI
-
-    Returns:
-    BOOLEAN - true
-*/
+ * Author: R3vo
+ * Used by the ENH_VariableViewer GUI. Shows a message which the user needs to confirm or deny.
+ *
+ * Arguments:
+ * 0: ENH_VariableViewer GUI <DISPLAY>
+ *
+ * Return Value:
+ * true <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_display"];
 

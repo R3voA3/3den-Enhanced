@@ -1,25 +1,23 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-06-14
-
-    Description:
-    Used by the ENH_ESE GUI. Adds an item to a listbox. Can be used for any listbox.
-
-    Parameter(s):
-    0: CONTROL - Control Listbox
-    1: STRING - Item Text
-    2: STRING - Item Data
-    3: STRING - Left Picture
-    4: STRING - Right Picture
-    5: STRING - Tooltip
-    6: STRING - Text right
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Adds an item to a listbox. Can be used for any listbox.
+ *
+ * Arguments:
+ * 0: Control Listbox <CONTROL>
+ * 1: Item Text <STRING>
+ * 2: Item Data <STRING>
+ * 3: Left Picture <STRING>
+ * 4: Right Picture <STRING>
+ * 5: Tooltip <STRING>
+ * 6: Text right <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

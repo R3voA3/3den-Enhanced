@@ -1,19 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Exports classname of selected song and copies it to the clipboard.
-
-    Parameter(s):
-    0: CONTROL - ListNBox
-    1: NUMBER - Pressed key
-    2: BOOLEAN - CTRL pressed
-
-    Returns:
-    NUMBER - See BIS_fnc_3DENNotification
-*/
+ * Author: R3vo
+ * Exports classname of selected song and copies it to the clipboard.
+ *
+ * Arguments:
+ * 0: ListNBox <CONTROL>
+ * 1: Pressed key <NUMBER>
+ * 2: CTRL pressed <BOOLEAN>
+ *
+ * Return Value:
+ * See BIS_fnc_3DENNotification <NUMBER>
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

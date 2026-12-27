@@ -1,23 +1,21 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-04-01
-
-    Description:
-    Parses the clipboard content and tries to convert it to a three dimensional array of numbers.
-    Does not work in multiplayer.
-
-    Parameter(s):
-    -
-
-    Returns:
-    ARRAY - In format [<NUMBER>, <NUMBER>, <NUMBER>] on success, else []
-
-    Examples:
-    -
-*/
+ * Author: R3vo
+ * Parses the clipboard content and tries to convert it to a three dimensional array of numbers.
+ * Does not work in multiplayer.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * In format [<NUMBER>, <NUMBER>, <NUMBER>] on success, else [] <ARRAY>
+ *
+ * Example:
+ * -
+ *
+ * Public: No
+ */
 
 if isMultiplayer exitWith {[]};
 

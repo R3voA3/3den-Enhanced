@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-06-05
-
-    Description:
-    Is called by Eden event handler onTerrainNew.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Is called by Eden event handler onTerrainNew.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 // Show or hide panels
 ["ShowPanelRight", profileNamespace getVariable ["ENH_EditorPreferences_Interface_ShowPanelRight", true]] call BIS_fnc_3DENInterface;

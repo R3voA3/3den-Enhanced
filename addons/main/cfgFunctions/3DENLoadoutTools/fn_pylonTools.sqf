@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-08-28
-
-    Description:
-    Tools to handle pylons in Eden Editor
-
-    Parameter(s):
-    0: STRING - Action to be taken, can be "copy" or "apply"
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Tools to handle pylons in Eden Editor
+ *
+ * Arguments:
+ * 0: Action to be taken, can be "copy" or "apply" <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_mode", "copy"]];
 

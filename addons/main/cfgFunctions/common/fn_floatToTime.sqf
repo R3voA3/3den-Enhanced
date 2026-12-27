@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-09-15
-
-    Description:
-    Convert float to time format "Minutes:Seconds". Rounds initial value up to full seconds.
-
-    Parameter(s):
-    0: NUMBER: Time in seconds
-
-    Returns:
-    STRING - Time in format "Minutes:Seconds"
-*/
+ * Author: R3vo
+ * Convert float to time format "Minutes:Seconds". Rounds initial value up to full seconds.
+ *
+ * Arguments:
+ * 0: NUMBER: Time in seconds
+ *
+ * Return Value:
+ * Time in format "Minutes:Seconds" <STRING>
+ *
+ * Public: No
+ */
 
 params ["_toConvert"];
 

@@ -1,22 +1,20 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-02-22
-
-    Description:
-    Used by the advanced damage attribute. Called when attribute is loaded. It automatically creates a set of controls for every
-    available hitpoint and resizes the controls group accordingly. The IDCs have to be that large to make sure they are not in conflict with other controls created
-    by Eden Editor.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-    1: ARRAY - Attribute value
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the advanced damage attribute. Called when attribute is loaded. It automatically creates a set of controls for every
+ * available hitpoint and resizes the controls group accordingly. The IDCs have to be that large to make sure they are not in conflict with other controls created
+ * by Eden Editor.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ * 1: Attribute value <ARRAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup", "_value"];
 parseSimpleArray _value params ["_hitpoints", "_damage"];

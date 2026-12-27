@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-09-09
-
-    Description:
-    Used by the ENH_Inventory Manager GUI. Gets default storage from vehicle's config and adds it to the GUI.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_Inventory Manager GUI. Gets default storage from vehicle's config and adds it to the GUI.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

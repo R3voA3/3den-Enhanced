@@ -1,23 +1,21 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-05-15
-
-    Description:
-    Returns addon name and image of given config.
-
-    Parameter(s):
-    0: CONFIG - Config to be checked
-
-    Returns:
-    ARRAY - Array in format:
-        0: STRING - Addon class
-        1: STRING - Addon name
-        2: STRING - Addon image/icon
-    In case of not addon (vanilla) an empty array is returned
-*/
+ * Author: R3vo
+ * Returns addon name and image of given config.
+ *
+ * Arguments:
+ * 0: Config to be checked <CONFIG>
+ *
+ * Return Value:
+ * Array in format: <ARRAY>
+ * Addon class <0: STRING>
+ * Addon name <1: STRING>
+ * Addon image/icon <2: STRING>
+ * In case of not addon (vanilla) an empty array is returned
+ *
+ * Public: No
+ */
 
 params [["_config", configNull]];
 

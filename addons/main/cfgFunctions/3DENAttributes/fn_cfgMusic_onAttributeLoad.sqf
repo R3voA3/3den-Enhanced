@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-04-07
-
-    Description:
-    Fills the tree view with all tracks from CfgMusic.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-    1: ARRAY - Attribute value, array with CfgMusic classes
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Fills the tree view with all tracks from CfgMusic.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ * 1: Attribute value, array with CfgMusic classes <ARRAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup", "_value"];
 

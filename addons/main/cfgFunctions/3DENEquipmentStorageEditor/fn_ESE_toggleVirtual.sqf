@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-06-22
-
-    Description:
-    Used by the ENH_ESE GUI. Used to change virtual state
-
-    Parameter(s):
-    0: BOOLEAN or NUMBER - -1 to invert current state, true to set to virtual, false to set to normal
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Used to change virtual state
+ *
+ * Arguments:
+ * 0: -1 to invert current state, true to set to virtual, false to set to normal <BOOLEAN OR NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

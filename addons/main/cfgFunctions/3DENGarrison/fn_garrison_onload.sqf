@@ -1,15 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Description:
-    Initializes the garrison UI, helper trigger, and Eden event handlers.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: 3den Enhanced
+ * Initializes the garrison UI, helper trigger, and Eden event handlers.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

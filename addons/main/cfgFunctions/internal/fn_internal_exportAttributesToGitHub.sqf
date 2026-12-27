@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2023-12-28
-
-    Description:
-    Exports attribute to GitHub wiki in media wiki format.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Exports attribute to GitHub wiki in media wiki format.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 private _export = "__NOTOC__" + endl;
 private _counter = 0;

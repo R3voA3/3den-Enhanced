@@ -1,21 +1,20 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2023-09-16
-    Description:
-    Initializes the Search Attributes GUI.
-
-    Parameter(s):
-    0: DISPLAY - The Search Attributes GUI
-
-    Returns:
-    -
-
-    Examples:
-    NOTHING
-*/
+ * Author: R3vo
+ * Initializes the Search Attributes GUI.
+ *
+ * Arguments:
+ * 0: The Search Attributes GUI <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Example:
+ * NOTHING
+ *
+ * Public: No
+ */
 
 #define COLOR_ATTRIBUTE [0.86, 0.73, 0.38, 1]
 #define COLOR_ENTITY [0.81, 0.51, 0.29, 1]

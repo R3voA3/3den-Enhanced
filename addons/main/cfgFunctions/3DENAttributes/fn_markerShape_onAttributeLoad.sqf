@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-11-02
-
-    Description:
-    Used by the marker shape attribute. Called when attribute is loaded.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-    1: ARRAY - Attribute value
-
-    Returns:
-    BOOLEAN - true
-*/
+ * Author: R3vo
+ * Used by the marker shape attribute. Called when attribute is loaded.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ * 1: Attribute value <ARRAY>
+ *
+ * Return Value:
+ * true <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup", "_value"];
 

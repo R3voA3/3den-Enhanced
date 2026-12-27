@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-07-22
-
-    Description:
-    Used by ENH_FunctionsViewer GUI. Gets the data of all functions and returns it.
-
-    Parameter(s):
-    -
-
-    Returns:
-    ARRAY - Array containing arrays in format [_configStr, _addon, _tag, _category, _fncShort, _fncLong, _path, _preInit, _preStart, _postInit, _recompile, _logo]
-*/
+ * Author: R3vo
+ * Used by ENH_FunctionsViewer GUI. Gets the data of all functions and returns it.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * Array containing arrays in format [_configStr, _addon, _tag, _category, _fncShort, _fncLong, _path, _preInit, _preStart, _postInit, _recompile, _logo] <ARRAY>
+ *
+ * Public: No
+ */
 
 private _functionsData = [];
 

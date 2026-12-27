@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-10-20
-
-    Description:
-    Used by the CfgSentences Browser GUI. Returns all data relevant for a sentence.
-
-    Parameter(s):
-    0: STRING - Config path as string. Saved in tvData
-
-    Returns:
-    ARRAY - [<readableConfigPath>,<bikbPath>,<topic>,<sentence>,<soundPath>]
-*/
+ * Author: R3vo
+ * Used by the CfgSentences Browser GUI. Returns all data relevant for a sentence.
+ *
+ * Arguments:
+ * 0: Config path as string. Saved in tvData <STRING>
+ *
+ * Return Value:
+ * [<readableConfigPath>,<bikbPath>,<topic>,<sentence>,<soundPath>] <ARRAY>
+ *
+ * Public: No
+ */
 
 params ["_configStr"];
 

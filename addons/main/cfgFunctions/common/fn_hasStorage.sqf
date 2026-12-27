@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-09-07
-
-    Description:
-    Checks if given object has an inventory (ammobox, vehicle).
-
-    Parameter(s):
-    0: OBJECT - Object
-
-    Returns:
-    BOOLEAN - true if it has storage, false if not
-*/
+ * Author: R3vo
+ * Checks if given object has an inventory (ammobox, vehicle).
+ *
+ * Arguments:
+ * 0: Object <OBJECT>
+ *
+ * Return Value:
+ * true if it has storage, false if not <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_object"];
 

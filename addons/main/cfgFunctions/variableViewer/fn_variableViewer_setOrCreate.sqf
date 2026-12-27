@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-02-11
-
-    Description:
-    Used by the ENH_VariableViewer GUI. Used to set or create variables in the selected namespace.
-
-    Parameter(s):
-    0: CONTROL - Button control
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_VariableViewer GUI. Used to set or create variables in the selected namespace.
+ *
+ * Arguments:
+ * 0: Button control <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_ctrlButton"];

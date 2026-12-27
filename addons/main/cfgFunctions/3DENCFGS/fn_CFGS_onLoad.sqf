@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-10-20
-
-    Description:
-    Used by the CfgSentences Browser GUI. Init.
-
-    Parameter(s):
-    0: DISPLAY
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Used by the CfgSentences Browser GUI. Init.
+ *
+ * Arguments:
+ * 0: DISPLAY
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_display"];
 

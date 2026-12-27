@@ -1,15 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Description:
-    Removes the garrison UI event handlers and helper trigger, then saves the blacklist.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: 3den Enhanced
+ * Removes the garrison UI event handlers and helper trigger, then saves the blacklist.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 false call ENH_fnc_garrison_draw;
 

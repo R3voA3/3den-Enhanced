@@ -1,25 +1,25 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Removes item from player depending on mode parameter.
-
-    Parameter(s):
-    NUMBER: Mode, can be
-    0 - goggles
-    1 - headgear
-    2 - NVG
-    3 - vest
-    4 - weapons
-    5 - backpack
-    6 - uniform
-    7 - remove everything
-
-    Returns:
-    BOOLEAN - true / false
-*/
+ * Author: R3vo
+ * Removes item from player depending on mode parameter.
+ *
+ * Arguments:
+ * NUMBER: Mode, can be
+ * 0 - goggles
+ * 1 - headgear
+ * 2 - NVG
+ * 3 - vest
+ * 4 - weapons
+ * 5 - backpack
+ * 6 - uniform
+ * 7 - remove everything
+ *
+ * Return Value:
+ * true / false <BOOLEAN>
+ *
+ * Public: No
+ */
 
 if (!is3DEN) exitWith {false};
 

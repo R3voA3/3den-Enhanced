@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-08-18
-
-    Description:
-    Is called onTerrainNew and onMissionLoad. Used to activate ambient animation in the editor for proper visualisation.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Is called onTerrainNew and onMissionLoad. Used to activate ambient animation in the editor for proper visualisation.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define ATTRIBUTE (_x get3DENAttribute "ENH_AmbientAnimations")
 #define EXIT if (_units isEqualTo []) exitWith {false};

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2026-04-19
-
-    Description:
-    Moves entity into set default layer.
-
-    Parameter(s):
-    0: OBJECT - Eden entity
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Moves entity into set default layer.
+ *
+ * Arguments:
+ * 0: Eden entity <OBJECT>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_entity"];
 

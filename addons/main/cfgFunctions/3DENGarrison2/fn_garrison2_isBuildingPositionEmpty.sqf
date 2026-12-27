@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-02
-
-    Description:
-    Checks if provided building position is already taken by any 3DEN entity of type object
-
-    Parameter(s):
-    0: ARRAY - Building position
-
-    Returns:
-    BOOLEAN - True when empty, false otherwise
-*/
+ * Author: R3vo
+ * Checks if provided building position is already taken by any 3DEN entity of type object
+ *
+ * Arguments:
+ * 0: Building position <ARRAY>
+ *
+ * Return Value:
+ * True when empty, false otherwise <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params [["_buildingPosition", [0, 0, 0]]];
 

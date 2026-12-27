@@ -1,18 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Toggles given attribute of selected entities of given types. Only attribute which use boolean values can be toggled.
-
-    Parameter(s):
-    0: ARRAY - Array of types to select. See ENH_fnc_all3DENSelected for values
-    1: ARRAY - Attribute names. Only attributes which have boolean values are supported
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Toggles given attribute of selected entities of given types. Only attribute which use boolean values can be toggled.
+ *
+ * Arguments:
+ * 0: Array of types to select. See ENH_fnc_all3DENSelected for values <ARRAY>
+ * 1: Attribute names. Only attributes which have boolean values are supported <ARRAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 if !(is3DEN) exitWith {};
 

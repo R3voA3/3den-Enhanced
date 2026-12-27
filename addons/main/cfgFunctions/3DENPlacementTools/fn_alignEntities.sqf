@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-07-12
-
-    Description:
-    Aligns all selected objects according to arguments.
-
-    Parameter(s):
-    0: NUMBER - Position index, 0 = x, 1 = y, >=2 = z.
-    1: BOOLEAN - Maximum or minimum. True for maximum, false for minimum. Default true
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Aligns all selected objects according to arguments.
+ *
+ * Arguments:
+ * 0: Position index, 0 = x, 1 = y, >=2 = z. <NUMBER>
+ * 1: Maximum or minimum. True for maximum, false for minimum. Default true <BOOLEAN>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_index", 0], ["_max", true]];
 

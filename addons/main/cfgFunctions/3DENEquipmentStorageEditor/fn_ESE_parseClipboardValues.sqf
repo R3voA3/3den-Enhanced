@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: Pixelated_Grunt
-
-    Date: 2024-08-20
-
-    Description:
-    Used by the ENH_ESE GUI. Read and convert array from clipboard to inventory attributes.
-
-    Parameter(s):
-    BOOL - true to return variable only. Default is false.
-
-    Returns:
-    ARRAY - Result attributes that can be loaded into the filter and inventory screens. Return all items if failed.
-*/
+ * Author: Pixelated_Grunt
+ * Used by the ENH_ESE GUI. Read and convert array from clipboard to inventory attributes.
+ *
+ * Arguments:
+ * BOOL - true to return variable only. Default is false.
+ *
+ * Return Value:
+ * Result attributes that can be loaded into the filter and inventory screens. Return all items if failed. <ARRAY>
+ *
+ * Public: No
+ */
 
 params [["_return", false, [false]]];
 

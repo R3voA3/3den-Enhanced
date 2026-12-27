@@ -1,19 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo, improved by dixon13
-
-    Description:
-    Sets the orientation of all selected objects. Checks if rotation attribute has 1 dimension or 3.
-
-    Parameter(s):
-    NUMBER: -1: random
-            -2: reverse
-           >-1: Direction in degrees
-
-    Returns:
-    -
-*/
+ * Author: R3vo, improved by dixon13
+ * Sets the orientation of all selected objects. Checks if rotation attribute has 1 dimension or 3.
+ *
+ * Arguments:
+ * NUMBER: -1: random
+ * -2: reverse
+ * >-1: Direction in degrees
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 if (!is3DEN) exitWith {};
 

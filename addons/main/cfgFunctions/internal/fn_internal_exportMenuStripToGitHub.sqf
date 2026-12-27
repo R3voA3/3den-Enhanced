@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-10-15
-
-    Description:
-    Exports all ENH menustrip actions in markdown format for the Github 3den Enhanced wiki to the clipboard.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Exports all ENH menustrip actions in markdown format for the Github 3den Enhanced wiki to the clipboard.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 private _menuStipEntries = "configName _x select [0, 3] == 'ENH' && (getArray (_x >> 'items')) isEqualTo []" configClasses (configFile >> "Display3DEN" >> "Controls" >> "MenuStrip" >> "Items");
 private _items = [];

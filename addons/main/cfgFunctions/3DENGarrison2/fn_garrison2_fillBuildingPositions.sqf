@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-02
-
-    Description:
-    Fills the targeted building's positions with the selected entities.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Fills the targeted building's positions with the selected entities.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params [["_building", objNull]];
 
