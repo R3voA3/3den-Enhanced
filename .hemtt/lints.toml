@@ -40,3 +40,7 @@ options.ignore = [
 
 [sqf.cognitive_complexity]
 enabled = false
+
+[sqf.unused]
+options.check_params = true
+options.check_calls = true
