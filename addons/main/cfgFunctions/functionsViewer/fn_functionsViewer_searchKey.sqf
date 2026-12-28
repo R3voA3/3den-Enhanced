@@ -26,7 +26,7 @@ private _text = toLower ctrlText CTRL(IDC_FUNCTIONSVIEWER_CODE);
 private _fnc_findStringsInString =
 {
     params ["_text", "_key"];
-    if (_text == "" || {_key == ""}) exitWith {[]};
+    if (_text == "" || _key == "") exitWith {[]};
     private _searchLength = count _key;
     private _return = [];
     private _i = 0;

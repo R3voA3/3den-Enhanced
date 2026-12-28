@@ -82,7 +82,7 @@ private _duplicate = if (getNumber (_cfgModuleDescription >> "duplicate") > 0) t
 }
 else
 {
-    getText(_cfgModuleBaseDescription >> "duplicateDisabled");
+    getText (_cfgModuleBaseDescription >> "duplicateDisabled");
 };
 
 _data set ["duplicate", _duplicate];
@@ -94,7 +94,7 @@ private _position = if (getNumber (_cfgModuleDescription >> "position") > 0) the
 }
 else
 {
-    getText(_cfgModuleBaseDescription >> "positionDisabled");
+    getText (_cfgModuleBaseDescription >> "positionDisabled");
 };
 
 _data set ["position", _position];
@@ -106,7 +106,7 @@ private _direction = if (getNumber (_cfgModuleDescription >> "direction") > 0) t
 }
 else
 {
-    getText(_cfgModuleBaseDescription >> "directionDisabled");
+    getText (_cfgModuleBaseDescription >> "directionDisabled");
 };
 
 _data set ["direction", _direction];

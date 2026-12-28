@@ -146,7 +146,7 @@ class ENH_AI
         class ENH_AimingError: ENH_All
         {
             displayName = "$STR_ENH_MAIN_DISABLEAI_AIMINGERROR_DISPLAYNAME";
-            tooltip =  "$STR_ENH_MAIN_DISABLEAI_AIMINGERROR_TOOLTIP";
+            tooltip = "$STR_ENH_MAIN_DISABLEAI_AIMINGERROR_TOOLTIP";
             property = "ENH_disableAI_aimingError";
             expression = "if (_value) then {[_this, 'AIMINGERROR'] remoteExec ['disableAI', _this]}";
         };

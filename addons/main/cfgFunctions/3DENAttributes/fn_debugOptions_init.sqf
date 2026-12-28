@@ -514,7 +514,7 @@ if GETVALUE("ShowGroups") then
         };
         if (!_shift && _control && !_alt) then
         {
-            units _group apply {deleteVehicle _x};
+            deleteVehicle units _group;
             deleteGroup _group;
         };
     }];
@@ -531,7 +531,7 @@ if GETVALUE("DeleteCorpse") then
     "true",
     {},
     {},
-    {allDeadMen apply {deleteVehicle _x}},
+    {deleteVehicle allDeadMen},
     {},
     [],
     1,

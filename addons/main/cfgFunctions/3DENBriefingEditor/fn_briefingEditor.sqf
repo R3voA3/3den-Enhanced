@@ -180,7 +180,7 @@ switch _mode do
             private _g = (_nums find (_hex # 2)) * 16 + (_nums find (_hex # 3));
             private _b = (_nums find (_hex # 4)) * 16 + (_nums find (_hex # 5));
 
-            [(_r/255), (_g/255), (_b/255), 1];
+            [(_r / 255), (_g / 255), (_b / 255), 1];
         };
 
         private _ctrlLBColors = CTRL(IDC_BRIEFINGEDITOR_COLORS);

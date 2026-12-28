@@ -33,7 +33,7 @@ if (profileNamespace getVariable ["ENH_EditorPreferences_Interface_AdjustTitleTe
         _textAltered = true;
     };
 
-    if (_textAltered && {_tooltip != _textOriginal}) then
+    if (_textAltered && _tooltip != _textOriginal) then
     {
         if (_tooltip != "") then
         {

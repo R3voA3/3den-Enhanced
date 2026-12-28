@@ -39,7 +39,6 @@ else
 
     if (ctrlClassName _tv == "List") then // Add to favorites
     {
-        private _tvFavorites = (ctrlParent _tv displayCtrl IDC_SENTENCESBROWSER_FAVORITES);
         if ((ENH_CFGS_Favorites find [_text, _configStr]) > -1) exitWith {false};
 
         ENH_CFGS_Favorites pushBack [_text, _configStr];
@@ -53,7 +52,7 @@ else
     }
     else
     {
-        _tv tvDelete _selectedPath; // Remove from favorits
+        _tv tvDelete _selectedPath; // Remove from favorites
         ENH_CFGS_Favorites = ENH_CFGS_Favorites - [[_text, _configStr]];
         ["ENH_ActionPerformed"] call BIS_fnc_3DENNotification;
     };

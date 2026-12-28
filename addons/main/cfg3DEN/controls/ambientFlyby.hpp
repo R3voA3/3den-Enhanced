@@ -1,7 +1,7 @@
 class ENH_AmbientFlyby: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_ambientFlyby_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_ambientFlyby_onAttributeSave";
+    attributeSave = "call ENH_fnc_ambientFlyby_onAttributeSave";
     h = QUOTE(22 * CTRL_DEFAULT_H + 50 * pixelH);
     class Controls: Controls
     {

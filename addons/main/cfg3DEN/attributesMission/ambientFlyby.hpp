@@ -15,7 +15,7 @@ class ENH_AmbientFlyby
             displayName = "$STR_ENH_MAIN_AMBIENTFLYBY_DISPLAYNAME";
             property = "ENH_ambientFlyby";
             control = "ENH_AmbientFlyby";
-            expression ="\
+            expression = "\
             if (isServer && !is3DEN && ((_value # 0) isNotEqualTo [])) then\
             {\
                 ENH_AmbientFlyby_Enabled = true;\

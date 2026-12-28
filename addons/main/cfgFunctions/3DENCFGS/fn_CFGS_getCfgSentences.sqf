@@ -16,40 +16,39 @@
 */
 
 private _display = uiNamespace getVariable ["ENH_CFGS_Display", displayNull];
-private _tv = CTRL(IDC_SENTENCESBROWSER_LIST);
-private _ctrlFilter = CTRL(IDC_SENTENCESBROWSER_PAGES);
+private _ctrlTV = CTRL(IDC_SENTENCESBROWSER_LIST);
 private _ctrlCount = CTRL(IDC_SENTENCESBROWSER_COUNT);
 private _counter = 0;
 
 params [["_filter", "ALL"]];
 
-tvClear _tv;
+tvClear _ctrlTV;
 
 {
     if (_filter == "ALL" || {_filter in toUpper configName _x}) then // Only filter if filter is not "all"
     {
-        _indexMission = _tv tvAdd [[], toUpper configName _x];
-        _topics = "true" configClasses _x;
+        private _indexMission = _ctrlTV tvAdd [[], toUpper configName _x];
+        private _topics = "true" configClasses _x;
         {
-            _indexDialogue = _tv tvAdd [[_indexMission], toUpper configName _x];
-            _sentences = "true" configClasses (_x >> "Sentences");
+            private _indexDialogue = _ctrlTV tvAdd [[_indexMission], toUpper configName _x];
+            private _sentences = "true" configClasses (_x >> "Sentences");
             {
-                _text = getText (_x >> "text");
+                private _text = getText (_x >> "text");
                 if (_text == "") then {_text = getText (_x >> "textPlain")};
                 if (_text == "") then {_text = str _x};
 
-                _soundArray = getArray (_x >> "speech");
+                private _soundArray = getArray (_x >> "speech");
                 if (_soundArray isNotEqualTo []) then
                 {
-                    _tv tvAdd [[_indexMission, _indexDialogue], _text];
-                    _tv tvSetData [[_indexMission, _indexDialogue, _forEachIndex], str _x];
+                    _ctrlTV tvAdd [[_indexMission, _indexDialogue], _text];
+                    _ctrlTV tvSetData [[_indexMission, _indexDialogue, _forEachIndex], str _x];
                     _counter = _counter + 1;
                 };
             } forEach _sentences;
         } forEach _topics;
-        _tv tvSort [[_indexMission], false];
+        _ctrlTV tvSort [[_indexMission], false];
     };
 } forEach ("true" configClasses (configFile >> "CfgSentences"));
 
-_tv tvSort [[], false];
-_ctrlCount ctrlSetText ("#" +  str _counter);
+_ctrlTV tvSort [[], false];
+_ctrlCount ctrlSetText ("#" + str _counter);

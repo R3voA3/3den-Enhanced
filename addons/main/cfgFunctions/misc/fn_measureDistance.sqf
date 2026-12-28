@@ -16,7 +16,7 @@
 disableSerialization;// For BIS_fnc_3DENNotification
 
 // Make sure the old EH was deleted
-waitUntil {isNil "ENH_EH_DrawDist" && {isNil "ENH_MeasureDist_Markers"}};
+waitUntil [{isNil "ENH_EH_DrawDist" && {isNil "ENH_MeasureDist_Markers"}}, NO_TIMEOUT, SMALL_DELAY];
 
 if (isNil "ENH_Pos_Start") then
 {

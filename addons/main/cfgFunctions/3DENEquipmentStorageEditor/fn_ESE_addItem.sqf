@@ -36,7 +36,7 @@ private _itemsHashMap = uiNamespace getVariable "ENH_ESE_itemsHashMap";
 
 private _itemAdded = false;
 
-for "_i" from 0 to ( _rows - 1) do
+for "_i" from 0 to (_rows - 1) do
 {
     if (_configNameCaseSens == _ctrlInventory lnbData [_i, 0]) exitWith
     {
@@ -47,7 +47,7 @@ for "_i" from 0 to ( _rows - 1) do
         _itemAdded = true;
     };
 };
-if !_itemAdded then// If item was not found in the list, add it
+if !_itemAdded then // If item was not found in the list, add it
 {
     [_ctrlInventory, _configNameCaseSens, _displayName, _image, _addonIcon, _amount, _configNameCaseSens + "\n" + _descriptionShort, _specificType] call ENH_fnc_ESE_lnbAdd;
 };

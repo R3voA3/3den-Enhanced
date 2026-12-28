@@ -197,12 +197,12 @@ private _clickCode =
     ] call ENH_fnc_iconPicker;
 };
 
-_ctrlIconIdle = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_01;
+private _ctrlIconIdle = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_01;
 _ctrlIconIdle ctrlAddEventHandler ["ButtonClick", _clickCode];
 
 _ctrlIconIdle ctrlSetText _iconIdle;
 
-_ctrlIconProgress = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_02;
+private _ctrlIconProgress = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_02;
 _ctrlIconProgress ctrlAddEventHandler ["ButtonClick", _clickCode];
 
 _ctrlIconProgress ctrlSetText _iconProgress;

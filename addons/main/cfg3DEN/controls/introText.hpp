@@ -1,7 +1,7 @@
 class ENH_IntroText: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_introText_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_introText_onAttributeSave";
+    attributeSave = "call ENH_fnc_introText_onAttributeSave";
     h = QUOTE(10 * CTRL_DEFAULT_H + 30 * pixelH);
     class Controls: Controls
     {
@@ -16,7 +16,7 @@ class ENH_IntroText: Title
             x = QUOTE(ATTRIBUTE_TITLE_W * GRID_W);
             w = QUOTE((ATTRIBUTE_CONTENT_W - EDIT_W_WIDE) * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-             sliderPosition = 0;
+            sliderPosition = 0;
             sliderRange[] = {0, 360};
             sliderStep = 1;
             lineSize = 1;

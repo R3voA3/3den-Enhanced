@@ -1,7 +1,7 @@
 class ENH_EstablishingShot: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_establishingShot_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_establishingShot_onAttributeSave";
+    attributeSave = "call ENH_fnc_establishingShot_onAttributeSave";
     h = QUOTE(8 * CTRL_DEFAULT_H + 35 * pixelH);
     class Controls: Controls
     {

@@ -52,10 +52,10 @@ switch _mode do
             {
                 private _items = [];
                 {
-                    _displayName = getText (_x >> "displayName");
-                    _factions = getArray (_x >> "factions");
+                    private _displayName = getText (_x >> "displayName");
+                    private _factions = getArray (_x >> "factions");
                     if (_factions isEqualTo []) then {_factions = [_centerFaction]};
-                    if (_displayName != "" && {getNumber (_x >> "scope") > 1 || !isNumber (_x >> "scope")} && {{_x == _centerFaction} count _factions > 0}) then
+                    if (_displayName != "" && {getNumber (_x >> "scope") > 1 || !isNumber (_x >> "scope")} && {_factions findIf {_x == _centerFaction} != -1}) then
                     {
                         _items pushBack configName _x;
                         _items pushBack selectRandom [0, 1];

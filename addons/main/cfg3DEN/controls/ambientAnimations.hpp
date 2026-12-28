@@ -1,7 +1,7 @@
 class ENH_AmbientAnimations: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_ambientAnimations_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_ambientAnimations_onAttributeSave";
+    attributeSave = "call ENH_fnc_ambientAnimations_onAttributeSave";
     h = QUOTE(4 * CTRL_DEFAULT_H + 20 * pixelH);
     class Controls: Controls
     {

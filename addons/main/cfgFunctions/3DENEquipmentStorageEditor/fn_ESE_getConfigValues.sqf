@@ -17,7 +17,6 @@
 
 params [["_input", [], []]];
 
-private _addons = [["", localize "$STR_3DEN_ATTRIBUTES_DEFAULT_UNCHANGED_TEXT", ""]];// Everything
 private _itemsHashMap = createHashMap;
 
 _input apply
@@ -39,7 +38,7 @@ _input apply
         if (_specificType == "AccessoryBipod" && {_class isKindOf ["CBA_MiscItem", configFile >> "CfgWeapons"]}) then {_specificType = "Item"};
 
         // Get the DLC, make sure it's a DLC and was not modified by a mod (CBA, ACE)
-        (_x call ENH_fnc_getConfigSourceAddon) params [["_addonClass", ""], ["_addonName", ""], ["_addonIcon", ""]];
+        (_x call ENH_fnc_getConfigSourceAddon) params [["_addonClass", ""], ["", ""], ["_addonIcon", ""]];
 
         _itemsHashMap set
         [

@@ -17,9 +17,9 @@
 
 params ["_ctrlGroup"];
 
-private _ctrlComboType =_ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_00;
-private _ctrlComboColor =_ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_01;
-private _ctrlEdit =_ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_02;
+private _ctrlComboType = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_00;
+private _ctrlComboColor = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_01;
+private _ctrlEdit = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_02;
 private _ctrlCheckbox = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_03;
 private _ctrlCheckbox2 = _ctrlGroup controlsGroupCtrl IDC_ATTRIBUTE_CONTROL_04;
 

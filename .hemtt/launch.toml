@@ -75,5 +75,6 @@ parameters = [
 extends = "default"
 parameters = [
     "-server",
-    "-port=2302"
+    "-port=2302",
+    "-config={{HEMTT_PROJECT_ROOT}}\\.hemtt\\server.cfg"
 ]

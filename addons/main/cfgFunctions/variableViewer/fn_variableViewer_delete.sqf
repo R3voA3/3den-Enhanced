@@ -26,7 +26,7 @@ if (_selectedRows isEqualTo []) exitWith {false};
 
 _display call ENH_fnc_variableViewer_messageConfirm;
 
-waitUntil {!isNil "ENH_VariableViewer_Modify_Confirmed"};
+waitUntil [{!isNil "ENH_VariableViewer_Modify_Confirmed"}, NO_TIMEOUT, SMALL_DELAY];
 
 // Deletion request needs to be confirmed twice
 if (ENH_VariableViewer_Modify_Confirmed) then

@@ -39,7 +39,7 @@ private _menuStripShortCutsUnique = [];
 } forEach _contextMenuEntries;
 
 {
-    _shortCut = getArray (_x >> "shortcuts");
+    private _shortCut = getArray (_x >> "shortcuts");
     _shortCut = _shortCut # 0;
     if ((_shortCut isNotEqualTo []) && (_shortCut isEqualType 0)) then
     {

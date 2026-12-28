@@ -208,13 +208,13 @@ class CfgFunctions
         class Internal
         {
             file = "\x\enh\addons\main\cfgFunctions\internal";
-            class checkShortCutsDuplicates {};
-            class exportAttributesToGitHub {};
-            class exportContextMenuToGitHub {};
-            class exportMenuStripToGitHub {};
-            class iterTree {};
-            class recompileFunctions {};
-            class testDisplays {};
+            class internal_checkShortCutsDuplicates {};
+            class internal_exportAttributesToGitHub {};
+            class internal_exportContextMenuToGitHub {};
+            class internal_exportMenuStripToGitHub {};
+            class internal_iterTree {};
+            class internal_recompileFunctions {};
+            class internal_testDisplays {};
         };
         #endif
         class 3DENLog

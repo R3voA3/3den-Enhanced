@@ -1,7 +1,7 @@
 class ENH_MoveToLayer
 {
     idd = IDD_MOVETOLAYER;
-    onLoad = "_this call ENH_fnc_moveToLayer_onLoad";
+    onLoad = "call ENH_fnc_moveToLayer_onLoad";
     class ControlsBackground
     {
         DISABLE_BACKGROUND
@@ -49,7 +49,7 @@ class ENH_MoveToLayer
             y = QUOTE(WINDOW_TOPAbs + WINDOW_HAbs - 3 * CTRL_DEFAULT_H - GRID_H);
             w = QUOTE(35 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onButtonClick = "_this call ENH_fnc_moveToLayer_move";
+            onButtonClick = "call ENH_fnc_moveToLayer_move";
         };
         class ButtonSearch: ctrlButtonSearch
         {
@@ -69,7 +69,7 @@ class ENH_MoveToLayer
             y = QUOTE(WINDOW_TOPAbs + WINDOW_HAbs - 3 * CTRL_DEFAULT_H - GRID_H);
             w = QUOTE(25 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onButtonClick = "_this call ENH_fnc_moveToLayer_move";
+            onButtonClick = "call ENH_fnc_moveToLayer_move";
         };
         class ButtonClose: ctrlButtonClose
         {

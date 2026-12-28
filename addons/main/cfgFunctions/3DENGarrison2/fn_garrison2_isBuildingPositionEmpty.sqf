@@ -17,8 +17,6 @@
 
 params [["_buildingPosition", [0, 0, 0]]];
 
-private _all3DENEntities = all3DENEntities;
-
 all3DENEntities params ["_all3DENObjects"];
 
 _all3DENObjects = _all3DENObjects - [findDisplay IDD_DISPLAY3DEN getVariable ["ENH_CurrentBuilding", objNull]];

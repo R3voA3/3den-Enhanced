@@ -15,7 +15,6 @@
     STRING - Icon path
 */
 
-
 params ["_cfgModule"];
 private _configName = configName _cfgModule;
 private _cfgVehicles = configFile >> "CfgVehicles";

@@ -25,43 +25,43 @@ _mode = ["class", "import"] select _mode;
 
 private _baseControls =
 [
-        "RscActivePicture",
-        "RscActivePictureKeepAspect",
-        "RscActiveText",
-        "RscButton",
-        "RscButtonMenu",
-        "RscButtonMenuCancel",
-        "RscButtonMenuOK",
-        "RscButtonMenuSteam",
-        "RscButtonTextOnly",
-        "RscCheckBox",
-        "RscCombo",
-        "RscControlsGroup",
-        "RscControlsGroupNoHScrollbars",
-        "RscControlsGroupNoScrollbars",
-        "RscControlsGroupNoVScrollbars",
-        "RscEdit",
-        "RscFrame",
-        "RscHTML",
-        "RscLine",
-        "RscListBox",
-        "RscListNBox",
-        "RscMapControl",
-        "RscMapControlEmpty",
-        "RscObject",
-        "RscPicture",
-        "RscPictureKeepAspect",
-        "RscProgress",
-        "RscShortcutButton",
-        "RscSlider",
-        "RscStructuredText",
-        "RscText",
-        "RscToolbox",
-        "RscTree",
-        "RscVideo",
-        "RscXListBox",
-        "RscXSliderH",
-        "Scrollbar"
+    "RscActivePicture",
+    "RscActivePictureKeepAspect",
+    "RscActiveText",
+    "RscButton",
+    "RscButtonMenu",
+    "RscButtonMenuCancel",
+    "RscButtonMenuOK",
+    "RscButtonMenuSteam",
+    "RscButtonTextOnly",
+    "RscCheckBox",
+    "RscCombo",
+    "RscControlsGroup",
+    "RscControlsGroupNoHScrollbars",
+    "RscControlsGroupNoScrollbars",
+    "RscControlsGroupNoVScrollbars",
+    "RscEdit",
+    "RscFrame",
+    "RscHTML",
+    "RscLine",
+    "RscListBox",
+    "RscListNBox",
+    "RscMapControl",
+    "RscMapControlEmpty",
+    "RscObject",
+    "RscPicture",
+    "RscPictureKeepAspect",
+    "RscProgress",
+    "RscShortcutButton",
+    "RscSlider",
+    "RscStructuredText",
+    "RscText",
+    "RscToolbox",
+    "RscTree",
+    "RscVideo",
+    "RscXListBox",
+    "RscXSliderH",
+    "Scrollbar"
 ];
 
 private _return = "// - GUI Documenation: https:// community.bistudio.com/wiki/Arma:_GUI_Configuration" + endl;
@@ -87,7 +87,7 @@ if (_classes in [2, 1]) then
 
     _return = _return + "// Eden Editor Base Controls" + endl;
     {
-            _return = _return + _mode + " " + _x + ";" + endl;
+        _return = _return + _mode + " " + _x + ";" + endl;
     } forEach _3DENBaseControls;
 };
 

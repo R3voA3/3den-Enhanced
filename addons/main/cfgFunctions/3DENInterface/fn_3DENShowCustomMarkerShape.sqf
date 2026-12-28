@@ -27,7 +27,7 @@ get3DENMouseOver params [["_type", ""], ["_entity", ""]];
 
 if (_type == "Marker") then
 {
-    private _attributes =  createHashMapFromArray (_entity get3DENAttributes "");
+    private _attributes = createHashMapFromArray (_entity get3DENAttributes "");
     private _customMarkerShape = _attributes getOrDefault ["ENH_markerShape", "NONE"];
 
     // Exit early if none of the custom attributes are set

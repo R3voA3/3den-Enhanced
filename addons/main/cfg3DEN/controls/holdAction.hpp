@@ -1,7 +1,7 @@
 class ENH_HoldAction: Title
 {
     attributeLoad = "[_this, _value] call ENH_fnc_holdAction_onAttributeLoad";
-    attributeSave = "_this call ENH_fnc_holdAction_onAttributeSave";
+    attributeSave = "call ENH_fnc_holdAction_onAttributeSave";
     h = QUOTE(42 * CTRL_DEFAULT_H + 80 * pixelH);
     class Controls: Controls
     {

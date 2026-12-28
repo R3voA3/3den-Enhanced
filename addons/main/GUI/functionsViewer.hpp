@@ -3,7 +3,7 @@
 class ENH_FunctionsViewer
 {
     idd = IDD_FUNCTIONSVIEWER;
-    onLoad = "_this call ENH_fnc_functionsViewer_onLoad";
+    onLoad = "call ENH_fnc_functionsViewer_onLoad";
     class ControlsBackground
     {
         class Header: ctrlStaticTitle
@@ -60,7 +60,7 @@ class ENH_FunctionsViewer
                 class FolderFilter
                 {
                     text = "Filter";
-                    items[] = {"ConfigFile", "MissionConfigFile", "CampaignConfigFile", "OtherFiles", "Separator", "Full", "Categories", "Functions", "Separator", "LoadFile", "PreprocessFile", "PreprocessFileLineNumbers"};
+                    items[] = {"ConfigFile", "MissionConfigFile", "CampaignConfigFile", "OtherFiles", "Separator", "Full", "Categories", "Functions", "PublicOnly", "Separator", "LoadFile", "PreprocessFile", "PreprocessFileLineNumbers"};
                 };
                 class FolderEdit
                 {
@@ -72,12 +72,12 @@ class ENH_FunctionsViewer
                     text = "$STR_3DEN_DISPLAY3DEN_MENUBAR_HELP_TEXT";
                     items[] = {"Documentation", "ShowOnBiki"};
                 };
-               // Edit
+                // Edit
                 class ToggleSidebar
                 {
                     text = "$STR_USRACT_CURATOR_COLLAPSE_PARENT";
                     shortcuts[] = {INPUT_CTRL_OFFSET + DIK_B};
-                    action = "_this call ENH_fnc_functionsViewer_togglePanel";
+                    action = "call ENH_fnc_functionsViewer_togglePanel";
                     picture = "\a3\ui_f_orange\data\igui\rscingameui\elevationarrow_ca.paa";
                 };
                 class CollapseAll
@@ -113,14 +113,14 @@ class ENH_FunctionsViewer
                 {
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_COPYFUNCTION_TEXT";
                     shortcuts[] = {INPUT_CTRL_OFFSET + DIK_C};
-                    action = "_this call ENH_fnc_functionsViewer_copy";
+                    action = "call ENH_fnc_functionsViewer_copy";
                 };
                 class LegacyFunctionsViewer
                 {
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_LEGACY";
                     action = "[ctrlParent (_this # 0)] call BIS_fnc_help";
                 };
-               // Config
+                // Config
                 class ConfigFile
                 {
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_GLOBALCONFIG";
@@ -145,7 +145,7 @@ class ENH_FunctionsViewer
                     action = "profileNamespace setVariable ['ENH_FunctionsViewer_ShowOtherFiles', true]; call ENH_fnc_functionsViewer_fillCtrlTV";
                     shortcuts[] = {DIK_4};
                 };
-               // Filter
+                // Filter
                 class Full
                 {
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_ADDONS";
@@ -164,7 +164,12 @@ class ENH_FunctionsViewer
                     action = "profileNamespace setVariable ['ENH_FunctionsViewer_ModeIndex', 2]; call ENH_fnc_functionsViewer_fillCtrlTV";
                     shortcuts[] = {INPUT_ALT_OFFSET + DIK_3};
                 };
-               // Loading Method
+                class PublicOnly
+                {
+                    text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_PUBLICONLY";
+                    action = "profileNamespace setVariable ['ENH_FunctionsViewer_PublicOnly', !(profileNamespace getVariable ['ENH_FunctionsViewer_PublicOnly', false])]; call ENH_fnc_functionsViewer_fillCtrlTV";
+                };
+                // Loading Method
                 class LoadFile
                 {
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_LOADFILE";
@@ -183,7 +188,7 @@ class ENH_FunctionsViewer
                     action = "profileNamespace setVariable ['ENH_FunctionsViewer_LoadFileIndex', 2]; call ENH_fnc_functionsViewer_setUpMenuStrip; [] call ENH_fnc_functionsViewer_onTreeSelChanged";
                     shortcuts[] = {INPUT_ALT_OFFSET + INPUT_CTRL_OFFSET + DIK_3};
                 };
-               // Help
+                // Help
                 class Documentation
                 {
                     text = "$STR_3DEN_DISPLAY3DEN_MENUBAR_HELPDOC_TEXT";
@@ -255,7 +260,7 @@ class ENH_FunctionsViewer
             y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
             w = QUOTE(40 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
-            onKeyUp = "_this call ENH_fnc_functionsViewer_searchKey";
+            onKeyUp = "call ENH_fnc_functionsViewer_searchKey";
         };
         class SearchText: ctrlStatic
         {
