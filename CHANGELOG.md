@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [8.8.7] - XXXXX
+### Changed
 
 - Various tweaks, formatting and optimizations to scripts and configs
 
