@@ -33,20 +33,11 @@
 
         main {
             display: grid;
-            grid-template-rows: auto auto minmax(0, 1fr) auto;
+            grid-template-rows: auto auto auto minmax(0, 1fr) auto;
             gap: 0;
             width: 100%;
             height: 100%;
             padding: 0;
-        }
-
-        h1 {
-            margin: 0;
-            padding: 0.35rem 0.55rem;
-            background: var(--accent);
-            color: #151515;
-            font-size: 1.05rem;
-            font-weight: bold;
         }
 
         .fields {
@@ -202,6 +193,7 @@
             border: 0;
             border-radius: 0;
             background: #000;
+            text-transform: uppercase;
         }
 
         button:hover {
@@ -216,6 +208,42 @@
 
         .fields input {
             min-width: 12rem;
+        }
+
+        #templateTabs {
+            display: flex;
+            align-items: flex-end;
+            min-width: 0;
+            min-height: 2.35rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.35rem 0.35rem 0;
+            border-bottom: 1px solid #55595d;
+            background: #080909;
+        }
+
+        .template-tab {
+            flex: 0 0 auto;
+            position: relative;
+            min-width: 8rem;
+            max-width: 14rem;
+            min-height: 2rem;
+            padding: 0.35rem 1.25rem 0.35rem 0.75rem;
+            overflow: hidden;
+            border: 1px solid #55595d;
+            border-bottom: 0;
+            border-radius: 0;
+            background: #1c1f21;
+            color: var(--muted);
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .template-tab.active {
+            background: #000;
+            color: var(--accent);
+            border-color: var(--accent);
+            box-shadow: inset 0 0.25rem 0 var(--accent);
         }
 
         .editor-shell {
@@ -438,7 +466,7 @@
 
         @media (max-width: 650px) {
             main {
-                grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+                grid-template-rows: auto auto auto minmax(0, 1fr) auto;
             }
 
             .work-area {
@@ -455,13 +483,13 @@
 </head>
 <body>
     <main>
-        <h1>3den Enhanced Briefing Editor</h1>
-
         <section class="fields">
             <label>Subject: <input id="subject" value="Diary"></label>
             <label>Title: <input id="title"></label>
             <button type="button" id="showTitleToggle" aria-pressed="true">Show title: Yes</button>
         </section>
+
+        <div id="templateTabs" aria-label="Template tabs"></div>
 
         <div class="work-area">
             <div class="editor-shell">
@@ -483,7 +511,7 @@
                         <div id="markerMenu" class="open"></div>
                     </div>
                     <input id="markerName" type="hidden" value="">
-                    <button type="button" data-tag="Marker">Marker</button>
+                    <button type="button" data-tag="Marker">ADD MARKER TAG</button>
                 </fieldset>
 
                 <fieldset class="control-group">
@@ -491,7 +519,7 @@
                     <label>Path: <input id="imagePath" value="\a3\data_f\flags\flag_altis_co.paa"></label>
                     <label>Width: <input id="imageWidth" type="number" value="300"></label>
                     <label>Height: <input id="imageHeight" type="number" value="150"></label>
-                    <button type="button" data-tag="Image">Image</button>
+                    <button type="button" data-tag="Image">ADD IMAGE TAG</button>
                 </fieldset>
 
                 <fieldset class="control-group">
@@ -515,7 +543,7 @@
                             <option>TahomaB</option>
                         </select>
                     </label>
-                    <button type="button" data-tag="Font">Font</button>
+                    <button type="button" data-tag="Font">ADD FONT TAG</button>
                 </fieldset>
 
                 <fieldset class="control-group">
@@ -530,12 +558,9 @@
 
                 <fieldset class="control-group">
                     <legend>Templates:</legend>
-                    <select id="templateList" aria-label="Briefing templates"></select>
                     <div class="template-actions">
                         <button type="button" id="createTemplate">Create</button>
-                        <button type="button" id="applyTemplate">Apply</button>
                         <button type="button" id="deleteTemplate">Delete</button>
-                        <button type="button" id="copyText">Copy text</button>
                     </div>
                 </fieldset>
 
@@ -578,7 +603,7 @@
         const showTitleToggle = document.getElementById("showTitleToggle");
         let showTitle = true;
         const status = document.getElementById("status");
-        const templateList = document.getElementById("templateList");
+        const templateTabs = document.getElementById("templateTabs");
         const exportOutput = document.getElementById("exportOutput");
         const exportText = document.getElementById("exportText");
         const sqfEditorOutput = document.getElementById("sqfEditorOutput");
@@ -591,7 +616,14 @@
         const markerName = document.getElementById("markerName");
         let activeExpressionField = expression;
         let scenarioMarkers = [];
-        let templates = [];
+        let templates = Array.from({ length: 30 }, (_, index) => ({
+            title: `Placeholder Template ${index + 1}`,
+            subject: index % 2 === 0 ? "Diary" : "Intel",
+            text: `<t size='1.4' color='#61d6f9'>Placeholder Template ${index + 1}</t><br/><br/><t underline='1'>Test briefing</t><br/>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.<br/><br/><marker name='marker_${index + 1}'>Marker ${index + 1}</marker><br/><font color='#f39c12' size='1.1' face='RobotoCondensedBold'>Template ${index + 1}</font>`,
+            showTitle: index % 3 !== 0,
+            created: new Date(Date.now() - index * 60000).toISOString()
+        }));
+        let activeTemplateIndex = -1;
 
         const encodeBase64 = (value) => {
             const bytes = new TextEncoder().encode(value);
@@ -865,13 +897,35 @@
         };
 
         const refreshTemplates = () => {
-            templateList.replaceChildren();
+            templateTabs.replaceChildren();
             templates.forEach((template, index) => {
-                const option = document.createElement("option");
-                option.value = index;
-                option.textContent = template.title || `Template ${index + 1}`;
-                templateList.appendChild(option);
+                const tab = document.createElement("button");
+                tab.type = "button";
+                tab.className = "template-tab";
+                tab.textContent = template.title || `Template ${index + 1}`;
+                tab.setAttribute("aria-selected", index === activeTemplateIndex);
+                tab.classList.toggle("active", index === activeTemplateIndex);
+                tab.addEventListener("click", () => applyTemplate(index));
+                templateTabs.appendChild(tab);
             });
+        };
+
+        const applyTemplate = (index) => {
+            const template = templates[index];
+            if (!template) {
+                return;
+            }
+
+            activeTemplateIndex = index;
+            title.value = template.title;
+            subject.value = template.subject;
+            showTitle = template.showTitle;
+            showTitleToggle.setAttribute("aria-pressed", showTitle);
+            showTitleToggle.textContent = `Show title: ${showTitle ? "Yes" : "No"}`;
+            editor.value = template.text;
+            refreshTemplates();
+            updateEditor();
+            status.textContent = `Template applied: ${template.title}`;
         };
 
         document.getElementById("createTemplate").addEventListener("click", () => {
@@ -884,31 +938,20 @@
             });
             refreshTemplates();
             persistTemplates();
-            templateList.value = templates.length - 1;
+            applyTemplate(templates.length - 1);
             status.textContent = "Template created";
         });
 
-        document.getElementById("applyTemplate").addEventListener("click", () => {
-            const template = templates[Number(templateList.value)];
-            if (!template) {
-                return;
-            }
-            title.value = template.title;
-            subject.value = template.subject;
-            showTitle = template.showTitle;
-            showTitleToggle.setAttribute("aria-pressed", showTitle);
-            showTitleToggle.textContent = `Show title: ${showTitle ? "Yes" : "No"}`;
-            editor.value = template.text;
-            updateEditor();
-            status.textContent = "Template applied";
-        });
-
         document.getElementById("deleteTemplate").addEventListener("click", () => {
-            const index = Number(templateList.value);
-            if (Number.isInteger(index) && templates[index]) {
+            const index = activeTemplateIndex;
+            if (index >= 0 && templates[index]) {
                 templates.splice(index, 1);
+                activeTemplateIndex = Math.min(index, templates.length - 1);
                 refreshTemplates();
                 persistTemplates();
+                if (activeTemplateIndex >= 0) {
+                    applyTemplate(activeTemplateIndex);
+                }
                 status.textContent = "Template deleted";
             }
         });
@@ -918,11 +961,6 @@
         if (typeof A3API !== "undefined") {
             A3API.SendAlert("ENH_TEMPLATE_LOAD");
         }
-
-        document.getElementById("copyText").addEventListener("click", async () => {
-            await navigator.clipboard.writeText(editor.value);
-            status.textContent = "Briefing text copied";
-        });
 
         document.getElementById("exportButton").addEventListener("click", exportBriefing);
         document.getElementById("copyExport").addEventListener("click", async () => {
