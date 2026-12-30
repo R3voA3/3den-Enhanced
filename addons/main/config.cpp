@@ -30,6 +30,7 @@
 #include "\x\enh\addons\main\GUI\textureFinder.hpp"
 #include "\x\enh\addons\main\GUI\variableViewer.hpp"
 #include "\x\enh\addons\main\GUI\zeusAddons.hpp"
+#include "\x\enh\addons\main\GUI\BriefingEditor2\BriefingEditor2.hpp"
 
 // Improved vanilla GUIs
 #include "\x\enh\addons\main\GUI\RscDebugConsole.hpp"

@@ -110,6 +110,7 @@ class CfgFunctions
         {
             file = "\x\enh\addons\main\cfgFunctions\3DENBriefingEditor";
             class briefingEditor {};
+            class briefingEditor2_onLoad {};
         };
         class 3DENCFGS
         {
