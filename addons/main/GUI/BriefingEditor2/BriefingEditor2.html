@@ -1,0 +1,960 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3den Enhanced Briefing Editor</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #1a1d20;
+            --panel: #080909;
+            --panel-alt: #24272a;
+            --border: #55595d;
+            --text: #f5f6f7;
+            --muted: #b4b7b9;
+            --accent: #d6a62a;
+            --tag: #61d6f9;
+            --entity: #f39c12;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--background);
+            color: var(--text);
+            font-family: sans-serif;
+        }
+
+        main {
+            display: grid;
+            grid-template-rows: auto auto minmax(0, 1fr) auto;
+            gap: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+        }
+
+        h1 {
+            margin: 0;
+            padding: 0.35rem 0.55rem;
+            background: var(--accent);
+            color: #151515;
+            font-size: 1.05rem;
+            font-weight: bold;
+        }
+
+        .fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .work-area {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 24rem;
+            gap: 0;
+            min-height: 0;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            min-height: 0;
+            overflow: auto;
+            padding: 0.55rem;
+            border-left: 1px solid #000;
+            background: var(--panel-alt);
+        }
+
+        .control-group {
+            display: grid;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0.65rem;
+            border: 1px solid #3d4144;
+            border-radius: 0;
+            background: #1c1f21;
+        }
+
+        .control-group legend {
+            padding: 0 0.35rem;
+            color: #f0c34f;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        .button-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.4rem;
+        }
+
+        .control-group label {
+            display: grid;
+            grid-template-columns: 6rem minmax(0, 1fr);
+        }
+
+        .control-group input,
+        .control-group select,
+        .control-group button {
+            min-width: 0;
+            width: 100%;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--muted);
+        }
+
+        #showTitleToggle {
+            min-width: 6.5rem;
+            border: 0;
+            background: #000;
+        }
+
+        #showTitleToggle[aria-pressed="true"] {
+            color: var(--accent);
+        }
+
+        .marker-picker {
+            position: relative;
+        }
+
+        #markerToggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        #markerToggle img,
+        #markerMenu img {
+            width: 1.25rem;
+            height: 1.25rem;
+            object-fit: contain;
+        }
+
+        #markerMenu {
+            position: absolute;
+            z-index: 5;
+            right: 0;
+            left: 0;
+            display: none;
+            max-height: 12rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: #080909;
+        }
+
+        #markerMenu.open {
+            display: block;
+        }
+
+        .marker-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            min-height: 2rem;
+            border: 0;
+            border-radius: 0;
+            background: #080909;
+            text-align: left;
+        }
+
+        .marker-option:hover {
+            background: #24272a;
+        }
+
+        input,
+        select,
+        button,
+        textarea {
+            border: 0;
+            border-radius: 0;
+            background: var(--panel);
+            color: var(--text);
+            font: inherit;
+        }
+
+        input,
+        select {
+            min-height: 1.8rem;
+            padding: 0.25rem 0.4rem;
+            border-color: #66696c;
+        }
+
+        button {
+            min-height: 1.8rem;
+            padding: 0.25rem 0.55rem;
+            cursor: pointer;
+            border: 0;
+            border-radius: 0;
+            background: #000;
+        }
+
+        button:hover {
+            background: #111;
+        }
+
+        .fields {
+            padding: 0.55rem;
+            border-bottom: 1px solid #000;
+            background: var(--panel-alt);
+        }
+
+        .fields input {
+            min-width: 12rem;
+        }
+
+        .editor-shell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            margin: 0.55rem;
+            border: 1px solid #050505;
+            border-radius: 0;
+            background: var(--panel);
+        }
+
+        #highlight,
+        #editor {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+
+        #highlight {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        #editor {
+            position: relative;
+            z-index: 1;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: var(--text);
+            overflow: auto;
+        }
+
+        #editor::selection {
+            color: transparent;
+            background: rgba(97, 214, 249, 0.35);
+        }
+
+        .syntax-entity {
+            color: var(--entity);
+        }
+
+        .syntax-t,
+        .syntax-font {
+            color: #61d6f9;
+        }
+
+        .syntax-br {
+            color: #b9a2ff;
+        }
+
+        .syntax-marker {
+            color: #7fff00;
+        }
+
+        .syntax-img {
+            color: #ff7f50;
+        }
+
+        .syntax-execute,
+        .syntax-executeclose {
+            color: #ffd700;
+        }
+
+        .syntax-a {
+            color: #00bfff;
+        }
+
+        .template-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.4rem;
+        }
+
+        #status {
+            min-height: 1.25rem;
+            padding: 0.25rem 0.55rem;
+            border-top: 1px solid #000;
+            color: var(--muted);
+            background: #080808;
+            font-size: 0.875rem;
+        }
+
+        #exportOutput {
+            position: fixed;
+            inset: 10%;
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+            border: 1px solid var(--accent);
+            background: #10161d;
+            box-shadow: 0 0 2rem #000;
+        }
+
+        #exportOutput.open {
+            display: flex;
+        }
+
+        #exportText {
+            flex: 1;
+            width: 100%;
+            resize: none;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+        }
+
+        #sqfEditorOutput {
+            position: fixed;
+            inset: 12%;
+            z-index: 20;
+            display: none;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 1px solid var(--accent);
+            background: #10161d;
+            box-shadow: 0 0 2rem #000;
+        }
+
+        #sqfEditorOutput.open {
+            display: grid;
+        }
+
+        #sqfEditorOutput h2 {
+            margin: 0;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .sqf-editor-shell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        #sqfHighlight,
+        #sqfEditor {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre;
+            overflow: auto;
+        }
+
+        #sqfHighlight {
+            position: absolute;
+            inset: 0;
+            color: #f5f6f7;
+            pointer-events: none;
+        }
+
+        #sqfEditor {
+            position: relative;
+            z-index: 1;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: #f5f6f7;
+        }
+
+        .sqf-keyword {
+            color: #61d6f9;
+        }
+
+        .sqf-string {
+            color: #7fff00;
+        }
+
+        .sqf-comment {
+            color: #808080;
+        }
+
+        .sqf-number {
+            color: #f39c12;
+        }
+
+        .dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .dialog-actions button {
+            width: 6rem;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 900px) {
+            .work-area {
+                grid-template-columns: minmax(0, 1fr) 20rem;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+            main {
+                grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+            }
+
+            .work-area {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(0, 1fr) auto;
+            }
+
+            .controls {
+                max-height: 14rem;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>3den Enhanced Briefing Editor</h1>
+
+        <section class="fields">
+            <label>Subject: <input id="subject" value="Diary"></label>
+            <label>Title: <input id="title"></label>
+            <button type="button" id="showTitleToggle" aria-pressed="true">Show title: Yes</button>
+        </section>
+
+        <div class="work-area">
+            <div class="editor-shell">
+                <pre id="highlight" aria-hidden="true"><span class="syntax-t">&lt;t size='1.5' color='#61d6f9'&gt;</span>Mission Briefing<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-br">&lt;br/&gt;</span><span class="syntax-t">&lt;t underline='1'&gt;</span>Briefing text<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span>
+</pre>
+                <textarea id="editor" aria-label="Briefing Structured Text" spellcheck="false"></textarea>
+            </div>
+
+            <aside class="controls" aria-label="Briefing formatting controls">
+                <fieldset class="control-group">
+                    <legend>Text:</legend>
+                    <p>Press Shift + Enter to insert a linebreak tag.</p>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend>Marker:</legend>
+                    <div class="marker-picker">
+                        <button type="button" id="markerToggle">No scenario markers</button>
+                        <div id="markerMenu" class="open"></div>
+                    </div>
+                    <input id="markerName" type="hidden" value="">
+                    <button type="button" data-tag="Marker">Marker</button>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend>Image:</legend>
+                    <label>Path: <input id="imagePath" value="\a3\data_f\flags\flag_altis_co.paa"></label>
+                    <label>Width: <input id="imageWidth" type="number" value="300"></label>
+                    <label>Height: <input id="imageHeight" type="number" value="150"></label>
+                    <button type="button" data-tag="Image">Image</button>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend>Font:</legend>
+                    <label>Size: <input id="fontSize" type="number" value="1" step="0.1"></label>
+                    <label>Color: <input id="fontColor" type="color" value="#61d6f9"></label>
+                    <label>Face:
+                        <select id="fontFace">
+                            <option>EtelkaMonospacePro</option>
+                            <option>EtelkaMonospaceProBold</option>
+                            <option>EtelkaNarrowMediumPro</option>
+                            <option>LCD14</option>
+                            <option>LucidaConsoleB</option>
+                            <option>PuristaBold</option>
+                            <option>PuristaLight</option>
+                            <option>PuristaMedium</option>
+                            <option>PuristaSemibold</option>
+                            <option>RobotoCondensed</option>
+                            <option>RobotoCondensedBold</option>
+                            <option>RobotoCondensedLight</option>
+                            <option>TahomaB</option>
+                        </select>
+                    </label>
+                    <button type="button" data-tag="Font">Font</button>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend>Execute:</legend>
+                    <label>Execute:
+                        <input id="expression" placeholder="SQF expression">
+                    </label>
+                    <label>Execute close:
+                        <input id="expressionClose" placeholder="SQF expression">
+                    </label>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend>Templates:</legend>
+                    <select id="templateList" aria-label="Briefing templates"></select>
+                    <div class="template-actions">
+                        <button type="button" id="createTemplate">Create</button>
+                        <button type="button" id="applyTemplate">Apply</button>
+                        <button type="button" id="deleteTemplate">Delete</button>
+                        <button type="button" id="copyText">Copy text</button>
+                    </div>
+                </fieldset>
+
+                <button type="button" id="exportButton">Export SQF</button>
+            </aside>
+        </div>
+
+        <div id="status">789 characters</div>
+    </main>
+
+    <section id="exportOutput" aria-label="Exported SQF" class="">
+        <strong>Exported briefing code:</strong>
+        <textarea id="exportText" readonly=""></textarea>
+        <div>
+            <div class="dialog-actions">
+                <button type="button" id="copyExport">COPY</button>
+                <button type="button" id="closeExport">CLOSE</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sqfEditorOutput" aria-label="SQF expression editor" class="">
+        <h2>SQF Expression:</h2>
+        <div class="sqf-editor-shell">
+            <pre id="sqfHighlight" aria-hidden="true">
+</pre>
+            <textarea id="sqfEditor" spellcheck="false"></textarea>
+        </div>
+        <div class="dialog-actions">
+            <button type="button" id="sqfCancel">CANCEL</button>
+            <button type="button" id="sqfOk">OK</button>
+        </div>
+    </section>
+
+    <script>
+        const editor = document.getElementById("editor");
+        const highlight = document.getElementById("highlight");
+        const subject = document.getElementById("subject");
+        const title = document.getElementById("title");
+        const showTitleToggle = document.getElementById("showTitleToggle");
+        let showTitle = true;
+        const status = document.getElementById("status");
+        const templateList = document.getElementById("templateList");
+        const exportOutput = document.getElementById("exportOutput");
+        const exportText = document.getElementById("exportText");
+        const sqfEditorOutput = document.getElementById("sqfEditorOutput");
+        const sqfEditor = document.getElementById("sqfEditor");
+        const sqfHighlight = document.getElementById("sqfHighlight");
+        const expression = document.getElementById("expression");
+        const expressionClose = document.getElementById("expressionClose");
+        const markerToggle = document.getElementById("markerToggle");
+        const markerMenu = document.getElementById("markerMenu");
+        const markerName = document.getElementById("markerName");
+        let activeExpressionField = expression;
+        let scenarioMarkers = [];
+        let templates = [];
+
+        const encodeBase64 = (value) => {
+            const bytes = new TextEncoder().encode(value);
+            let binary = "";
+            bytes.forEach((byte) => {
+                binary += String.fromCharCode(byte);
+            });
+            return btoa(binary);
+        };
+
+        const decodeBase64 = (value) => {
+            const binary = atob(value);
+            const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+        };
+
+        window.setStoredTemplates = (storedTemplates) => {
+            templates = storedTemplates.map(([encodedTitle, encodedText, encodedSubject, encodedShowTitle]) => ({
+                title: decodeBase64(encodedTitle),
+                text: decodeBase64(encodedText),
+                subject: decodeBase64(encodedSubject),
+                showTitle: decodeBase64(encodedShowTitle) === "true",
+                created: new Date().toISOString()
+            }));
+            refreshTemplates();
+            status.textContent = `${templates.length} saved template(s) loaded`;
+        };
+
+        const persistTemplates = () => {
+            if (typeof A3API === "undefined") {
+                status.textContent = "Templates are available in this preview session only";
+                return;
+            }
+
+            const payload = templates.map((template) => [
+                encodeBase64(template.title),
+                encodeBase64(template.text),
+                encodeBase64(template.subject),
+                encodeBase64(String(template.showTitle))
+            ].join("|")).join("~");
+            A3API.SendAlert(`ENH_TEMPLATE_SAVE:${payload}`);
+        };
+
+        const escapeHtml = (value) => value
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+
+        const highlightStructuredText = (value) => {
+            const tokenPattern = /<\/?[a-z][^>]*>|&(?:#\d+|#x[\da-f]+|[a-z][\da-z]+);/gi;
+            let result = "";
+            let offset = 0;
+
+            for (const match of value.matchAll(tokenPattern)) {
+                result += escapeHtml(value.slice(offset, match.index));
+                const tagMatch = match[0].match(/^<\/?\s*([a-z]+)/i);
+                const tagName = tagMatch ? tagMatch[1].toLowerCase() : "";
+                const className = match[0].startsWith("&")
+                    ? "syntax-entity"
+                    : `syntax-${tagName || "tag"}`;
+                result += `<span class="${className}">${escapeHtml(match[0])}</span>`;
+                offset = match.index + match[0].length;
+            }
+
+            return result + escapeHtml(value.slice(offset)) + "\n";
+        };
+
+        const highlightSqf = (value) => {
+            const tokenPattern = /(\/\*[\s\S]*?\*\/|\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(?:if|then|else|exitWith|for|from|to|do|while|switch|case|default|private|params|call|spawn|true|false|nil)\b|\b\d+(?:\.\d+)?\b/gi;
+            let result = "";
+            let offset = 0;
+
+            for (const match of value.matchAll(tokenPattern)) {
+                result += escapeHtml(value.slice(offset, match.index));
+                let className = "sqf-number";
+                if (match[1]) {
+                    className = "sqf-comment";
+                } else if (match[2]) {
+                    className = "sqf-string";
+                } else if (/^(if|then|else|exitWith|for|from|to|do|while|switch|case|default|private|params|call|spawn|true|false|nil)$/i.test(match[0])) {
+                    className = "sqf-keyword";
+                }
+                result += `<span class="${className}">${escapeHtml(match[0])}</span>`;
+                offset = match.index + match[0].length;
+            }
+
+            return result + escapeHtml(value.slice(offset)) + "\n";
+        };
+
+        const updateSqfEditor = () => {
+            sqfHighlight.innerHTML = highlightSqf(sqfEditor.value);
+            sqfHighlight.scrollTop = sqfEditor.scrollTop;
+            sqfHighlight.scrollLeft = sqfEditor.scrollLeft;
+        };
+
+        const openSqfEditor = () => {
+            sqfEditor.value = activeExpressionField.value;
+            updateSqfEditor();
+            sqfEditorOutput.classList.add("open");
+            sqfEditor.focus();
+        };
+
+        const closeSqfEditor = () => {
+            sqfEditorOutput.classList.remove("open");
+        };
+
+        expression.addEventListener("click", () => {
+            activeExpressionField = expression;
+            openSqfEditor();
+        });
+
+        showTitleToggle.addEventListener("click", () => {
+            showTitle = !showTitle;
+            showTitleToggle.setAttribute("aria-pressed", showTitle);
+            showTitleToggle.textContent = `Show title: ${showTitle ? "Yes" : "No"}`;
+        });
+        expressionClose.addEventListener("click", () => {
+            activeExpressionField = expressionClose;
+            openSqfEditor();
+        });
+        sqfEditor.addEventListener("input", updateSqfEditor);
+        sqfEditor.addEventListener("scroll", updateSqfEditor);
+        sqfEditor.addEventListener("keydown", (event) => {
+            if (event.key === "Tab") {
+                event.preventDefault();
+                const start = sqfEditor.selectionStart;
+                const end = sqfEditor.selectionEnd;
+                sqfEditor.setRangeText("    ", start, end, "end");
+                updateSqfEditor();
+            }
+        });
+        document.getElementById("sqfOk").addEventListener("click", () => {
+            activeExpressionField.value = sqfEditor.value;
+            replaceSelection(makeTag(activeExpressionField === expression ? "Execute" : "ExecuteClose"));
+            closeSqfEditor();
+        });
+        document.getElementById("sqfCancel").addEventListener("click", closeSqfEditor);
+
+        const updateEditor = () => {
+            highlight.innerHTML = highlightStructuredText(editor.value);
+            highlight.scrollTop = editor.scrollTop;
+            highlight.scrollLeft = editor.scrollLeft;
+            status.textContent = `${editor.value.length} characters`;
+        };
+
+        const selectedText = () => editor.value.slice(editor.selectionStart, editor.selectionEnd);
+
+        const replaceSelection = (value) => {
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            editor.setRangeText(value, start, end, "end");
+            editor.focus();
+            updateEditor();
+        };
+
+        const makeTag = (tag) => {
+            const text = selectedText();
+            switch (tag) {
+                case "Linebreak":
+                    return "<br/>";
+                case "Marker":
+                    return `<marker name='${markerName.value}'>${text}</marker>`;
+                case "Image":
+                    return `<img image='${document.getElementById("imagePath").value}' width='${document.getElementById("imageWidth").value}' height='${document.getElementById("imageHeight").value}'/>`;
+                case "Font":
+                    return `<font color='${document.getElementById("fontColor").value}' size='${document.getElementById("fontSize").value}' face='${document.getElementById("fontFace").value}'>${text}</font>`;
+                case "Execute":
+                    return `<execute expression='${document.getElementById("expression").value}'>${text}</execute>`;
+                case "ExecuteClose":
+                    return `<executeClose expression='${document.getElementById("expressionClose").value}'>${text}</executeClose>`;
+                default:
+                    return text;
+            }
+        };
+
+        const loadMarkerIcon = (image, iconPath) => {
+            if (!iconPath || typeof A3API === "undefined") {
+                return;
+            }
+
+            const normalizedPath = iconPath
+                .replace(/^\\+/, "")
+                .replace(/\//g, "\\");
+
+            A3API.RequestTexture(normalizedPath, 512).then((dataUrl) => {
+                image.src = dataUrl;
+            }).catch(() => {
+                image.removeAttribute("src");
+            });
+        };
+
+        const selectMarker = (marker) => {
+            markerName.value = marker.name;
+            markerToggle.replaceChildren();
+
+            const image = document.createElement("img");
+            image.alt = "";
+            loadMarkerIcon(image, marker.icon);
+            markerToggle.appendChild(image);
+            markerToggle.append(document.createTextNode(marker.text));
+            markerMenu.classList.remove("open");
+        };
+
+        window.setScenarioMarkers = (markers) => {
+            scenarioMarkers = markers.map(([encodedName, encodedText, encodedIcon]) => ({
+                name: atob(encodedName),
+                text: atob(encodedText),
+                icon: atob(encodedIcon)
+            }));
+            markerMenu.replaceChildren();
+
+            scenarioMarkers.forEach(({ name, text, icon }) => {
+                const option = document.createElement("button");
+                option.type = "button";
+                option.className = "marker-option";
+
+                const image = document.createElement("img");
+                image.alt = "";
+                loadMarkerIcon(image, icon);
+                option.appendChild(image);
+                option.appendChild(document.createTextNode(text));
+                option.addEventListener("click", () => selectMarker({ name, text, icon }));
+                markerMenu.appendChild(option);
+            });
+
+            if (scenarioMarkers.length > 0) {
+                selectMarker({
+                    name: scenarioMarkers[0].name,
+                    text: scenarioMarkers[0].text,
+                    icon: scenarioMarkers[0].icon
+                });
+            } else {
+                markerToggle.textContent = "No scenario markers";
+                markerName.value = "";
+            }
+        };
+
+        markerToggle.addEventListener("click", () => {
+            markerMenu.classList.toggle("open");
+        });
+
+        markerMenu.addEventListener("wheel", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            markerMenu.scrollTop += event.deltaY;
+        }, { passive: false });
+
+        document.querySelectorAll("[data-tag]").forEach((button) => {
+            button.addEventListener("click", () => replaceSelection(makeTag(button.dataset.tag)));
+        });
+
+        const escapeSqfString = (value) => value.replaceAll('"', '""');
+
+        const exportBriefing = () => {
+            const briefingSubject = escapeSqfString(subject.value);
+            const briefingTitle = escapeSqfString(title.value);
+            const briefingText = escapeSqfString(editor.value);
+            const briefingShowTitle = showTitle;
+            let code = `player createDiaryRecord ["${briefingSubject}", ["${briefingTitle}", "${briefingText}"], taskNull, "", ${briefingShowTitle}];`;
+
+            if (subject.value !== "Diary") {
+                code = `player createDiarySubject ["${briefingSubject}", "${briefingSubject}"];\n${code}`;
+            }
+
+            exportText.value =
+                "// Code (SQF)\n\n" +
+                code +
+                "\n\n// Raw Text (Briefing Attribute, Task Description)\n\n" +
+                editor.value;
+            exportOutput.classList.add("open");
+        };
+
+        const refreshTemplates = () => {
+            templateList.replaceChildren();
+            templates.forEach((template, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = template.title || `Template ${index + 1}`;
+                templateList.appendChild(option);
+            });
+        };
+
+        document.getElementById("createTemplate").addEventListener("click", () => {
+            templates.push({
+                title: title.value,
+                subject: subject.value,
+                text: editor.value,
+                showTitle,
+                created: new Date().toISOString()
+            });
+            refreshTemplates();
+            persistTemplates();
+            templateList.value = templates.length - 1;
+            status.textContent = "Template created";
+        });
+
+        document.getElementById("applyTemplate").addEventListener("click", () => {
+            const template = templates[Number(templateList.value)];
+            if (!template) {
+                return;
+            }
+            title.value = template.title;
+            subject.value = template.subject;
+            showTitle = template.showTitle;
+            showTitleToggle.setAttribute("aria-pressed", showTitle);
+            showTitleToggle.textContent = `Show title: ${showTitle ? "Yes" : "No"}`;
+            editor.value = template.text;
+            updateEditor();
+            status.textContent = "Template applied";
+        });
+
+        document.getElementById("deleteTemplate").addEventListener("click", () => {
+            const index = Number(templateList.value);
+            if (Number.isInteger(index) && templates[index]) {
+                templates.splice(index, 1);
+                refreshTemplates();
+                persistTemplates();
+                status.textContent = "Template deleted";
+            }
+        });
+
+        refreshTemplates();
+
+        if (typeof A3API !== "undefined") {
+            A3API.SendAlert("ENH_TEMPLATE_LOAD");
+        }
+
+        document.getElementById("copyText").addEventListener("click", async () => {
+            await navigator.clipboard.writeText(editor.value);
+            status.textContent = "Briefing text copied";
+        });
+
+        document.getElementById("exportButton").addEventListener("click", exportBriefing);
+        document.getElementById("copyExport").addEventListener("click", async () => {
+            await navigator.clipboard.writeText(exportText.value);
+            status.textContent = "Export copied";
+        });
+        document.getElementById("closeExport").addEventListener("click", () => {
+            exportOutput.classList.remove("open");
+        });
+
+        editor.addEventListener("input", updateEditor);
+        editor.addEventListener("scroll", updateEditor);
+        editor.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" && event.shiftKey) {
+                event.preventDefault();
+                replaceSelection("<br/>");
+                return;
+            }
+
+            if (event.key !== "Tab") {
+                return;
+            }
+
+            event.preventDefault();
+            replaceSelection("    ");
+        });
+
+        editor.value =
+            "<t size='1.5' color='#61d6f9'>Mission Briefing</t><br/>" +
+            "<t underline='1'>Briefing text</t>";
+        updateEditor();
+    </script>
+
+
+</body></html>
