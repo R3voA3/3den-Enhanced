@@ -3,65 +3,13 @@ class CfgFunctions
     class 3denEnhanced
     {
         tag = "ENH";
-        class 3DENCommandPalette
-        {
-            file = "\x\enh\addons\main\cfgFunctions\3DENCommandPalette";
-            class 3DENCommandPalette_addCommand {};
-            class 3DENCommandPalette_collectCommands {};
-            class 3DENCommandPalette_execCommand {};
-            class 3DENCommandPalette_init {};
-            class 3DENCommandPalette_readJSONFile {};
-            class 3DENCommandPalette_search {};
-        };
-        class 3DENEventHandlers
-        {
-            file = "\x\enh\addons\main\cfgFunctions\3DENEventHandlers";
-            class EH_init {};
-            class EH_onEditableEntityAdded {};
-            class EH_onMissionLoad {};
-            class EH_onMissionNew {};
-            class EH_onMissionPreview {};
-            class EH_onMissionPreviewEnd {};
-            class EH_onTerrainNew {};
-        };
-        class 3DENInterface
-        {
-            file = "\x\enh\addons\main\cfgFunctions\3DENInterface";
-            class 3DENMinimap {};
-            class 3DENShowCustomMarkerShape {};
-            class adjustTitleTextWidth {};
-            class assetBrowser_collapse {};
-            class assetBrowser_modFilter {};
-            class entityList_addTooltips {};
-            class favoritesList {};
-            class locationList_enhanced {};
-        };
-        class 3DENLayers
-        {
-            file = "\x\enh\addons\main\cfgFunctions\3DENLayers";
-            class deleteEmptyLayers {};
-            class getDefaultLayer {};
-            class moveIntoDefaultLayer {};
-            class toggleDefaultLayer {};
-        };
-        class 3DENRadio
-        {
-            file = "\x\enh\addons\main\cfgFunctions\3DENRadio";
-            class 3DENRadio_exportClassname {};
-            class 3DENRadio_handlePlaylist {};
-            class 3DENRadio_onLoad {};
-            class 3DENRadio_playNewSong {};
-            class 3DENRadio_searchList {};
-            class 3DENRadio_timelineControl {};
-            class 3DENRadio_toggleRadio {};
-        };
         class 3DENAttributes
         {
             file = "\x\enh\addons\main\cfgFunctions\3DENAttributes";
             class advancedDamage_onAttributeLoad {};
             class advancedDamage_onAttributeSave {};
-            class airdrop_onAttributeLoad {};
-            class airdrop_onAttributeSave {};
+            class airDrop_onAttributeLoad {};
+            class airDrop_onAttributeSave {};
             class ambientAnimations_initInEditor {};
             class ambientAnimations_onAttributeLoad {};
             class ambientAnimations_onAttributeSave {};
@@ -70,8 +18,8 @@ class CfgFunctions
             class cfgMusic_onAttributeLoad {};
             class cfgMusic_onAttributeSave {};
             class debugOptions_init {};
-            class dynamicSkill_onAttributeLoad {};
-            class dynamicSkill_onAttributeSave {};
+            class dynamicskill_onAttributeLoad {};
+            class dynamicskill_onAttributesave {};
             class dynamicSkill_toggleControlsState {};
             class establishingShot_onAttributeLoad {};
             class establishingShot_onAttributeSave {};
@@ -88,9 +36,9 @@ class CfgFunctions
             class introText_onAttributeSave {};
             class mapIndicators_onAttributeLoad {};
             class mapIndicators_onAttributeSave {};
+            class markerColor_editChanged {};
             class markerColor_fillLBHistory {};
             class markerColor_onAttributeLoad {};
-            class markerColor_editChanged {};
             class markerShape_onAttributeLoad {};
             class markerShape_onAttributeSave {};
             class missionEndingCasualties_initDebriefingCombo {};
@@ -122,25 +70,15 @@ class CfgFunctions
             class CFGS_onLoad {};
             class CFGS_playOrCopy {};
         };
-        class Common
+        class 3DENCommandPalette
         {
-            file = "\x\enh\addons\main\cfgFunctions\common";
-            class all3DENSelected {};
-            class array3FromClipboard {};
-            class createHashValue {};
-            class floatToTime {};
-            class formatInteger {};
-            class getConfigSourceAddon {};
-            class hasStorage {};
-            class initSearchControls {};
-            class isObjSelectionIdentical {};
-            class parseShortcut {};
-            class systemTimeFormatted {};
-        };
-        class Debug
-        {
-            file = "\x\enh\addons\main\cfgFunctions\debug";
-            class productInfo {};
+            file = "\x\enh\addons\main\cfgFunctions\3DENCommandPalette";
+            class 3DENCommandPalette_addCommand {};
+            class 3DENCommandPalette_collectCommands {};
+            class 3DENCommandPalette_execCommand {};
+            class 3DENCommandPalette_init {};
+            class 3DENCommandPalette_readJSONFile {};
+            class 3DENCommandPalette_search {};
         };
         class 3DENEquipmentStorageEditor
         {
@@ -169,28 +107,25 @@ class CfgFunctions
             class ESE_sort {};
             class ESE_toggleVirtual {};
         };
-        class FunctionsViewer
+        class 3DENEventHandlers
         {
-            file = "\x\enh\addons\main\cfgFunctions\functionsViewer";
-            class functionsViewer_copy {};
-            class functionsViewer_fillCtrlTV {};
-            class functionsViewer_getFunctionsData {};
-            class functionsViewer_incrementKey {};
-            class functionsViewer_onLoad {};
-            class functionsViewer_onTreeSelChanged {};
-            class functionsViewer_recompileSelected {};
-            class functionsViewer_searchkey {};
-            class functionsViewer_setUpMenuStrip {};
-            class functionsViewer_togglePanel {};
+            file = "\x\enh\addons\main\cfgFunctions\3DENEventHandlers";
+            class EH_init {};
+            class EH_onEditableEntityAdded {};
+            class EH_onMissionLoad {};
+            class EH_onMissionNew {};
+            class EH_onMissionPreview {};
+            class EH_onMissionPreviewEnd {};
+            class EH_onTerrainNew {};
         };
         class 3DENGarrison
         {
             file = "\x\enh\addons\main\cfgFunctions\3DENGarrison";
-            class garrison_onLoad {};
             class garrison_draw {};
-            class garrison_fillBuildings {};
-            class garrison_onUnload {};
-            class garrison_updateValues {};
+            class garrison_fillbuildings {};
+            class garrison_onload {};
+            class garrison_onunload {};
+            class garrison_updatevalues {};
         };
         class 3DENGarrison2
         {
@@ -198,44 +133,47 @@ class CfgFunctions
             class garrison2_draw3D {};
             class garrison2_exit {};
             class garrison2_fillBuildingPositions {};
+            class garrison2_isBuildingPositionEmpty {};
             class garrison2_main {};
             class garrison2_onEntityDragged {};
             class garrison2_onMouseButtonUp {};
             class garrison2_positionInBoundingBox {};
-            class garrison2_isBuildingPositionEmpty {};
         };
-        #ifdef ISDEV
-        class Internal
+        class 3DENInterface
         {
-            file = "\x\enh\addons\main\cfgFunctions\internal";
-            class internal_checkShortCutsDuplicates {};
-            class internal_exportAttributesToGitHub {};
-            class internal_exportContextMenuToGitHub {};
-            class internal_exportMenuStripToGitHub {};
-            class internal_iterTree {};
-            class internal_recompileFunctions {};
-            class internal_testDisplays {};
+            file = "\x\enh\addons\main\cfgFunctions\3DENInterface";
+            class 3DENMinimap {};
+            class 3DENShowCustomMarkerShape {};
+            class adjustTitleTextWidth {};
+            class assetBrowser_collapse {};
+            class assetBrowser_modFilter {};
+            class entityList_addTooltips {};
+            class favoritesList {};
+            class locationList_enhanced {};
         };
-        #endif
+        class 3DENLayers
+        {
+            file = "\x\enh\addons\main\cfgFunctions\3DENLayers";
+            class deleteEmptyLayers {};
+            class getDefaultLayer {};
+            class moveIntoDefaultLayer {};
+            class toggleDefaultLayer {};
+        };
+        class 3DENLoadoutTools
+        {
+            file = "\x\enh\addons\main\cfgFunctions\3DENLoadoutTools";
+            class loadoutTool {};
+            class pylonTools {};
+            class removeGear {};
+            class VHCTools {};
+        };
         class 3DENLog
         {
             file = "\x\enh\addons\main\cfgFunctions\3DENLog";
-            class logEntityInfo {};
             class exportGUIDefines {};
             class exportLoadout {};
             class exportWithLB {};
-        };
-        class Misc
-        {
-            file = "\x\enh\addons\main\cfgFunctions\misc";
-            class centerMapOnSelection {};
-            class createBackupMissionSQM {};
-            class deleteCrew {};
-            class iconPicker {};
-            class measureDistance {};
-            class switchTime {};
-            class toggleAttributes {};
-            class toggleGrass {};
+            class logEntityInfo {};
         };
         class 3DENModuleInformation
         {
@@ -252,8 +190,8 @@ class CfgFunctions
         class 3DENMoveTolayer
         {
             file = "\x\enh\addons\main\cfgFunctions\3DENMoveTolayer";
-            class moveToLayer_onLoad {};
             class moveToLayer_move {};
+            class moveToLayer_onLoad {};
         };
         class 3DENNameObjects
         {
@@ -267,6 +205,17 @@ class CfgFunctions
             class placementToolsUI {};
             class setOrientation {};
             class spaceEqually {};
+        };
+        class 3DENRadio
+        {
+            file = "\x\enh\addons\main\cfgFunctions\3DENRadio";
+            class 3DENRadio_exportClassname {};
+            class 3DENRadio_handlePlaylist {};
+            class 3DENRadio_onLoad {};
+            class 3DENRadio_playNewSong {};
+            class 3DENRadio_searchList {};
+            class 3DENRadio_timelineControl {};
+            class 3DENRadio_toggleRadio {};
         };
         class 3DENRPTViewer
         {
@@ -290,6 +239,69 @@ class CfgFunctions
             class textureFinder_findTextures {};
             class textureFinder_updatePreview {};
         };
+        class 3DENZeusAddons
+        {
+            file = "\x\enh\addons\main\cfgFunctions\3DENZeusAddons";
+            class zeusAddons {};
+        };
+        class Common
+        {
+            file = "\x\enh\addons\main\cfgFunctions\common";
+            class all3DENSelected {};
+            class array3FromClipboard {};
+            class createHashValue {};
+            class floatToTime {};
+            class formatInteger {};
+            class getConfigSourceAddon {};
+            class getScenarioSeed {};
+            class hasStorage {};
+            class initSearchControls {};
+            class isObjSelectionIdentical {};
+            class parseShortcut {};
+            class systemTimeFormatted {};
+        };
+        class Debug
+        {
+            file = "\x\enh\addons\main\cfgFunctions\debug";
+            class productInfo {};
+        };
+        class FunctionsViewer
+        {
+            file = "\x\enh\addons\main\cfgFunctions\functionsViewer";
+            class functionsViewer_copy {};
+            class functionsViewer_fillCtrlTV {};
+            class functionsViewer_getFunctionsData {};
+            class functionsViewer_incrementKey {};
+            class functionsViewer_onLoad {};
+            class functionsViewer_onTreeSelChanged {};
+            class functionsViewer_recompileSelected {};
+            class functionsViewer_searchKey {};
+            class functionsViewer_setUpMenuStrip {};
+            class functionsViewer_togglePanel {};
+        };
+        class Internal
+        {
+            file = "\x\enh\addons\main\cfgFunctions\internal";
+            class internal_checkShortCutsDuplicates {};
+            class internal_exportAttributesToGitHub {};
+            class internal_exportContextMenuToGitHub {};
+            class internal_exportMenuStripToGitHub {};
+            class internal_iterTree {};
+            class internal_recompileFunctions {};
+            class internal_testDisplays {};
+        };
+        class Misc
+        {
+            file = "\x\enh\addons\main\cfgFunctions\misc";
+            class centerMapOnSelection {};
+            class createBackupMissionSQM {};
+            class deleteCrew {};
+            class iconPicker {};
+            class measureDistance {};
+            class switchTime {};
+            class toggleAttributes {};
+            class toggleGrass {};
+        };
         class VariableViewer
         {
             file = "\x\enh\addons\main\cfgFunctions\variableViewer";
@@ -301,19 +313,6 @@ class CfgFunctions
             class variableViewer_onLNBSelChanged {};
             class variableViewer_onLoad {};
             class variableViewer_setOrCreate {};
-        };
-        class 3DENLoadoutTools
-        {
-            file = "\x\enh\addons\main\cfgFunctions\3DENLoadoutTools";
-            class loadoutTool {};
-            class removeGear {};
-            class pylonTools {};
-            class VHCTools {};
-        };
-        class 3DENZeusAddons
-        {
-            file = "\x\enh\addons\main\cfgFunctions\3DENZeusAddons";
-            class zeusAddons {};
         };
     };
 };
