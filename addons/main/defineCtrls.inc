@@ -47,6 +47,7 @@ class ctrlToolbox;
 class ctrlToolboxPictureKeepAspect;
 class ctrlTree;
 class ctrlXSliderH;
+class RscWebBrowser;
 class ScrollBar;
 
 // Default classes needed for ctrlMenuStrip to work
