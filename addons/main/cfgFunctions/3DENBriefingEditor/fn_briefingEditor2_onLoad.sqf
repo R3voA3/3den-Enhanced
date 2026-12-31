@@ -6,21 +6,33 @@ params ["_display"];
 
 private _ctrlBrowser = _display displayCtrl 100;
 
-private _fnc_sendTemplates = {
+private _fnc_sendTemplates =
+{
     params ["_ctrlBrowser"];
 
     private _templates = profileNamespace getVariable ["ENH_BriefingEditor_Templates", []];
-    private _encodedTemplates = _templates apply {
-        _x params [["_title", ""], ["_text", ""], ["_subject", "Diary"], ["", systemTime], ["_showTitle", true]];
+    private _encodedTemplates = _templates apply
+    {
+        _x params
+        [
+            ["_title", "", [""]],
+            ["_text", "", [""]],
+            ["_subject", "Diary", [""]],
+            ["_created", systemTime],
+            ["_showTitle", true, [true]]
+        ];
+
         [
             _ctrlBrowser ctrlWebBrowserAction ["ToBase64", _title],
             _ctrlBrowser ctrlWebBrowserAction ["ToBase64", _text],
             _ctrlBrowser ctrlWebBrowserAction ["ToBase64", _subject],
-            _ctrlBrowser ctrlWebBrowserAction ["ToBase64", str _showTitle]
+            _ctrlBrowser ctrlWebBrowserAction ["ToBase64", str _showTitle],
+            _ctrlBrowser ctrlWebBrowserAction ["ToBase64", str _created]
         ]
     };
 
-    _ctrlBrowser ctrlWebBrowserAction [
+    _ctrlBrowser ctrlWebBrowserAction
+    [
         "ExecJS",
         format ["window.setStoredTemplates(%1)", str _encodedTemplates]
     ];
@@ -28,10 +40,12 @@ private _fnc_sendTemplates = {
 
 uiNamespace setVariable ["ENH_BriefingEditor2_sendTemplates", _fnc_sendTemplates];
 
-private _fnc_sendMarkers = {
+private _fnc_sendMarkers =
+{
     params ["_ctrlBrowser"];
 
-    private _encodeBase64 = {
+    private _encodeBase64 =
+    {
         params ["_value"];
         _ctrlBrowser ctrlWebBrowserAction ["ToBase64", _value];
     };
@@ -55,7 +69,8 @@ private _fnc_sendMarkers = {
 
     if (_markers isEqualTo []) exitWith {};
 
-    _ctrlBrowser ctrlWebBrowserAction [
+    _ctrlBrowser ctrlWebBrowserAction
+    [
         "ExecJS",
         format ["window.setScenarioMarkers(%1)", str _markers]
     ];
@@ -63,32 +78,43 @@ private _fnc_sendMarkers = {
 
 uiNamespace setVariable ["ENH_BriefingEditor2_sendMarkers", _fnc_sendMarkers];
 
-_ctrlBrowser ctrlAddEventHandler ["PageLoaded", {
+_ctrlBrowser ctrlAddEventHandler ["PageLoaded",
+{
     params ["_ctrlBrowser"];
     [_ctrlBrowser] call (uiNamespace getVariable "ENH_BriefingEditor2_sendMarkers");
     [_ctrlBrowser] call (uiNamespace getVariable "ENH_BriefingEditor2_sendTemplates");
 }];
 
-_ctrlBrowser ctrlAddEventHandler ["JSDialog", {
+_ctrlBrowser ctrlAddEventHandler ["JSDialog",
+{
     params ["_ctrlBrowser", "", "_message"];
 
-    if (_message == "ENH_TEMPLATE_LOAD") exitWith {
+    if (_message == "ENH_TEMPLATE_LOAD") exitWith
+    {
         [_ctrlBrowser] call (uiNamespace getVariable "ENH_BriefingEditor2_sendTemplates");
         true
     };
 
-    if (_message find "ENH_TEMPLATE_SAVE:" == 0) exitWith {
+    if (_message find "ENH_TEMPLATE_SAVE:" == 0) exitWith
+    {
         private _payload = _message select [18];
         private _templates = [];
 
         {
             private _fields = _x splitString "|";
-            if (count _fields >= 4) then {
+            if (count _fields >= 4) then
+            {
                 private _title = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _fields # 0];
                 private _text = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _fields # 1];
                 private _subject = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _fields # 2];
-                private _showTitle = (_ctrlBrowser ctrlWebBrowserAction ["FromBase64", _fields # 3]) == "true";
-                _templates pushBack [_title, _text, _subject, systemTime, _showTitle];
+                private _showTitleValue = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _fields # 3];
+                private _showTitle = _showTitleValue == "true";
+                private _created = systemTime;
+                if (count _fields >= 5) then
+                {
+                    _created = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _fields # 4];
+                };
+                _templates pushBack [_title, _text, _subject, _created, _showTitle];
             };
         } forEach (_payload splitString "~");
 
@@ -100,7 +126,8 @@ _ctrlBrowser ctrlAddEventHandler ["JSDialog", {
     false
 }];
 
-[_ctrlBrowser] spawn {
+[_ctrlBrowser] spawn
+{
     params ["_ctrlBrowser"];
     uiSleep 1;
     [_ctrlBrowser] call (uiNamespace getVariable "ENH_BriefingEditor2_sendMarkers");
