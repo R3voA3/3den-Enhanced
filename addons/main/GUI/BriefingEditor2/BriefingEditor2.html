@@ -33,7 +33,7 @@
 
         main {
             display: grid;
-            grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+            grid-template-rows: 3em auto 2em;
             gap: 0;
             width: 100%;
             height: 100%;
@@ -210,50 +210,30 @@
             min-width: 12rem;
         }
 
-        #templateTabs {
-            display: flex;
-            align-items: flex-end;
-            min-width: 0;
-            min-height: 2.35rem;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding: 0.35rem 0.35rem 0;
-            border-bottom: 1px solid #55595d;
-            background: #080909;
-        }
-
-        .template-tab {
-            flex: 0 0 auto;
-            position: relative;
-            min-width: 8rem;
-            max-width: 14rem;
-            min-height: 2rem;
-            padding: 0.35rem 1.25rem 0.35rem 0.75rem;
-            overflow: hidden;
-            border: 1px solid #55595d;
-            border-bottom: 0;
-            border-radius: 0;
-            background: #1c1f21;
-            color: var(--muted);
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .template-tab.active {
-            background: #000;
-            color: var(--accent);
-            border-color: var(--accent);
-            box-shadow: inset 0 0.25rem 0 var(--accent);
-        }
-
         .editor-shell {
             position: relative;
             min-height: 0;
             overflow: hidden;
+            display: grid;
+            grid-template-columns: 3.5rem minmax(0, 1fr);
             margin: 0.55rem;
-            border: 1px solid #050505;
-            border-radius: 0;
             background: var(--panel);
+        }
+
+        #lineNumbers {
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem 0.5rem;
+            overflow: hidden;
+            border-right: 1px solid #333;
+            color: #777;
+            background: #0c0f12;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            text-align: right;
+            user-select: none;
+            white-space: pre;
         }
 
         #highlight,
@@ -267,13 +247,13 @@
             font-size: 1rem;
             line-height: 1.45;
             tab-size: 4;
-            white-space: pre-wrap;
-            overflow-wrap: break-word;
+            white-space: pre;
+            overflow-wrap: normal;
         }
 
         #highlight {
             position: absolute;
-            inset: 0;
+            inset: 0 0 0 3.5rem;
             overflow: hidden;
             color: var(--text);
             pointer-events: none;
@@ -282,6 +262,7 @@
         #editor {
             position: relative;
             z-index: 1;
+            grid-column: 2;
             resize: none;
             border: 0;
             outline: none;
@@ -430,6 +411,111 @@
             caret-color: #f5f6f7;
         }
 
+        #templateLoadDialog {
+            position: fixed;
+            inset: 10%;
+            z-index: 30;
+            display: none;
+            grid-template-rows: minmax(8rem, 1fr) minmax(12rem, 2fr) auto;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--accent);
+            background: #10161d;
+            box-shadow: 0 0 2rem #000;
+        }
+
+        #templateLoadDialog.open {
+            display: grid;
+        }
+
+        #templateLoadDialog h2 {
+            margin: 0 0 0.5rem;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        #templateLoadDialog > div:first-child {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            min-height: 0;
+        }
+
+        #templateLoadList {
+            height: 100%;
+            min-height: 0;
+            overflow-y: auto;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        .template-list-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 1rem;
+            width: 100%;
+            min-height: 2.25rem;
+            padding: 0.45rem 0.65rem;
+            border-bottom: 1px solid #333;
+            background: #080909;
+            text-align: left;
+            text-transform: none;
+        }
+
+        .template-list-item:hover,
+        .template-list-item.selected {
+            background: #24272a;
+        }
+
+        .template-list-item.selected {
+            color: var(--accent);
+        }
+
+        .template-list-timestamp {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        #templatePreviewShell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        #templatePreviewHighlight,
+        #templatePreview {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre;
+            overflow: auto;
+        }
+
+        #templatePreviewHighlight {
+            position: absolute;
+            inset: 0;
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        #templatePreview {
+            position: relative;
+            z-index: 1;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: var(--text);
+        }
+
         .sqf-keyword {
             color: #61d6f9;
         }
@@ -484,15 +570,14 @@
 <body>
     <main>
         <section class="fields">
-            <label>Subject: <input id="subject" value="Diary"></label>
-            <label>Title: <input id="title"></label>
+            <label>Subject: <input id="subject" value="Diary" placeholder="Subject..."></label>
+            <label>Title: <input id="title" placeholder="Title..."></label>
             <button type="button" id="showTitleToggle" aria-pressed="true">Show title: Yes</button>
         </section>
 
-        <div id="templateTabs" aria-label="Template tabs"></div>
-
         <div class="work-area">
             <div class="editor-shell">
+                <pre id="lineNumbers" aria-hidden="true"></pre>
                 <pre id="highlight" aria-hidden="true"><span class="syntax-t">&lt;t size='1.5' color='#61d6f9'&gt;</span>Mission Briefing<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-br">&lt;br/&gt;</span><span class="syntax-t">&lt;t underline='1'&gt;</span>Briefing text<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span>
 </pre>
                 <textarea id="editor" aria-label="Briefing Structured Text" spellcheck="false"></textarea>
@@ -549,18 +634,18 @@
                 <fieldset class="control-group">
                     <legend>Execute:</legend>
                     <label>Execute:
-                        <input id="expression" placeholder="SQF expression">
+                        <input id="expression" placeholder="SQF Expression">
                     </label>
-                    <label>Execute close:
-                        <input id="expressionClose" placeholder="SQF expression">
+                    <label>Execute Close:
+                        <input id="expressionClose" placeholder="SQF Expression">
                     </label>
                 </fieldset>
 
                 <fieldset class="control-group">
                     <legend>Templates:</legend>
                     <div class="template-actions">
-                        <button type="button" id="createTemplate">Create</button>
-                        <button type="button" id="deleteTemplate">Delete</button>
+                        <button type="button" id="loadTemplate">Load</button>
+                        <button type="button" id="createTemplate">Save</button>
                     </div>
                 </fieldset>
 
@@ -595,15 +680,31 @@
         </div>
     </section>
 
+    <section id="templateLoadDialog" aria-label="Load template">
+        <div>
+            <h2>Load Template</h2>
+            <div id="templateLoadList"></div>
+        </div>
+        <div id="templatePreviewShell">
+            <pre id="templatePreviewHighlight" aria-hidden="true"></pre>
+            <textarea id="templatePreview" aria-label="Template preview" readonly="" spellcheck="false"></textarea>
+        </div>
+        <div class="dialog-actions">
+            <button type="button" id="deleteTemplate">DELETE</button>
+            <button type="button" id="templateLoadCancel">CANCEL</button>
+            <button type="button" id="templateLoad">LOAD</button>
+        </div>
+    </section>
+
     <script>
         const editor = document.getElementById("editor");
         const highlight = document.getElementById("highlight");
+        const lineNumbers = document.getElementById("lineNumbers");
         const subject = document.getElementById("subject");
         const title = document.getElementById("title");
         const showTitleToggle = document.getElementById("showTitleToggle");
         let showTitle = true;
         const status = document.getElementById("status");
-        const templateTabs = document.getElementById("templateTabs");
         const exportOutput = document.getElementById("exportOutput");
         const exportText = document.getElementById("exportText");
         const sqfEditorOutput = document.getElementById("sqfEditorOutput");
@@ -614,16 +715,14 @@
         const markerToggle = document.getElementById("markerToggle");
         const markerMenu = document.getElementById("markerMenu");
         const markerName = document.getElementById("markerName");
+        const templateLoadDialog = document.getElementById("templateLoadDialog");
+        const templateLoadList = document.getElementById("templateLoadList");
+        const templatePreview = document.getElementById("templatePreview");
+        const templatePreviewHighlight = document.getElementById("templatePreviewHighlight");
         let activeExpressionField = expression;
         let scenarioMarkers = [];
-        let templates = Array.from({ length: 30 }, (_, index) => ({
-            title: `Placeholder Template ${index + 1}`,
-            subject: index % 2 === 0 ? "Diary" : "Intel",
-            text: `<t size='1.4' color='#61d6f9'>Placeholder Template ${index + 1}</t><br/><br/><t underline='1'>Test briefing</t><br/>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.<br/><br/><marker name='marker_${index + 1}'>Marker ${index + 1}</marker><br/><font color='#f39c12' size='1.1' face='RobotoCondensedBold'>Template ${index + 1}</font>`,
-            showTitle: index % 3 !== 0,
-            created: new Date(Date.now() - index * 60000).toISOString()
-        }));
-        let activeTemplateIndex = -1;
+        let templates = [];
+        let selectedTemplateIndex = -1;
 
         const encodeBase64 = (value) => {
             const bytes = new TextEncoder().encode(value);
@@ -641,14 +740,13 @@
         };
 
         window.setStoredTemplates = (storedTemplates) => {
-            templates = storedTemplates.map(([encodedTitle, encodedText, encodedSubject, encodedShowTitle]) => ({
+            templates = storedTemplates.map(([encodedTitle, encodedText, encodedSubject, encodedShowTitle, encodedCreated]) => ({
                 title: decodeBase64(encodedTitle),
                 text: decodeBase64(encodedText),
                 subject: decodeBase64(encodedSubject),
                 showTitle: decodeBase64(encodedShowTitle) === "true",
-                created: new Date().toISOString()
+                created: encodedCreated ? decodeBase64(encodedCreated) : ""
             }));
-            refreshTemplates();
             status.textContent = `${templates.length} saved template(s) loaded`;
         };
 
@@ -662,7 +760,8 @@
                 encodeBase64(template.title),
                 encodeBase64(template.text),
                 encodeBase64(template.subject),
-                encodeBase64(String(template.showTitle))
+                encodeBase64(String(template.showTitle)),
+                encodeBase64(template.created || "")
             ].join("|")).join("~");
             A3API.SendAlert(`ENH_TEMPLATE_SAVE:${payload}`);
         };
@@ -766,6 +865,11 @@
             highlight.innerHTML = highlightStructuredText(editor.value);
             highlight.scrollTop = editor.scrollTop;
             highlight.scrollLeft = editor.scrollLeft;
+            lineNumbers.textContent = Array.from(
+                { length: Math.max(1, editor.value.split("\n").length) },
+                (_, index) => index + 1
+            ).join("\n") + "\n";
+            lineNumbers.scrollTop = editor.scrollTop;
             status.textContent = `${editor.value.length} characters`;
         };
 
@@ -896,17 +1000,54 @@
             exportOutput.classList.add("open");
         };
 
-        const refreshTemplates = () => {
-            templateTabs.replaceChildren();
+        const formatTemplateTimestamp = (value) => {
+            if (!value) {
+                return "";
+            }
+
+            if (value.startsWith("[")) {
+                const parts = value.match(/\d+/g);
+                if (parts && parts.length >= 6) {
+                    const [year, month, day, hour, minute, second] = parts.map(Number);
+                    return new Date(year, month - 1, day, hour, minute, second).toLocaleString();
+                }
+            }
+
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+        };
+
+        const updateTemplatePreview = () => {
+            const template = templates[selectedTemplateIndex];
+            templatePreview.value = template ? template.text : "";
+            templatePreviewHighlight.innerHTML = highlightStructuredText(templatePreview.value);
+            templatePreviewHighlight.scrollTop = templatePreview.scrollTop;
+            templatePreviewHighlight.scrollLeft = templatePreview.scrollLeft;
+        };
+
+        const refreshTemplateLoadList = () => {
+            templateLoadList.replaceChildren();
             templates.forEach((template, index) => {
-                const tab = document.createElement("button");
-                tab.type = "button";
-                tab.className = "template-tab";
-                tab.textContent = template.title || `Template ${index + 1}`;
-                tab.setAttribute("aria-selected", index === activeTemplateIndex);
-                tab.classList.toggle("active", index === activeTemplateIndex);
-                tab.addEventListener("click", () => applyTemplate(index));
-                templateTabs.appendChild(tab);
+                const item = document.createElement("button");
+                item.type = "button";
+                item.className = "template-list-item";
+                item.classList.toggle("selected", index === selectedTemplateIndex);
+                item.setAttribute("aria-selected", index === selectedTemplateIndex);
+
+                const titleLabel = document.createElement("span");
+                titleLabel.textContent = template.title || `Template ${index + 1}`;
+
+                const timestamp = document.createElement("span");
+                timestamp.className = "template-list-timestamp";
+                timestamp.textContent = formatTemplateTimestamp(template.created);
+
+                item.append(titleLabel, timestamp);
+                item.addEventListener("click", () => {
+                    selectedTemplateIndex = index;
+                    refreshTemplateLoadList();
+                    updateTemplatePreview();
+                });
+                templateLoadList.appendChild(item);
             });
         };
 
@@ -916,47 +1057,61 @@
                 return;
             }
 
-            activeTemplateIndex = index;
             title.value = template.title;
             subject.value = template.subject;
             showTitle = template.showTitle;
             showTitleToggle.setAttribute("aria-pressed", showTitle);
             showTitleToggle.textContent = `Show title: ${showTitle ? "Yes" : "No"}`;
             editor.value = template.text;
-            refreshTemplates();
             updateEditor();
             status.textContent = `Template applied: ${template.title}`;
         };
 
+        const openTemplateLoadDialog = () => {
+            selectedTemplateIndex = templates.length > 0 ? 0 : -1;
+            refreshTemplateLoadList();
+            updateTemplatePreview();
+            templateLoadDialog.classList.add("open");
+        };
+
+        const closeTemplateLoadDialog = () => {
+            templateLoadDialog.classList.remove("open");
+        };
+
+        document.getElementById("loadTemplate").addEventListener("click", openTemplateLoadDialog);
+        document.getElementById("templateLoadCancel").addEventListener("click", closeTemplateLoadDialog);
+        document.getElementById("templateLoad").addEventListener("click", () => {
+            if (selectedTemplateIndex >= 0) {
+                applyTemplate(selectedTemplateIndex);
+            }
+            closeTemplateLoadDialog();
+        });
+        templatePreview.addEventListener("scroll", updateTemplatePreview);
+
         document.getElementById("createTemplate").addEventListener("click", () => {
+            const templateTitle = title.value;
+            const templateText = editor.value;
             templates.push({
-                title: title.value,
+                title: templateTitle,
                 subject: subject.value,
-                text: editor.value,
+                text: templateText,
                 showTitle,
                 created: new Date().toISOString()
             });
-            refreshTemplates();
             persistTemplates();
-            applyTemplate(templates.length - 1);
             status.textContent = "Template created";
         });
 
         document.getElementById("deleteTemplate").addEventListener("click", () => {
-            const index = activeTemplateIndex;
-            if (index >= 0 && templates[index]) {
-                templates.splice(index, 1);
-                activeTemplateIndex = Math.min(index, templates.length - 1);
-                refreshTemplates();
+            if (selectedTemplateIndex >= 0 && templates[selectedTemplateIndex]) {
+                templates.splice(selectedTemplateIndex, 1);
+                selectedTemplateIndex = Math.min(selectedTemplateIndex, templates.length - 1);
                 persistTemplates();
-                if (activeTemplateIndex >= 0) {
-                    applyTemplate(activeTemplateIndex);
-                }
+                refreshTemplateLoadList();
+                updateTemplatePreview();
                 status.textContent = "Template deleted";
             }
         });
-
-        refreshTemplates();
 
         if (typeof A3API !== "undefined") {
             A3API.SendAlert("ENH_TEMPLATE_LOAD");
@@ -972,6 +1127,9 @@
         });
 
         editor.addEventListener("input", updateEditor);
+        editor.addEventListener("paste", () => {
+            requestAnimationFrame(updateEditor);
+        });
         editor.addEventListener("scroll", updateEditor);
         editor.addEventListener("keydown", (event) => {
             if (event.key === "Enter" && event.shiftKey) {
