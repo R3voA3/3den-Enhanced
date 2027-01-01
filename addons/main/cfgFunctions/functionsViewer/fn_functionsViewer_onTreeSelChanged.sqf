@@ -30,8 +30,6 @@ private _data = _ctrlTV tvData _path;
 // If a category is selected, exit and disable biki entry
 if (_data isEqualTo "") exitWith {CTRL(IDC_FUNCTIONSVIEWER_MENU) menuEnable [[2, 1], false]};
 
-CTRL(IDC_FUNCTIONSVIEWER_GROUP) ctrlSetScrollValues [0, 0];
-
 _data = call compile _data;
 _data params ["_fileName", "_filePath"]; // Filename is also Function name
 
