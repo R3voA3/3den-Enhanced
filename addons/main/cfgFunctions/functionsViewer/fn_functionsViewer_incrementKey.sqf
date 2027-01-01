@@ -43,7 +43,9 @@ else
 
 private _ctrlCode = CTRL(IDC_FUNCTIONSVIEWER_CODE);
 private _keyLength = count (uiNamespace getVariable ["ENH_FunctionsViewer_Key", ""]);
-_ctrlCode ctrlWebBrowserAction [
+
+_ctrlCode ctrlWebBrowserAction
+[
     "ExecJS",
     format ["selectMatch(%1, %2)", _indices select _newIndex, _keyLength]
 ];
