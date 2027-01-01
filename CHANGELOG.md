@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Various tweaks, formatting and optimizations to scripts and configs
+- Functions Viewer now has syntax highlighting for sqf (other types just partially)
+- Changed position of search up / down buttons in the functions viewer
 
 ## [8.8.6] - 2026-12-20
 
