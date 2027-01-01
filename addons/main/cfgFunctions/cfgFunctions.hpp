@@ -183,6 +183,7 @@ class CfgFunctions
             class functionsViewer_setCode {};
             class functionsViewer_setUpMenuStrip {};
             class functionsViewer_togglePanel {};
+            class functionsViewer_zoom {};
         };
         class 3DENGarrison
         {

@@ -23,6 +23,18 @@ ENH_FunctionsData = call ENH_fnc_functionsViewer_getFunctionsData;
 CTRL(IDC_FUNCTIONSVIEWER_LIST) ctrlAddEventHandler ["TreeSelChanged", ENH_fnc_functionsViewer_onTreeSelChanged];
 CTRL(IDC_FUNCTIONSVIEWER_CODE) ctrlAddEventHandler ["PageLoaded",
 {
+    params ["_ctrlCode"];
+
+    _ctrlCode ctrlWebBrowserAction
+    [
+        "ExecJS",
+        format
+        [
+            "setFontSize(%1)",
+            profileNamespace getVariable ["ENH_FunctionsViewer_FontSize", 18]
+        ]
+    ];
+
     [
         uiNamespace getVariable ["ENH_FunctionsViewer_SourceText", ""]
     ] call ENH_fnc_functionsViewer_setCode;

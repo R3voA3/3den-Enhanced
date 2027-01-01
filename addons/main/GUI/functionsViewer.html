@@ -75,6 +75,7 @@
     <script>
         const code = document.getElementById("code");
         const lines = document.getElementById("lines");
+        let fontSize = 18;
         let keywords = new Set();
         let functionPrefixes = /$^/i;
         let preprocessorCommands = new Set();
@@ -166,6 +167,15 @@
             code.scrollLeft = 0;
             const lineCount = source.split(/\r\n|\r|\n/).length;
             lines.textContent = Array.from({ length: lineCount }, (_, index) => index + 1).join("\n");
+        }
+
+        function setFontSize(size) {
+            fontSize = Math.min(32, Math.max(10, size));
+            document.documentElement.style.fontSize = fontSize + "px";
+            code.style.fontSize = fontSize + "px";
+            code.style.lineHeight = Math.round(fontSize * 1.4) + "px";
+            lines.style.fontSize = fontSize + "px";
+            lines.style.lineHeight = code.style.lineHeight;
         }
 
         function selectMatch(start, length) {

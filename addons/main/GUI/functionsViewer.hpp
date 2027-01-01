@@ -67,7 +67,7 @@ class ENH_FunctionsViewer
                 class FolderEdit
                 {
                     text = "Edit";
-                    items[] = {"ToggleSidebar", "CollapseAll", "ExpandAll", "Separator", "RecompileSelected", "RecompileAll", "Separator", "Copy", "Separator", "LegacyFunctionsViewer"};
+                    items[] = {"ToggleSidebar", "CollapseAll", "ExpandAll", "Separator", "ZoomIn", "ZoomOut", "Separator", "RecompileSelected", "RecompileAll", "Separator", "Copy", "Separator", "LegacyFunctionsViewer"};
                 };
                 class FolderHelp
                 {
@@ -95,6 +95,18 @@ class ENH_FunctionsViewer
                     shortcuts[] = {INPUT_ALT_OFFSET + DIK_DOWN};
                     action = QUOTE(tvExpandAll (ctrlParent (_this # 0) displayCtrl IDC_RSCDISPLAYFUNCTIONSVIEWER_FUNCTIONS));
                     picture = "\a3\3den\data\displays\display3den\tree_collapse_ca.paa";
+                };
+                class ZoomIn
+                {
+                    text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_ZOOMIN";
+                    shortcuts[] = {INPUT_CTRL_OFFSET + DIK_ADD};
+                    action = "[2] call ENH_fnc_functionsViewer_zoom";
+                };
+                class ZoomOut
+                {
+                    text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_ZOOMOUT";
+                    shortcuts[] = {INPUT_CTRL_OFFSET + DIK_SUBTRACT};
+                    action = "[-2] call ENH_fnc_functionsViewer_zoom";
                 };
                 class RecompileSelected
                 {

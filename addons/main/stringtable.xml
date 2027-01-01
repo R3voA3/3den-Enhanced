@@ -13274,6 +13274,42 @@
             <Hungarian>Újrafordítja a jelenleg kijelölt függvényt.</Hungarian>
             <Ukrainian>Перекомпілює вибрану функцію.</Ukrainian>
         </Key>
+        <Key ID="STR_ENH_MAIN_FUNCTIONSVIEWER_ZOOMIN">
+            <English>Zoom In</English>
+            <Czech>Přiblížit</Czech>
+            <French>Zoom avant</French>
+            <Spanish>Ampliar</Spanish>
+            <Italian>Ingrandisci</Italian>
+            <Polish>Powiększ</Polish>
+            <Portuguese>Ampliar</Portuguese>
+            <Russian>Увеличить</Russian>
+            <German>Vergrößern</German>
+            <Korean>확대</Korean>
+            <Chinese>放大</Chinese>
+            <Chinesesimp>放大</Chinesesimp>
+            <Turkish>Yakınlaştır</Turkish>
+            <Slovak>Priblížiť</Slovak>
+            <Hungarian>Nagyítás</Hungarian>
+            <Ukrainian>Збільшити</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_FUNCTIONSVIEWER_ZOOMOUT">
+            <English>Zoom Out</English>
+            <Czech>Oddálit</Czech>
+            <French>Zoom arrière</French>
+            <Spanish>Reducir</Spanish>
+            <Italian>Riduci</Italian>
+            <Polish>Pomniejsz</Polish>
+            <Portuguese>Reduzir</Portuguese>
+            <Russian>Уменьшить</Russian>
+            <German>Verkleinern</German>
+            <Korean>축소</Korean>
+            <Chinese>縮小</Chinese>
+            <Chinesesimp>缩小</Chinesesimp>
+            <Turkish>Uzaklaştır</Turkish>
+            <Slovak>Oddialiť</Slovak>
+            <Hungarian>Kicsinyítés</Hungarian>
+            <Ukrainian>Зменшити</Ukrainian>
+        </Key>
         <Key ID="STR_ENH_MAIN_FUNCTIONS_FILLTEXTURELB_TOOLTIP">
             <English>Copy path with 'CTRL + C'.</English>
             <Czech>Zkopírovat cestu pomocí 'CTRL + C'</Czech>
