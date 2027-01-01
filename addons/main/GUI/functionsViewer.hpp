@@ -264,18 +264,10 @@ class ENH_FunctionsViewer
             h = QUOTE(CTRL_DEFAULT_H);
             onKeyUp = "call ENH_fnc_functionsViewer_searchKey";
         };
-        class SearchText: ctrlStatic
-        {
-            idc = IDC_FUNCTIONSVIEWER_SEARCHTEXT;
-            x = QUOTE(safeZoneX + 113 * GRID_W);
-            y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
-            w = QUOTE(30 * GRID_W);
-            h = QUOTE(CTRL_DEFAULT_H);
-        };
         class SearchButtonUp: ctrlButtonPictureKeepAspect
         {
             text = "\a3\ui_f\data\gui\rsc\rscdisplaymultiplayer\arrow_up_ca.paa";
-            x = QUOTE(safeZoneX + 135 * GRID_W);
+            x = QUOTE(safeZoneX + 113 * GRID_W);
             y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
             w = QUOTE(5 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
@@ -284,8 +276,16 @@ class ENH_FunctionsViewer
         class SearchButtonDown: SearchButtonUp
         {
             text = "\a3\ui_f\data\gui\rsc\rscdisplaymultiplayer\arrow_down_ca.paa";
-            x = QUOTE(safeZoneX + 129 * GRID_W);
+            x = QUOTE(safeZoneX + (113 + 6) * GRID_W);
             onButtonClick = "[_this # 0, 1] call ENH_fnc_functionsViewer_incrementKey";
+        };
+        class SearchText: ctrlStatic
+        {
+            idc = IDC_FUNCTIONSVIEWER_SEARCHTEXT;
+            x = QUOTE(safeZoneX + (113 + 6 + 5) * GRID_W);
+            y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
+            w = QUOTE(30 * GRID_W);
+            h = QUOTE(CTRL_DEFAULT_H);
         };
         class Code: RscWebBrowser
         {
