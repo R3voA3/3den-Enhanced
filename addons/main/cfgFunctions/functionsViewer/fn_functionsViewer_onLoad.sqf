@@ -21,6 +21,11 @@ uiNamespace setVariable ["ENH_Display_FunctionsViewer", _display];
 ENH_FunctionsData = call ENH_fnc_functionsViewer_getFunctionsData;
 
 CTRL(IDC_FUNCTIONSVIEWER_LIST) ctrlAddEventHandler ["TreeSelChanged", ENH_fnc_functionsViewer_onTreeSelChanged];
+CTRL(IDC_FUNCTIONSVIEWER_CODE) ctrlAddEventHandler ["PageLoaded",
+{
+    private _text = uiNamespace getVariable ["ENH_FunctionsViewer_SourceText", ""];
+    [_text] call ENH_fnc_functionsViewer_setCode;
+}];
 
 _display displayAddEventHandler ["KeyDown", // Focus Search
 {

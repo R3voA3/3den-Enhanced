@@ -16,13 +16,13 @@
 disableSerialization;
 
 private _display = uiNamespace getVariable ["ENH_Display_FunctionsViewer", displayNull];
-private _fncCode = CTRL(IDC_FUNCTIONSVIEWER_CODE);
 private _fncName = CTRL(IDC_FUNCTIONSVIEWER_NAME);
 private _fncPath = CTRL(IDC_FUNCTIONSVIEWER_PATH);
+private _fncCode = uiNamespace getVariable ["ENH_FunctionsViewer_SourceText", ""];
 
 // Of one of the controls has no text, something is wrong. Exit!
-if (([_fncCode, _fncName, _fncPath] find "") > -1) exitWith {};
+if (_fncCode == "" || {ctrlText _fncName == ""} || {ctrlText _fncPath == ""}) exitWith {};
 
-copyToClipboard ("// " + ctrlText _fncName + endl + "// " + ctrlText _fncPath + endl + endl + ctrlText _fncCode);
+copyToClipboard ("// " + ctrlText _fncName + endl + "// " + ctrlText _fncPath + endl + endl + _fncCode);
 
 playSound "FD_Finish_F";

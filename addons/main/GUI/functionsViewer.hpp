@@ -1,5 +1,7 @@
 #define SIDEBAR_W 70 * GRID_W
 
+class RscWebBrowser;
+
 class ENH_FunctionsViewer
 {
     idd = IDD_FUNCTIONSVIEWER;
@@ -285,39 +287,18 @@ class ENH_FunctionsViewer
             x = QUOTE(safeZoneX + 129 * GRID_W);
             onButtonClick = "[_this # 0, 1] call ENH_fnc_functionsViewer_incrementKey";
         };
-        class Preview: ctrlControlsGroup
+        class Code: RscWebBrowser
         {
-            idc = IDC_FUNCTIONSVIEWER_GROUP;
+            idc = IDC_FUNCTIONSVIEWER_CODE;
+            type = 106;
+            style = 0;
             x = QUOTE(safeZoneX + 72 * GRID_W);
             y = QUOTE(safeZoneY + 3 * CTRL_DEFAULT_H + 2 * GRID_H);
             w = QUOTE(safeZoneW - 73 * GRID_W);
             h = QUOTE(safeZoneH - 4 * CTRL_DEFAULT_H - 4 * GRID_H);
-            class Controls
-            {
-                class Lines: ctrlStructuredText
-                {
-                    idc = IDC_FUNCTIONSVIEWER_LINES;
-                    canModify = 0;
-                    x = QUOTE(0);
-                    y = QUOTE(0);
-                    w = QUOTE(0.070);
-                    h = QUOTE(2);
-                    font = "EtelkaMonospacePro";
-                    shadow = 0;
-                    colorBackground[] = {COLOR_OVERLAY_RGBA};
-                };
-                class Code: ctrlEditMulti
-                {
-                    idc = IDC_FUNCTIONSVIEWER_CODE;
-                    canModify = 0;
-                    x = QUOTE(0.075);
-                    w = QUOTE(4);
-                    h = QUOTE(2);
-                    font = "EtelkaMonospacePro";
-                    shadow = 0;
-                    style = ST_NO_RECT + ST_MULTI;
-                };
-            };
+            allowExternalURL = 0;
+            url = "file://x/enh/addons/main/GUI/functionsViewer.html";
+            colorBackground[] = {COLOR_BACKGROUND_RGBA};
         };
         class Close: ctrlButtonClose
         {
