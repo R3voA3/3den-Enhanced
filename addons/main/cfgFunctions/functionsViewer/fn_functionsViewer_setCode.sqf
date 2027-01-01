@@ -23,23 +23,23 @@ uiNamespace setVariable ["ENH_FunctionsViewer_SourceText", _text];
 
 private _syntaxData = createHashMapFromArray
 [
-    ["keywords", getArray (configFile >> "CfgSQFSyntaxHighlighting" >> "keywords")],
-    ["functionPrefixes", getArray (configFile >> "CfgSQFSyntaxHighlighting" >> "functionPrefixes")],
-    ["preprocessorCommands", getArray (configFile >> "CfgSQFSyntaxHighlighting" >> "preprocessorCommands")],
-    ["operators", getArray (configFile >> "CfgSQFSyntaxHighlighting" >> "operators")],
-    ["commands", getArray (configFile >> "CfgSQFSyntaxHighlighting" >> "commands")],
+    ["keywords", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "keywords")],
+    ["functionPrefixes", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "functionPrefixes")],
+    ["preprocessorCommands", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "preprocessorCommands")],
+    ["operators", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "operators")],
+    ["commands", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "commands")],
     ["colors", createHashMapFromArray
     [
-        ["colorComments", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorComments")],
-        ["colorStrings", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorStrings")],
-        ["colorVariables", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorVariables")],
-        ["colorNumbers", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorNumbers")],
-        ["colorKeywords", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorKeywords")],
-        ["colorCommands", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorCommands")],
-        ["colorFunctions", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorFunctions")],
-        ["colorOperators", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorOperators")],
-        ["colorPreprocessor", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorPreprocessor")],
-        ["colorSelection", getText (configFile >> "CfgSQFSyntaxHighlighting" >> "colorSelection")]
+        ["colorComments", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorComments")],
+        ["colorStrings", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorStrings")],
+        ["colorVariables", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorVariables")],
+        ["colorNumbers", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorNumbers")],
+        ["colorKeywords", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorKeywords")],
+        ["colorCommands", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorCommands")],
+        ["colorFunctions", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorFunctions")],
+        ["colorOperators", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorOperators")],
+        ["colorPreprocessor", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorPreprocessor")],
+        ["colorSelection", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorSelection")]
     ]]
 ];
 

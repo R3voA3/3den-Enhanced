@@ -1,4 +1,4 @@
-class CfgSQFSyntaxHighlighting
+class ENH_CfgSQFSyntaxHighlighting
 {
     colorComments = "#6a9955";
     colorStrings = "#ce9178";
