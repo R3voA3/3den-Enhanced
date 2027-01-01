@@ -34,16 +34,11 @@ _display displayAddEventHandler ["KeyDown", // Focus Search
     if (_key isEqualTo DIK_F && _ctrl && !_shift) then
     {
         ctrlSetFocus CTRL(IDC_FUNCTIONSVIEWER_SEARCH);
-    }
-}];
-
-_display displayAddEventHandler ["KeyDown", // Focus Search Key
-{
-    params ["_display", "_key", "_shift", "_ctrl"];
+    };
     if (_key isEqualTo DIK_F && _ctrl && _shift) then
     {
         ctrlSetFocus CTRL(IDC_FUNCTIONSVIEWER_SEARCHCODE);
-    }
+    };
 }];
 
 call ENH_fnc_functionsViewer_fillCtrlTV;
