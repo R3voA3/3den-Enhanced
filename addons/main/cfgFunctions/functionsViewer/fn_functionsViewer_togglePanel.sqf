@@ -26,15 +26,15 @@ private _state = _display getVariable ["SideBarCollapsed", false];
 
 if !_state then
 {
-    CTRL(IDC_FUNCTIONSVIEWER_GROUP) ctrlSetPosition [LEFT, Y, safeZoneW - 73 * GRID_W + SIDEBAR_W + GRID_W, H];
+    CTRL(IDC_FUNCTIONSVIEWER_CODE) ctrlSetPosition [LEFT, Y, safeZoneW - 73 * GRID_W + SIDEBAR_W + GRID_W, H];
 }
 else
 {
-    CTRL(IDC_FUNCTIONSVIEWER_GROUP) ctrlSetPosition [LEFT + SIDEBAR_W + GRID_W, Y, safeZoneW - 73 * GRID_W, H];
+    CTRL(IDC_FUNCTIONSVIEWER_CODE) ctrlSetPosition [LEFT + SIDEBAR_W + GRID_W, Y, safeZoneW - 73 * GRID_W, H];
 };
 
 CTRL(IDC_FUNCTIONSVIEWER_LIST) ctrlShow _state;
 CTRL(IDC_FUNCTIONSVIEWER_LIST) ctrlCommit 0;
-CTRL(IDC_FUNCTIONSVIEWER_GROUP) ctrlCommit 0;
+CTRL(IDC_FUNCTIONSVIEWER_CODE) ctrlCommit 0;
 
 _display setVariable ["SideBarCollapsed", !_state];
