@@ -80,6 +80,7 @@
         let preprocessorCommands = new Set();
         let operators = new Set();
         let commands = new Set();
+        let sourceText = "";
 
         function setSyntaxData(data) {
             if (typeof data === "string") {
@@ -108,7 +109,9 @@
             return value
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;");
+                .replace(/>/g, "&gt;")
+                .replace(/\r/g, "&#13;")
+                .replace(/\n/g, "&#10;");
         }
 
         function highlight(source) {
@@ -157,6 +160,7 @@
         }
 
         function setCode(source) {
+            sourceText = source;
             code.innerHTML = highlight(source);
             code.scrollTop = 0;
             code.scrollLeft = 0;
@@ -193,6 +197,9 @@
             const range = document.createRange();
             range.setStart(startNode, startOffset);
             range.setEnd(endNode, endOffset);
+            if (range.toString() !== sourceText.slice(start, start + length)) {
+                return;
+            }
             const selection = window.getSelection();
             selection.removeAllRanges();
             selection.addRange(range);
