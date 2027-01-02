@@ -136,6 +136,7 @@ class CfgFunctions
             class initSearchControls {};
             class isObjSelectionIdentical {};
             class parseShortcut {};
+            class getSyntaxHighlightingData {};
             class systemTimeFormatted {};
         };
         class Debug

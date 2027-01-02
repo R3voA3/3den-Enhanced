@@ -9,7 +9,7 @@
 #include "\x\enh\addons\main\display3DEN\display3DEN.hpp"
 #include "\x\enh\addons\main\cfgFontFamilies.hpp"
 #include "\x\enh\addons\main\cfgCommands.hpp"
-#include "\x\enh\addons\main\cfgSQFSyntaxHighlighting.hpp"
+#include "\x\enh\addons\main\ENH_SyntaxHighlightingDefinitions.hpp"
 
 // Custom GUIs
 #include "\x\enh\addons\main\GUI\3DENRadio.hpp"

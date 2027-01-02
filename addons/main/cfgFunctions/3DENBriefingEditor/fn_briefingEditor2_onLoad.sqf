@@ -40,6 +40,22 @@ private _fnc_sendTemplates =
 
 uiNamespace setVariable ["ENH_BriefingEditor2_sendTemplates", _fnc_sendTemplates];
 
+private _fnc_sendSyntaxData =
+{
+    params ["_ctrlBrowser", "_syntaxType", "_functionName"];
+
+    private _syntaxData = [_syntaxType] call ENH_fnc_getSyntaxHighlightingData;
+    _ctrlBrowser ctrlWebBrowserAction
+    [
+        "ExecJS",
+        format ["%1(decodeBase64('%2'))",
+        _functionName,
+        _ctrlBrowser ctrlWebBrowserAction ["ToBase64", toJSON _syntaxData]]
+    ];
+};
+
+uiNamespace setVariable ["ENH_BriefingEditor2_sendSyntaxData", _fnc_sendSyntaxData];
+
 private _fnc_sendMarkers =
 {
     params ["_ctrlBrowser"];
@@ -81,6 +97,8 @@ uiNamespace setVariable ["ENH_BriefingEditor2_sendMarkers", _fnc_sendMarkers];
 _ctrlBrowser ctrlAddEventHandler ["PageLoaded",
 {
     params ["_ctrlBrowser"];
+    [_ctrlBrowser, "SQF", "setSyntaxData"] call (uiNamespace getVariable "ENH_BriefingEditor2_sendSyntaxData");
+    [_ctrlBrowser, "StructuredText", "setStructuredTextSyntaxData"] call (uiNamespace getVariable "ENH_BriefingEditor2_sendSyntaxData");
     [_ctrlBrowser] call (uiNamespace getVariable "ENH_BriefingEditor2_sendMarkers");
     [_ctrlBrowser] call (uiNamespace getVariable "ENH_BriefingEditor2_sendTemplates");
 }];

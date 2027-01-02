@@ -14,6 +14,25 @@
             --accent: #d6a62a;
             --tag: #61d6f9;
             --entity: #f39c12;
+            --sqf-comment: #808080;
+            --sqf-string: #7fff00;
+            --sqf-variable: #9cdcfe;
+            --sqf-number: #f39c12;
+            --sqf-keyword: #61d6f9;
+            --sqf-command: #dcdcaa;
+            --sqf-function: #dcdcaa;
+            --sqf-operator: #d4d4d4;
+            --sqf-preprocessor: #c586c0;
+            --sqf-selection: #264f78;
+            --syntax-entity: #f39c12;
+            --syntax-t: #61d6f9;
+            --syntax-font: #61d6f9;
+            --syntax-br: #b9a2ff;
+            --syntax-marker: #7fff00;
+            --syntax-img: #ff7f50;
+            --syntax-execute: #ffd700;
+            --syntax-executeclose: #ffd700;
+            --syntax-a: #00bfff;
         }
 
         * {
@@ -278,33 +297,33 @@
         }
 
         .syntax-entity {
-            color: var(--entity);
+            color: var(--syntax-entity);
         }
 
         .syntax-t,
         .syntax-font {
-            color: #61d6f9;
+            color: var(--syntax-t);
         }
 
         .syntax-br {
-            color: #b9a2ff;
+            color: var(--syntax-br);
         }
 
         .syntax-marker {
-            color: #7fff00;
+            color: var(--syntax-marker);
         }
 
         .syntax-img {
-            color: #ff7f50;
+            color: var(--syntax-img);
         }
 
         .syntax-execute,
         .syntax-executeclose {
-            color: #ffd700;
+            color: var(--syntax-execute);
         }
 
         .syntax-a {
-            color: #00bfff;
+            color: var(--syntax-a);
         }
 
         .template-actions {
@@ -516,21 +535,16 @@
             caret-color: var(--text);
         }
 
-        .sqf-keyword {
-            color: #61d6f9;
-        }
-
-        .sqf-string {
-            color: #7fff00;
-        }
-
-        .sqf-comment {
-            color: #808080;
-        }
-
-        .sqf-number {
-            color: #f39c12;
-        }
+        .comment { color: var(--sqf-comment); }
+        .string { color: var(--sqf-string); }
+        .variable { color: var(--sqf-variable); }
+        .number { color: var(--sqf-number); }
+        .keyword { color: var(--sqf-keyword); }
+        .command { color: var(--sqf-command); }
+        .function { color: var(--sqf-function); }
+        .operator { color: var(--sqf-operator); }
+        .preprocessor { color: var(--sqf-preprocessor); }
+        #sqfEditor::selection { background: var(--sqf-selection); color: #ffffff; }
 
         .dialog-actions {
             display: flex;
@@ -723,6 +737,45 @@
         let scenarioMarkers = [];
         let templates = [];
         let selectedTemplateIndex = -1;
+        let keywords = new Set();
+        let functionPrefixes = /$^/i;
+        let preprocessorCommands = new Set();
+        let operators = new Set();
+        let commands = new Set();
+
+        function setSyntaxData(data) {
+            if (typeof data === "string") {
+                data = JSON.parse(data);
+            }
+
+            keywords = new Set(data.keywords);
+            functionPrefixes = new RegExp("^(?:" + data.functionPrefixes.join("|") + ")_fnc_", "i");
+            preprocessorCommands = new Set(data.preprocessorCommands);
+            operators = new Set(data.operators);
+            commands = new Set(data.commands);
+            const style = document.documentElement.style;
+            style.setProperty("--sqf-comment", data.colors.colorComments);
+            style.setProperty("--sqf-string", data.colors.colorStrings);
+            style.setProperty("--sqf-variable", data.colors.colorVariables);
+            style.setProperty("--sqf-number", data.colors.colorNumbers);
+            style.setProperty("--sqf-keyword", data.colors.colorKeywords);
+            style.setProperty("--sqf-command", data.colors.colorCommands);
+            style.setProperty("--sqf-function", data.colors.colorFunctions);
+            style.setProperty("--sqf-operator", data.colors.colorOperators);
+            style.setProperty("--sqf-preprocessor", data.colors.colorPreprocessor);
+            style.setProperty("--sqf-selection", data.colors.colorSelection);
+        }
+
+        function setStructuredTextSyntaxData(data) {
+            const style = document.documentElement.style;
+            style.setProperty("--syntax-entity", data.colors.colorEntity);
+            data.tags.forEach((tag) => {
+                const colorName = tag === "executeclose"
+                    ? "colorExecuteClose"
+                    : "color" + tag.charAt(0).toUpperCase() + tag.slice(1);
+                style.setProperty("--syntax-" + tag, data.colors[colorName]);
+            });
+        }
 
         const encodeBase64 = (value) => {
             const bytes = new TextEncoder().encode(value);
@@ -791,21 +844,38 @@
         };
 
         const highlightSqf = (value) => {
-            const tokenPattern = /(\/\*[\s\S]*?\*\/|\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(?:if|then|else|exitWith|for|from|to|do|while|switch|case|default|private|params|call|spawn|true|false|nil)\b|\b\d+(?:\.\d+)?\b/gi;
+            const tokenPattern = /(\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[A-Za-z_][A-Za-z0-9_]*|__[A-Za-z][A-Za-z0-9_]*|\b_[A-Za-z0-9_]+\b|\b\d+(?:\.\d+)?\b|>>|>=|<=|==|!=|&&|\|\||[!#%*+\-/:=<>^]|\b[A-Za-z][A-Za-z0-9_]*\b)/g;
             let result = "";
             let offset = 0;
 
             for (const match of value.matchAll(tokenPattern)) {
                 result += escapeHtml(value.slice(offset, match.index));
-                let className = "sqf-number";
-                if (match[1]) {
-                    className = "sqf-comment";
-                } else if (match[2]) {
-                    className = "sqf-string";
-                } else if (/^(if|then|else|exitWith|for|from|to|do|while|switch|case|default|private|params|call|spawn|true|false|nil)$/i.test(match[0])) {
-                    className = "sqf-keyword";
+                const token = match[0];
+                let className = "";
+
+                if (token.startsWith("//") || token.startsWith("/*")) {
+                    className = "comment";
+                } else if (token.startsWith("\"") || token.startsWith("'")) {
+                    className = "string";
+                } else if (token.startsWith("_")) {
+                    className = "variable";
+                } else if (/^\d/.test(token)) {
+                    className = "number";
+                } else if (keywords.has(token)) {
+                    className = "keyword";
+                } else if (preprocessorCommands.has(token)) {
+                    className = "preprocessor";
+                } else if (operators.has(token) || operators.has(token.toLowerCase())) {
+                    className = "operator";
+                } else if (functionPrefixes.test(token)) {
+                    className = "function";
+                } else if (commands.has(token.toLowerCase())) {
+                    className = "command";
                 }
-                result += `<span class="${className}">${escapeHtml(match[0])}</span>`;
+
+                result += className
+                    ? `<span class="${className}">${escapeHtml(token)}</span>`
+                    : escapeHtml(token);
                 offset = match.index + match[0].length;
             }
 
