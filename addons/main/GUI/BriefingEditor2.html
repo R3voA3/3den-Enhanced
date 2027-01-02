@@ -194,11 +194,20 @@
             border: 0;
             border-radius: 0;
             background: #000;
+            line-height: 1.2;
             text-transform: uppercase;
         }
 
         button:hover {
             background: #111;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border: 0;
+            box-shadow: none;
         }
 
         .fields {
@@ -248,8 +257,9 @@
             font-size: 1rem;
             line-height: 1.45;
             tab-size: 4;
-            white-space: pre;
-            overflow-wrap: normal;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         #highlight {
@@ -271,6 +281,9 @@
             color: transparent;
             caret-color: var(--text);
             overflow: auto;
+            overflow-x: hidden;
+            resize: none;
+            white-space: pre-wrap;
         }
 
         #editor::selection {
@@ -282,9 +295,12 @@
             color: var(--syntax-entity);
         }
 
-        .syntax-t,
-        .syntax-font {
+        .syntax-t {
             color: var(--syntax-t);
+        }
+
+        .syntax-font {
+            color: var(--syntax-font);
         }
 
         .syntax-br {
@@ -343,12 +359,72 @@
             display: flex;
         }
 
-        #exportText {
+        .export-fields {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
             flex: 1;
+            gap: 0.75rem;
+            min-height: 0;
+        }
+
+        .export-field {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            gap: 0.35rem;
+            min-height: 0;
+        }
+
+        .export-editor-shell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        .export-highlight,
+        .export-editor {
+            box-sizing: border-box;
             width: 100%;
-            resize: none;
+            height: 100%;
+            margin: 0;
             padding: 0.75rem;
             font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: auto;
+        }
+
+        .export-highlight {
+            position: absolute;
+            inset: 0;
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        .export-editor {
+            position: relative;
+            z-index: 1;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: var(--text);
+        }
+
+        .export-editor::selection {
+            color: transparent;
+            background: rgba(97, 214, 249, 0.35);
+        }
+
+        #exportText,
+        #exportStructuredText {
+            width: 100%;
         }
 
         #sqfEditorOutput {
@@ -393,7 +469,9 @@
             font-size: 1rem;
             line-height: 1.45;
             tab-size: 4;
-            white-space: pre;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
             overflow: auto;
         }
 
@@ -579,7 +657,7 @@
                 <pre id="lineNumbers" aria-hidden="true"></pre>
                 <pre id="highlight" aria-hidden="true"><span class="syntax-t">&lt;t size='1.5' color='#61d6f9'&gt;</span>Mission Briefing<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-br">&lt;br/&gt;</span><span class="syntax-t">&lt;t underline='1'&gt;</span>Briefing text<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span>
 </pre>
-                <textarea id="editor" aria-label="Briefing Structured Text" spellcheck="false"></textarea>
+                <textarea id="editor" aria-label="Briefing Structured Text" spellcheck="false" wrap="soft"></textarea>
             </div>
 
             <aside class="controls" aria-label="Briefing formatting controls">
@@ -648,19 +726,32 @@
                     </div>
                 </fieldset>
 
-                <button type="button" id="exportButton">Export SQF</button>
+                <button type="button" id="exportButton">Export</button>
             </aside>
         </div>
 
-        <div id="status">789 characters</div>
+        <div id="status"></div>
     </main>
 
-    <section id="exportOutput" aria-label="Exported SQF" class="">
-        <strong>Exported briefing code:</strong>
-        <textarea id="exportText" readonly=""></textarea>
+    <section id="exportOutput" class="">
+        <div class="export-fields">
+            <div class="export-field">
+                <label for="exportText">SQF</label>
+                <div class="export-editor-shell">
+                    <pre id="exportHighlight" class="export-highlight" aria-hidden="true"></pre>
+                    <textarea id="exportText" class="export-editor" readonly="" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="export-field">
+                <label for="exportStructuredText">Structured Text</label>
+                <div class="export-editor-shell">
+                    <pre id="exportStructuredHighlight" class="export-highlight" aria-hidden="true"></pre>
+                    <textarea id="exportStructuredText" class="export-editor" readonly="" spellcheck="false"></textarea>
+                </div>
+            </div>
+        </div>
         <div>
             <div class="dialog-actions">
-                <button type="button" id="copyExport">COPY</button>
                 <button type="button" id="closeExport">CLOSE</button>
             </div>
         </div>
@@ -702,10 +793,12 @@
         const subject = document.getElementById("subject");
         const title = document.getElementById("title");
         const showTitleToggle = document.getElementById("showTitleToggle");
-        let showTitle = true;
         const status = document.getElementById("status");
         const exportOutput = document.getElementById("exportOutput");
         const exportText = document.getElementById("exportText");
+        const exportHighlight = document.getElementById("exportHighlight");
+        const exportStructuredText = document.getElementById("exportStructuredText");
+        const exportStructuredHighlight = document.getElementById("exportStructuredHighlight");
         const sqfEditorOutput = document.getElementById("sqfEditorOutput");
         const sqfEditor = document.getElementById("sqfEditor");
         const sqfHighlight = document.getElementById("sqfHighlight");
@@ -718,6 +811,7 @@
         const templateLoadList = document.getElementById("templateLoadList");
         const templatePreview = document.getElementById("templatePreview");
         const templatePreviewHighlight = document.getElementById("templatePreviewHighlight");
+        let showTitle = true;
         let activeExpressionField = expression;
         let scenarioMarkers = [];
         let templates = [];
@@ -751,7 +845,9 @@
             style.setProperty("--sqf-selection", data.colors.colorSelection);
         }
 
-        function setStructuredTextSyntaxData(data) {
+        window.setStructuredTextSyntaxData = (data) => {
+            data = JSON.parse(data);
+
             const style = document.documentElement.style;
             style.setProperty("--syntax-entity", data.colors.colorEntity);
             data.tags.forEach((tag) => {
@@ -760,7 +856,8 @@
                     : "color" + tag.charAt(0).toUpperCase() + tag.slice(1);
                 style.setProperty("--syntax-" + tag, data.colors[colorName]);
             });
-        }
+            updateEditor();
+        };
 
         const encodeBase64 = (value) => {
             const bytes = new TextEncoder().encode(value);
@@ -778,22 +875,17 @@
         };
 
         window.setStoredTemplates = (storedTemplates) => {
-            templates = storedTemplates.map(([encodedTitle, encodedText, encodedSubject, encodedShowTitle, encodedCreated]) => ({
-                title: decodeBase64(encodedTitle),
-                text: decodeBase64(encodedText),
-                subject: decodeBase64(encodedSubject),
-                showTitle: decodeBase64(encodedShowTitle) === "true",
-                created: encodedCreated ? decodeBase64(encodedCreated) : ""
+            templates = storedTemplates.map(([title, text, subject, showTitle, created]) => ({
+                title,
+                text,
+                subject,
+                showTitle,
+                created
             }));
             status.textContent = `${templates.length} saved template(s) loaded`;
         };
 
         const persistTemplates = () => {
-            if (typeof A3API === "undefined") {
-                status.textContent = "Templates are available in this preview session only";
-                return;
-            }
-
             const payload = templates.map((template) => [
                 encodeBase64(template.title),
                 encodeBase64(template.text),
@@ -987,10 +1079,14 @@
         };
 
         window.setScenarioMarkers = (markers) => {
-            scenarioMarkers = markers.map(([encodedName, encodedText, encodedIcon]) => ({
-                name: atob(encodedName),
-                text: atob(encodedText),
-                icon: atob(encodedIcon)
+            if (typeof markers === "string") {
+                markers = JSON.parse(markers);
+            }
+
+            scenarioMarkers = markers.map(([name, text, icon]) => ({
+                name,
+                text,
+                icon
             }));
             markerMenu.replaceChildren();
 
@@ -1047,17 +1143,21 @@
                 code = `player createDiarySubject ["${briefingSubject}", "${briefingSubject}"];\n${code}`;
             }
 
-            exportText.value =
-                "// Code (SQF)\n\n" +
-                code +
-                "\n\n// Raw Text (Briefing Attribute, Task Description)\n\n" +
-                editor.value;
+            exportText.value = code;
+            exportStructuredText.value = editor.value;
+            exportHighlight.innerHTML = highlightSqf(code);
+            exportStructuredHighlight.innerHTML = highlightStructuredText(editor.value);
             exportOutput.classList.add("open");
         };
 
         const formatTemplateTimestamp = (value) => {
             if (!value) {
                 return "";
+            }
+
+            if (Array.isArray(value)) {
+                const [year, month, day, hour, minute, second] = value;
+                return new Date(year, month - 1, day, hour, minute, second).toLocaleString();
             }
 
             if (value.startsWith("[")) {
@@ -1150,11 +1250,11 @@
                 title: templateTitle,
                 subject: subject.value,
                 text: templateText,
-                showTitle,
-                created: new Date().toISOString()
+                created: new Date().toISOString(),
+                showTitle
             });
             persistTemplates();
-            status.textContent = "Template created";
+            status.textContent = "Template saved";
         });
 
         document.getElementById("deleteTemplate").addEventListener("click", () => {
@@ -1173,12 +1273,17 @@
         }
 
         document.getElementById("exportButton").addEventListener("click", exportBriefing);
-        document.getElementById("copyExport").addEventListener("click", async () => {
-            await navigator.clipboard.writeText(exportText.value);
-            status.textContent = "Export copied";
-        });
         document.getElementById("closeExport").addEventListener("click", () => {
             exportOutput.classList.remove("open");
+        });
+
+        exportText.addEventListener("scroll", () => {
+            exportHighlight.scrollTop = exportText.scrollTop;
+            exportHighlight.scrollLeft = exportText.scrollLeft;
+        });
+        exportStructuredText.addEventListener("scroll", () => {
+            exportStructuredHighlight.scrollTop = exportStructuredText.scrollTop;
+            exportStructuredHighlight.scrollLeft = exportStructuredText.scrollLeft;
         });
 
         editor.addEventListener("input", updateEditor);
@@ -1200,12 +1305,6 @@
             event.preventDefault();
             replaceSelection("    ");
         });
-
-        editor.value =
-            "<t size='1.5' color='#61d6f9'>Mission Briefing</t><br/>" +
-            "<t underline='1'>Briefing text</t>";
         updateEditor();
     </script>
-
-
 </body></html>

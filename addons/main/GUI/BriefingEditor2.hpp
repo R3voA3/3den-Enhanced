@@ -34,7 +34,7 @@ class ENH_BriefingEditor2
     {
         class Browser: RscWebBrowser
         {
-            idc = 100;
+            idc = IDC_BRIEFINGEDITOR2_BROWSER;
             x = QUOTE(CENTER_X - 0.5 * DIALOG_W * GRID_W);
             y = QUOTE(WINDOW_TOPAbs + CTRL_DEFAULT_H);
             w = QUOTE(DIALOG_W * GRID_W);
