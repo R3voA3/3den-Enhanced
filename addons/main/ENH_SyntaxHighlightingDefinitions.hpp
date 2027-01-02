@@ -1,18 +1,20 @@
-class ENH_CfgSQFSyntaxHighlighting
+class ENH_SyntaxHighlightingDefinitions
 {
-    colorComments = "#6a9955";
-    colorStrings = "#ce9178";
-    colorVariables = "#9cdcfe";
-    colorNumbers = "#b5cea8";
-    colorKeywords = "#569cd6";
-    colorCommands = "#dcdcaa";
-    colorFunctions = "#dcdcaa";
-    colorOperators = "#d4d4d4";
-    colorPreprocessor = "#c586c0";
-    colorSelection = "#264f78";
-
-    keywords[] =
+    class SQF
     {
+        colorComments = "#6a9955";
+        colorStrings = "#ce9178";
+        colorVariables = "#9cdcfe";
+        colorNumbers = "#b5cea8";
+        colorKeywords = "#569cd6";
+        colorCommands = "#dcdcaa";
+        colorFunctions = "#dcdcaa";
+        colorOperators = "#d4d4d4";
+        colorPreprocessor = "#c586c0";
+        colorSelection = "#264f78";
+
+        keywords[] =
+        {
         "if",
         "then",
         "else",
@@ -33,7 +35,7 @@ class ENH_CfgSQFSyntaxHighlighting
         "call",
         "spawn",
         "execVM",
-    };
+        };
 
     functionPrefixes[] =
     {
@@ -42,7 +44,7 @@ class ENH_CfgSQFSyntaxHighlighting
         "ACE",
         "CBA",
         "ENH",
-    };
+        };
 
     preprocessorCommands[] =
     {
@@ -2759,5 +2761,31 @@ class ENH_CfgSQFSyntaxHighlighting
         "worldtomodel",
         "worldtomodelvisual",
         "worldtoscreen",
+    };
+    };
+
+    class StructuredText
+    {
+        tags[] =
+        {
+            "t",
+            "font",
+            "br",
+            "marker",
+            "img",
+            "execute",
+            "executeclose",
+            "a"
+        };
+
+        colorEntity = "#f39c12";
+        colorT = "#61d6f9";
+        colorFont = "#61d6f9";
+        colorBr = "#b9a2ff";
+        colorMarker = "#7fff00";
+        colorImg = "#ff7f50";
+        colorExecute = "#ffd700";
+        colorExecuteClose = "#ffd700";
+        colorA = "#00bfff";
     };
 };

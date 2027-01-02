@@ -1809,6 +1809,528 @@
             <Hungarian>Hírösszefoglaló szerkesztő</Hungarian>
             <Ukrainian>Редактор брифінгу</Ukrainian>
         </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_FONT_TAG">
+            <English>Add Font Tag</English>
+            <Czech>Přidat značku písma</Czech>
+            <French>Ajouter une balise de police</French>
+            <Spanish>Añadir etiqueta de fuente</Spanish>
+            <Italian>Aggiungi tag carattere</Italian>
+            <Polish>Dodaj znacznik czcionki</Polish>
+            <Portuguese>Adicionar etiqueta de fonte</Portuguese>
+            <Russian>Добавить тег шрифта</Russian>
+            <German>Schrift-Tag hinzufügen</German>
+            <Korean>글꼴 태그 추가</Korean>
+            <Chinese>新增字型標籤</Chinese>
+            <Chinesesimp>添加字体标签</Chinesesimp>
+            <Turkish>Yazı Tipi Etiketi Ekle</Turkish>
+            <Slovak>Pridať značku písma</Slovak>
+            <Hungarian>Betűtípus címke hozzáadása</Hungarian>
+            <Ukrainian>Додати тег шрифту</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_IMAGE_TAG">
+            <English>Add Image Tag</English>
+            <Czech>Přidat značku obrázku</Czech>
+            <French>Ajouter une balise d'image</French>
+            <Spanish>Añadir etiqueta de imagen</Spanish>
+            <Italian>Aggiungi tag immagine</Italian>
+            <Polish>Dodaj znacznik obrazu</Polish>
+            <Portuguese>Adicionar etiqueta de imagem</Portuguese>
+            <Russian>Добавить тег изображения</Russian>
+            <German>Bild-Tag hinzufügen</German>
+            <Korean>이미지 태그 추가</Korean>
+            <Chinese>新增圖片標籤</Chinese>
+            <Chinesesimp>添加图片标签</Chinesesimp>
+            <Turkish>Görsel Etiketi Ekle</Turkish>
+            <Slovak>Pridať značku obrázka</Slovak>
+            <Hungarian>Kép címke hozzáadása</Hungarian>
+            <Ukrainian>Додати тег зображення</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_MARKER_TAG">
+            <English>Add Marker Tag</English>
+            <Czech>Přidat značku markeru</Czech>
+            <French>Ajouter une balise de marqueur</French>
+            <Spanish>Añadir etiqueta de marcador</Spanish>
+            <Italian>Aggiungi tag marcatore</Italian>
+            <Polish>Dodaj znacznik</Polish>
+            <Portuguese>Adicionar etiqueta de marcador</Portuguese>
+            <Russian>Добавить тег маркера</Russian>
+            <German>Marker-Tag hinzufügen</German>
+            <Korean>마커 태그 추가</Korean>
+            <Chinese>新增標記標籤</Chinese>
+            <Chinesesimp>添加标记标签</Chinesesimp>
+            <Turkish>İşaretleyici Etiketi Ekle</Turkish>
+            <Slovak>Pridať značku markera</Slovak>
+            <Hungarian>Jelölő címke hozzáadása</Hungarian>
+            <Ukrainian>Додати тег маркера</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_CANCEL">
+            <English>Cancel</English>
+            <Czech>Zrušit</Czech>
+            <French>Annuler</French>
+            <Spanish>Cancelar</Spanish>
+            <Italian>Annulla</Italian>
+            <Polish>Anuluj</Polish>
+            <Portuguese>Cancelar</Portuguese>
+            <Russian>Отмена</Russian>
+            <German>Abbrechen</German>
+            <Korean>취소</Korean>
+            <Chinese>取消</Chinese>
+            <Chinesesimp>取消</Chinesesimp>
+            <Turkish>İptal</Turkish>
+            <Slovak>Zrušiť</Slovak>
+            <Hungarian>Mégse</Hungarian>
+            <Ukrainian>Скасувати</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_CHARACTERS">
+            <English>%1 characters</English>
+            <Czech>%1 znaků</Czech>
+            <French>%1 caractères</French>
+            <Spanish>%1 caracteres</Spanish>
+            <Italian>%1 caratteri</Italian>
+            <Polish>%1 znaków</Polish>
+            <Portuguese>%1 caracteres</Portuguese>
+            <Russian>%1 символов</Russian>
+            <German>%1 Zeichen</German>
+            <Korean>문자 %1개</Korean>
+            <Chinese>%1 個字元</Chinese>
+            <Chinesesimp>%1 个字符</Chinesesimp>
+            <Turkish>%1 karakter</Turkish>
+            <Slovak>%1 znakov</Slovak>
+            <Hungarian>%1 karakter</Hungarian>
+            <Ukrainian>%1 символів</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_CLOSE">
+            <English>Close</English>
+            <Czech>Zavřít</Czech>
+            <French>Fermer</French>
+            <Spanish>Cerrar</Spanish>
+            <Italian>Chiudi</Italian>
+            <Polish>Zamknij</Polish>
+            <Portuguese>Fechar</Portuguese>
+            <Russian>Закрыть</Russian>
+            <German>Schließen</German>
+            <Korean>닫기</Korean>
+            <Chinese>關閉</Chinese>
+            <Chinesesimp>关闭</Chinesesimp>
+            <Turkish>Kapat</Turkish>
+            <Slovak>Zavrieť</Slovak>
+            <Hungarian>Bezárás</Hungarian>
+            <Ukrainian>Закрити</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE">
+            <English>Execute</English>
+            <Czech>Spustit</Czech>
+            <French>Exécuter</French>
+            <Spanish>Ejecutar</Spanish>
+            <Italian>Esegui</Italian>
+            <Polish>Wykonaj</Polish>
+            <Portuguese>Executar</Portuguese>
+            <Russian>Выполнить</Russian>
+            <German>Ausführen</German>
+            <Korean>실행</Korean>
+            <Chinese>執行</Chinese>
+            <Chinesesimp>执行</Chinesesimp>
+            <Turkish>Çalıştır</Turkish>
+            <Slovak>Vykonať</Slovak>
+            <Hungarian>Végrehajtás</Hungarian>
+            <Ukrainian>Виконати</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE_CLOSE">
+            <English>Execute Close</English>
+            <Czech>Spustit a zavřít</Czech>
+            <French>Exécuter et fermer</French>
+            <Spanish>Ejecutar y cerrar</Spanish>
+            <Italian>Esegui e chiudi</Italian>
+            <Polish>Wykonaj i zamknij</Polish>
+            <Portuguese>Executar e fechar</Portuguese>
+            <Russian>Выполнить и закрыть</Russian>
+            <German>Ausführen und schließen</German>
+            <Korean>실행 후 닫기</Korean>
+            <Chinese>執行並關閉</Chinese>
+            <Chinesesimp>执行并关闭</Chinesesimp>
+            <Turkish>Çalıştır ve Kapat</Turkish>
+            <Slovak>Vykonať a zavrieť</Slovak>
+            <Hungarian>Végrehajtás és bezárás</Hungarian>
+            <Ukrainian>Виконати й закрити</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_EXPORTED_CODE">
+            <English>Exported briefing code</English>
+            <Czech>Exportovaný kód brífinku</Czech>
+            <French>Code du briefing exporté</French>
+            <Spanish>Código de briefing exportado</Spanish>
+            <Italian>Codice briefing esportato</Italian>
+            <Polish>Wyeksportowany kod odprawy</Polish>
+            <Portuguese>Código de briefing exportado</Portuguese>
+            <Russian>Экспортированный код брифинга</Russian>
+            <German>Exportierter Einsatzbesprechungscode</German>
+            <Korean>내보낸 브리핑 코드</Korean>
+            <Chinese>匯出的簡報程式碼</Chinese>
+            <Chinesesimp>导出的简报代码</Chinesesimp>
+            <Turkish>Dışa aktarılan brifing kodu</Turkish>
+            <Slovak>Exportovaný kód správy</Slovak>
+            <Hungarian>Exportált tájékoztató kód</Hungarian>
+            <Ukrainian>Експортований код брифінгу</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_FACE">
+            <English>Face</English>
+            <Czech>Tvar písma</Czech>
+            <French>Police</French>
+            <Spanish>Tipo</Spanish>
+            <Italian>Tipo</Italian>
+            <Polish>Krój</Polish>
+            <Portuguese>Tipo</Portuguese>
+            <Russian>Начертание</Russian>
+            <German>Schrift</German>
+            <Korean>서체</Korean>
+            <Chinese>字體</Chinese>
+            <Chinesesimp>字形</Chinesesimp>
+            <Turkish>Yüz</Turkish>
+            <Slovak>Tvar písma</Slovak>
+            <Hungarian>Készlet</Hungarian>
+            <Ukrainian>Гарнітура</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_FONT">
+            <English>Font</English>
+            <Czech>Písmo</Czech>
+            <French>Police</French>
+            <Spanish>Fuente</Spanish>
+            <Italian>Carattere</Italian>
+            <Polish>Czcionka</Polish>
+            <Portuguese>Fonte</Portuguese>
+            <Russian>Шрифт</Russian>
+            <German>Schriftart</German>
+            <Korean>글꼴</Korean>
+            <Chinese>字型</Chinese>
+            <Chinesesimp>字体</Chinesesimp>
+            <Turkish>Yazı Tipi</Turkish>
+            <Slovak>Písmo</Slovak>
+            <Hungarian>Betűtípus</Hungarian>
+            <Ukrainian>Шрифт</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_FORMATTING_CONTROLS">
+            <English>Briefing formatting controls</English>
+            <Czech>Ovládací prvky formátování brífinku</Czech>
+            <French>Contrôles de mise en forme du briefing</French>
+            <Spanish>Controles de formato del briefing</Spanish>
+            <Italian>Controlli di formattazione del briefing</Italian>
+            <Polish>Kontrolki formatowania odprawy</Polish>
+            <Portuguese>Controles de formatação do briefing</Portuguese>
+            <Russian>Элементы форматирования брифинга</Russian>
+            <German>Steuerelemente für Einsatzbesprechungsformatierung</German>
+            <Korean>브리핑 서식 컨트롤</Korean>
+            <Chinese>簡報格式控制項</Chinese>
+            <Chinesesimp>简报格式控件</Chinesesimp>
+            <Turkish>Brifing biçimlendirme kontrolleri</Turkish>
+            <Slovak>Ovládacie prvky formátovania správy</Slovak>
+            <Hungarian>Tájékoztató formázási vezérlők</Hungarian>
+            <Ukrainian>Елементи форматування брифінгу</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_IMAGE">
+            <English>Image</English>
+            <Czech>Obrázek</Czech>
+            <French>Image</French>
+            <Spanish>Imagen</Spanish>
+            <Italian>Immagine</Italian>
+            <Polish>Obraz</Polish>
+            <Portuguese>Imagem</Portuguese>
+            <Russian>Изображение</Russian>
+            <German>Bild</German>
+            <Korean>이미지</Korean>
+            <Chinese>圖片</Chinese>
+            <Chinesesimp>图片</Chinesesimp>
+            <Turkish>Görsel</Turkish>
+            <Slovak>Obrázok</Slovak>
+            <Hungarian>Kép</Hungarian>
+            <Ukrainian>Зображення</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_LINEBREAK_HINT">
+            <English>Press Shift + Enter to insert a linebreak tag.</English>
+            <Czech>Stisknutím Shift + Enter vložíte značku zalomení řádku.</Czech>
+            <French>Appuyez sur Maj + Entrée pour insérer une balise de saut de ligne.</French>
+            <Spanish>Pulse Mayús + Intro para insertar una etiqueta de salto de línea.</Spanish>
+            <Italian>Premi Maiusc + Invio per inserire un tag di interruzione di riga.</Italian>
+            <Polish>Naciśnij Shift + Enter, aby wstawić znacznik łamania wiersza.</Polish>
+            <Portuguese>Pressione Shift + Enter para inserir uma etiqueta de quebra de linha.</Portuguese>
+            <Russian>Нажмите Shift + Enter, чтобы вставить тег разрыва строки.</Russian>
+            <German>Drücke Umschalt + Eingabetaste, um einen Zeilenumbruch einzufügen.</German>
+            <Korean>Shift + Enter를 눌러 줄바꿈 태그를 삽입합니다.</Korean>
+            <Chinese>按 Shift + Enter 插入換行標籤。</Chinese>
+            <Chinesesimp>按 Shift + Enter 插入换行标签。</Chinesesimp>
+            <Turkish>Satır sonu etiketi eklemek için Shift + Enter'a basın.</Turkish>
+            <Slovak>Stlačením Shift + Enter vložíte značku zalomenia riadka.</Slovak>
+            <Hungarian>A Shift + Enter billentyűkombinációval szúrhat be sortörés-címkét.</Hungarian>
+            <Ukrainian>Натисніть Shift + Enter, щоб вставити тег розриву рядка.</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD">
+            <English>Load</English>
+            <Czech>Načíst</Czech>
+            <French>Charger</French>
+            <Spanish>Cargar</Spanish>
+            <Italian>Carica</Italian>
+            <Polish>Wczytaj</Polish>
+            <Portuguese>Carregar</Portuguese>
+            <Russian>Загрузить</Russian>
+            <German>Laden</German>
+            <Korean>불러오기</Korean>
+            <Chinese>載入</Chinese>
+            <Chinesesimp>加载</Chinesesimp>
+            <Turkish>Yükle</Turkish>
+            <Slovak>Načítať</Slovak>
+            <Hungarian>Betöltés</Hungarian>
+            <Ukrainian>Завантажити</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD_TEMPLATE">
+            <English>Load Template</English>
+            <Czech>Načíst šablonu</Czech>
+            <French>Charger un modèle</French>
+            <Spanish>Cargar plantilla</Spanish>
+            <Italian>Carica modello</Italian>
+            <Polish>Wczytaj szablon</Polish>
+            <Portuguese>Carregar modelo</Portuguese>
+            <Russian>Загрузить шаблон</Russian>
+            <German>Vorlage laden</German>
+            <Korean>템플릿 불러오기</Korean>
+            <Chinese>載入範本</Chinese>
+            <Chinesesimp>加载模板</Chinesesimp>
+            <Turkish>Şablonu Yükle</Turkish>
+            <Slovak>Načítať šablónu</Slovak>
+            <Hungarian>Sablon betöltése</Hungarian>
+            <Ukrainian>Завантажити шаблон</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_MARKER">
+            <English>Marker</English>
+            <Czech>Značka</Czech>
+            <French>Marqueur</French>
+            <Spanish>Marcador</Spanish>
+            <Italian>Marcatore</Italian>
+            <Polish>Znacznik</Polish>
+            <Portuguese>Marcador</Portuguese>
+            <Russian>Маркер</Russian>
+            <German>Marker</German>
+            <Korean>마커</Korean>
+            <Chinese>標記</Chinese>
+            <Chinesesimp>标记</Chinesesimp>
+            <Turkish>İşaretleyici</Turkish>
+            <Slovak>Značka</Slovak>
+            <Hungarian>Jelölő</Hungarian>
+            <Ukrainian>Маркер</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_NO_MARKERS">
+            <English>No scenario markers</English>
+            <Czech>Žádné značky scénáře</Czech>
+            <French>Aucun marqueur de scénario</French>
+            <Spanish>No hay marcadores de escenario</Spanish>
+            <Italian>Nessun marcatore dello scenario</Italian>
+            <Polish>Brak znaczników scenariusza</Polish>
+            <Portuguese>Nenhum marcador de cenário</Portuguese>
+            <Russian>В сценарии нет маркеров</Russian>
+            <German>Keine Szenariomarker</German>
+            <Korean>시나리오 마커 없음</Korean>
+            <Chinese>沒有任務標記</Chinese>
+            <Chinesesimp>没有任务标记</Chinesesimp>
+            <Turkish>Senaryo işaretleyicisi yok</Turkish>
+            <Slovak>Žiadne značky scenára</Slovak>
+            <Hungarian>Nincsenek forgatókönyvjelölők</Hungarian>
+            <Ukrainian>Немає маркерів сценарію</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_OK">
+            <English>OK</English>
+            <Czech>OK</Czech>
+            <French>OK</French>
+            <Spanish>Aceptar</Spanish>
+            <Italian>OK</Italian>
+            <Polish>OK</Polish>
+            <Portuguese>OK</Portuguese>
+            <Russian>OK</Russian>
+            <German>OK</German>
+            <Korean>확인</Korean>
+            <Chinese>確定</Chinese>
+            <Chinesesimp>确定</Chinesesimp>
+            <Turkish>Tamam</Turkish>
+            <Slovak>OK</Slovak>
+            <Hungarian>OK</Hungarian>
+            <Ukrainian>OK</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_SAVE">
+            <English>Save</English>
+            <Czech>Uložit</Czech>
+            <French>Enregistrer</French>
+            <Spanish>Guardar</Spanish>
+            <Italian>Salva</Italian>
+            <Polish>Zapisz</Polish>
+            <Portuguese>Salvar</Portuguese>
+            <Russian>Сохранить</Russian>
+            <German>Speichern</German>
+            <Korean>저장</Korean>
+            <Chinese>儲存</Chinese>
+            <Chinesesimp>保存</Chinesesimp>
+            <Turkish>Kaydet</Turkish>
+            <Slovak>Uložiť</Slovak>
+            <Hungarian>Mentés</Hungarian>
+            <Ukrainian>Зберегти</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF">
+            <English>SQF</English>
+            <Czech>SQF</Czech>
+            <French>SQF</French>
+            <Spanish>SQF</Spanish>
+            <Italian>SQF</Italian>
+            <Polish>SQF</Polish>
+            <Portuguese>SQF</Portuguese>
+            <Russian>SQF</Russian>
+            <German>SQF</German>
+            <Korean>SQF</Korean>
+            <Chinese>SQF</Chinese>
+            <Chinesesimp>SQF</Chinesesimp>
+            <Turkish>SQF</Turkish>
+            <Slovak>SQF</Slovak>
+            <Hungarian>SQF</Hungarian>
+            <Ukrainian>SQF</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION">
+            <English>SQF Expression</English>
+            <Czech>Výraz SQF</Czech>
+            <French>Expression SQF</French>
+            <Spanish>Expresión SQF</Spanish>
+            <Italian>Espressione SQF</Italian>
+            <Polish>Wyrażenie SQF</Polish>
+            <Portuguese>Expressão SQF</Portuguese>
+            <Russian>Выражение SQF</Russian>
+            <German>SQF-Ausdruck</German>
+            <Korean>SQF 표현식</Korean>
+            <Chinese>SQF 運算式</Chinese>
+            <Chinesesimp>SQF 表达式</Chinesesimp>
+            <Turkish>SQF İfadesi</Turkish>
+            <Slovak>Výraz SQF</Slovak>
+            <Hungarian>SQF kifejezés</Hungarian>
+            <Ukrainian>Вираз SQF</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_STRUCTURED_TEXT">
+            <English>Structured Text</English>
+            <Czech>Strukturovaný text</Czech>
+            <French>Texte structuré</French>
+            <Spanish>Texto estructurado</Spanish>
+            <Italian>Testo strutturato</Italian>
+            <Polish>Tekst strukturalny</Polish>
+            <Portuguese>Texto estruturado</Portuguese>
+            <Russian>Структурированный текст</Russian>
+            <German>Strukturierter Text</German>
+            <Korean>구조화 텍스트</Korean>
+            <Chinese>結構化文字</Chinese>
+            <Chinesesimp>结构化文本</Chinesesimp>
+            <Turkish>Yapısal Metin</Turkish>
+            <Slovak>Štruktúrovaný text</Slovak>
+            <Hungarian>Strukturált szöveg</Hungarian>
+            <Ukrainian>Структурований текст</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATES_LOADED">
+            <English>%1 saved template(s) loaded</English>
+            <Czech>Načteno %1 uložených šablon</Czech>
+            <French>%1 modèle(s) enregistré(s) chargé(s)</French>
+            <Spanish>%1 plantilla(s) guardada(s) cargada(s)</Spanish>
+            <Italian>%1 modello/i salvato/i caricato/i</Italian>
+            <Polish>Wczytano %1 zapisanych szablonów</Polish>
+            <Portuguese>%1 modelo(s) salvo(s) carregado(s)</Portuguese>
+            <Russian>Загружено сохранённых шаблонов: %1</Russian>
+            <German>%1 gespeicherte Vorlage(n) geladen</German>
+            <Korean>저장된 템플릿 %1개 불러옴</Korean>
+            <Chinese>已載入 %1 個已儲存範本</Chinese>
+            <Chinesesimp>已加载 %1 个已保存模板</Chinesesimp>
+            <Turkish>%1 kaydedilmiş şablon yüklendi</Turkish>
+            <Slovak>Načítaných uložených šablón: %1</Slovak>
+            <Hungarian>%1 mentett sablon betöltve</Hungarian>
+            <Ukrainian>Завантажено збережених шаблонів: %1</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_APPLIED">
+            <English>Template applied: %1</English>
+            <Czech>Šablona použita: %1</Czech>
+            <French>Modèle appliqué : %1</French>
+            <Spanish>Plantilla aplicada: %1</Spanish>
+            <Italian>Modello applicato: %1</Italian>
+            <Polish>Zastosowano szablon: %1</Polish>
+            <Portuguese>Modelo aplicado: %1</Portuguese>
+            <Russian>Шаблон применён: %1</Russian>
+            <German>Vorlage angewendet: %1</German>
+            <Korean>템플릿 적용됨: %1</Korean>
+            <Chinese>已套用範本：%1</Chinese>
+            <Chinesesimp>已应用模板：%1</Chinesesimp>
+            <Turkish>Şablon uygulandı: %1</Turkish>
+            <Slovak>Šablóna použitá: %1</Slovak>
+            <Hungarian>Sablon alkalmazva: %1</Hungarian>
+            <Ukrainian>Шаблон застосовано: %1</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_DELETED">
+            <English>Template deleted</English>
+            <Czech>Šablona byla smazána</Czech>
+            <French>Modèle supprimé</French>
+            <Spanish>Plantilla eliminada</Spanish>
+            <Italian>Modello eliminato</Italian>
+            <Polish>Szablon usunięto</Polish>
+            <Portuguese>Modelo excluído</Portuguese>
+            <Russian>Шаблон удалён</Russian>
+            <German>Vorlage gelöscht</German>
+            <Korean>템플릿 삭제됨</Korean>
+            <Chinese>範本已刪除</Chinese>
+            <Chinesesimp>模板已删除</Chinesesimp>
+            <Turkish>Şablon silindi</Turkish>
+            <Slovak>Šablóna bola odstránená</Slovak>
+            <Hungarian>Sablon törölve</Hungarian>
+            <Ukrainian>Шаблон видалено</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_NUMBER">
+            <English>Template %1</English>
+            <Czech>Šablona %1</Czech>
+            <French>Modèle %1</French>
+            <Spanish>Plantilla %1</Spanish>
+            <Italian>Modello %1</Italian>
+            <Polish>Szablon %1</Polish>
+            <Portuguese>Modelo %1</Portuguese>
+            <Russian>Шаблон %1</Russian>
+            <German>Vorlage %1</German>
+            <Korean>템플릿 %1</Korean>
+            <Chinese>範本 %1</Chinese>
+            <Chinesesimp>模板 %1</Chinesesimp>
+            <Turkish>Şablon %1</Turkish>
+            <Slovak>Šablóna %1</Slovak>
+            <Hungarian>Sablon %1</Hungarian>
+            <Ukrainian>Шаблон %1</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_PREVIEW">
+            <English>Template preview</English>
+            <Czech>Náhled šablony</Czech>
+            <French>Aperçu du modèle</French>
+            <Spanish>Vista previa de plantilla</Spanish>
+            <Italian>Anteprima modello</Italian>
+            <Polish>Podgląd szablonu</Polish>
+            <Portuguese>Prévia do modelo</Portuguese>
+            <Russian>Предпросмотр шаблона</Russian>
+            <German>Vorlagenvorschau</German>
+            <Korean>템플릿 미리보기</Korean>
+            <Chinese>範本預覽</Chinese>
+            <Chinesesimp>模板预览</Chinesesimp>
+            <Turkish>Şablon önizleme</Turkish>
+            <Slovak>Náhľad šablóny</Slovak>
+            <Hungarian>Sablon előnézet</Hungarian>
+            <Ukrainian>Попередній перегляд шаблону</Ukrainian>
+        </Key>
+        <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_SAVED">
+            <English>Template saved</English>
+            <Czech>Šablona byla uložená</Czech>
+            <French>Modèle enregistré</French>
+            <Spanish>Plantilla guardada</Spanish>
+            <Italian>Modello salvato</Italian>
+            <Polish>Szablon zapisano</Polish>
+            <Portuguese>Modelo salvo</Portuguese>
+            <Russian>Шаблон сохранён</Russian>
+            <German>Vorlage gespeichert</German>
+            <Korean>템플릿 저장됨</Korean>
+            <Chinese>範本已儲存</Chinese>
+            <Chinesesimp>模板已保存</Chinesesimp>
+            <Turkish>Şablon kaydedildi</Turkish>
+            <Slovak>Šablóna bola uložená</Slovak>
+            <Hungarian>Sablon mentve</Hungarian>
+            <Ukrainian>Шаблон збережено</Ukrainian>
+        </Key>
         <Key ID="STR_ENH_MAIN_BRIEFINGEDITOR_ADDTAG">
             <English>Add TAG</English>
             <Czech>Přidat TAG</Czech>

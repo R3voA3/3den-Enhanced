@@ -1,0 +1,1386 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR">3den Enhanced Briefing Editor</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #1a1d20;
+            --panel: #080909;
+            --panel-alt: #24272a;
+            --border: #55595d;
+            --text: #f5f6f7;
+            --muted: #b4b7b9;
+            --accent: #d6a62a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--background);
+            color: var(--text);
+            font-family: sans-serif;
+        }
+
+        main {
+            display: grid;
+            grid-template-rows: 3em auto 2em;
+            gap: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+        }
+
+        .fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .work-area {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 24rem;
+            gap: 0;
+            min-height: 0;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            min-height: 0;
+            overflow: auto;
+            padding: 0.55rem;
+            border-left: 1px solid #000;
+            background: var(--panel-alt);
+        }
+
+        .control-group {
+            display: grid;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0.65rem;
+            border: 1px solid #3d4144;
+            border-radius: 0;
+            background: #1c1f21;
+        }
+
+        .control-group legend {
+            padding: 0 0.35rem;
+            color: #f0c34f;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        .button-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.4rem;
+        }
+
+        .control-group label {
+            display: grid;
+            grid-template-columns: 6rem minmax(0, 1fr);
+        }
+
+        .control-group input,
+        .control-group select,
+        .control-group button {
+            min-width: 0;
+            width: 100%;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--muted);
+        }
+
+        #showTitleToggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 3.25rem;
+            min-width: 3.25rem;
+            height: 1.75rem;
+            min-height: 1.75rem;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            border-radius: 1rem;
+            background: #555;
+            text-indent: -9999px;
+            transition: background-color 0.2s ease;
+        }
+
+        #showTitleToggle[aria-pressed="true"] {
+            background: var(--accent);
+        }
+
+        #showTitleToggle::after {
+            content: "";
+            position: absolute;
+            top: 0.2rem;
+            left: 0.2rem;
+            width: 1.35rem;
+            height: 1.35rem;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        #showTitleToggle[aria-pressed="true"]::after {
+            transform: translateX(1.5rem);
+        }
+
+        .marker-picker {
+            position: relative;
+        }
+
+        #markerToggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        #markerToggle img,
+        #markerMenu img {
+            width: 1.25rem;
+            height: 1.25rem;
+            object-fit: contain;
+        }
+
+        #markerMenu {
+            position: absolute;
+            z-index: 5;
+            right: 0;
+            left: 0;
+            display: none;
+            max-height: 12rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: #080909;
+        }
+
+        #markerMenu.open {
+            display: block;
+        }
+
+        .marker-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            min-height: 2rem;
+            border: 0;
+            border-radius: 0;
+            background: #080909;
+            text-align: left;
+        }
+
+        .marker-option:hover {
+            background: #24272a;
+        }
+
+        input,
+        select,
+        button,
+        textarea {
+            border: 0;
+            border-radius: 0;
+            background: var(--panel);
+            color: var(--text);
+            font: inherit;
+        }
+
+        input,
+        select {
+            min-height: 1.8rem;
+            padding: 0.25rem 0.4rem;
+            border-color: #66696c;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 1.8rem;
+            padding: 0.25rem 0.55rem;
+            cursor: pointer;
+            border: 0;
+            border-radius: 0;
+            background: #000;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #111;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border: 0;
+            box-shadow: none;
+        }
+
+        input,
+        select,
+        textarea {
+            caret-color: auto;
+        }
+
+        #editor,
+        #sqfEditor,
+        #templatePreview,
+        .export-editor {
+            caret-color: var(--text);
+        }
+
+        .fields {
+            padding: 0.55rem;
+            border-bottom: 1px solid #000;
+            background: var(--panel-alt);
+        }
+
+        .fields input {
+            min-width: 12rem;
+        }
+
+        .editor-shell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 3.5rem minmax(0, 1fr);
+            margin: 0.55rem;
+            background: var(--panel);
+        }
+
+        #lineNumbers {
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem 0.5rem;
+            overflow: hidden;
+            border-right: 1px solid #333;
+            color: #777;
+            background: #0c0f12;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            text-align: right;
+            user-select: none;
+            white-space: pre;
+        }
+
+        #highlight,
+        #editor {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        #highlight {
+            position: absolute;
+            inset: 0 0 0 3.5rem;
+            overflow: hidden;
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        #editor {
+            position: relative;
+            z-index: 1;
+            grid-column: 2;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: var(--text);
+            overflow: auto;
+            overflow-x: hidden;
+            resize: none;
+            white-space: pre-wrap;
+        }
+
+        #editor::selection {
+            color: transparent;
+            background: rgba(97, 214, 249, 0.35);
+        }
+
+        .syntax-entity {
+            color: var(--syntax-entity);
+        }
+
+        .syntax-t {
+            color: var(--syntax-t);
+        }
+
+        .syntax-font {
+            color: var(--syntax-font);
+        }
+
+        .syntax-br {
+            color: var(--syntax-br);
+        }
+
+        .syntax-marker {
+            color: var(--syntax-marker);
+        }
+
+        .syntax-img {
+            color: var(--syntax-img);
+        }
+
+        .syntax-execute {
+            color: var(--syntax-execute);
+        }
+
+        .syntax-executeclose {
+            color: var(--syntax-executeclose);
+        }
+
+        .syntax-a {
+            color: var(--syntax-a);
+        }
+
+        .template-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.4rem;
+        }
+
+        #status {
+            min-height: 1.25rem;
+            padding: 0.25rem 0.55rem;
+            border-top: 1px solid #000;
+            color: var(--muted);
+            background: #080808;
+            font-size: 0.875rem;
+        }
+
+        #exportOutput {
+            position: fixed;
+            inset: 10%;
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+            border: 1px solid var(--accent);
+            background: #10161d;
+            box-shadow: 0 0 2rem #000;
+        }
+
+        #exportOutput.open {
+            display: flex;
+        }
+
+        .export-fields {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+            flex: 1;
+            gap: 0.75rem;
+            min-height: 0;
+        }
+
+        .export-field {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            gap: 0.35rem;
+            min-height: 0;
+        }
+
+        .export-editor-shell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        .export-highlight,
+        .export-editor {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: auto;
+        }
+
+        .export-highlight {
+            position: absolute;
+            inset: 0;
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        .export-editor {
+            position: relative;
+            z-index: 1;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: var(--text);
+        }
+
+        .export-editor::selection {
+            color: transparent;
+            background: rgba(97, 214, 249, 0.35);
+        }
+
+        #exportText,
+        #exportStructuredText {
+            width: 100%;
+        }
+
+        #sqfEditorOutput {
+            position: fixed;
+            inset: 12%;
+            z-index: 20;
+            display: none;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 1px solid var(--accent);
+            background: #10161d;
+            box-shadow: 0 0 2rem #000;
+        }
+
+        #sqfEditorOutput.open {
+            display: grid;
+        }
+
+        #sqfEditorOutput h2 {
+            margin: 0;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .sqf-editor-shell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        #sqfHighlight,
+        #sqfEditor {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: auto;
+        }
+
+        #sqfHighlight {
+            position: absolute;
+            inset: 0;
+            color: #f5f6f7;
+            pointer-events: none;
+        }
+
+        #sqfEditor {
+            position: relative;
+            z-index: 1;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: #f5f6f7;
+        }
+
+        #templateLoadDialog {
+            position: fixed;
+            inset: 10%;
+            z-index: 30;
+            display: none;
+            grid-template-rows: minmax(8rem, 1fr) minmax(12rem, 2fr) auto;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--accent);
+            background: #10161d;
+            box-shadow: 0 0 2rem #000;
+        }
+
+        #templateLoadDialog.open {
+            display: grid;
+        }
+
+        #templateLoadDialog h2 {
+            margin: 0 0 0.5rem;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        #templateLoadDialog > div:first-child {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            min-height: 0;
+        }
+
+        #templateLoadList {
+            height: 100%;
+            min-height: 0;
+            overflow-y: auto;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        .template-list-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 1rem;
+            width: 100%;
+            min-height: 2.25rem;
+            padding: 0.45rem 0.65rem;
+            border-bottom: 1px solid #333;
+            background: #080909;
+            text-align: left;
+            text-transform: none;
+        }
+
+        .template-list-item:hover,
+        .template-list-item.selected {
+            background: #24272a;
+        }
+
+        .template-list-item.selected {
+            color: var(--accent);
+        }
+
+        .template-list-timestamp {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        #templatePreviewShell {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #55595d;
+            background: #080909;
+        }
+
+        #templatePreviewHighlight,
+        #templatePreview {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0.75rem;
+            font-family: Consolas, monospace;
+            font-size: 1rem;
+            line-height: 1.45;
+            tab-size: 4;
+            white-space: pre;
+            overflow: auto;
+        }
+
+        #templatePreviewHighlight {
+            position: absolute;
+            inset: 0;
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        #templatePreview {
+            position: relative;
+            z-index: 1;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: transparent;
+            caret-color: var(--text);
+        }
+
+        .comment { color: var(--sqf-comment); }
+        .string { color: var(--sqf-string); }
+        .variable { color: var(--sqf-variable); }
+        .number { color: var(--sqf-number); }
+        .keyword { color: var(--sqf-keyword); }
+        .command { color: var(--sqf-command); }
+        .function { color: var(--sqf-function); }
+        .operator { color: var(--sqf-operator); }
+        .preprocessor { color: var(--sqf-preprocessor); }
+        #sqfEditor::selection { background: var(--sqf-selection); color: #ffffff; }
+
+        .dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .dialog-actions button {
+            min-width: 8rem;
+            width: auto;
+            text-transform: uppercase;
+        }
+
+        #deleteTemplate {
+            background: #b3261e;
+        }
+
+        #deleteTemplate:hover {
+            background: #d32f2f;
+        }
+
+        @media (max-width: 900px) {
+            .work-area {
+                grid-template-columns: minmax(0, 1fr) 20rem;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+            main {
+                grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+            }
+
+            .work-area {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(0, 1fr) auto;
+            }
+
+            .controls {
+                max-height: 14rem;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="fields">
+            <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_SUBJECT">Subject:</span> <input id="subject" value="Diary" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR_SUBJECT"></label>
+            <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_BRIEFINGTITLE">Title:</span> <input id="title" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR_BRIEFINGTITLE"></label>
+            <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_SHOWTITLE">Show title:</span> <button type="button" id="showTitleToggle" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR_SHOWTITLE" aria-pressed="true"></button></label>
+        </section>
+
+        <div class="work-area">
+            <div class="editor-shell">
+                <pre id="lineNumbers" aria-hidden="true"></pre>
+                <pre id="highlight" aria-hidden="true"><span class="syntax-t">&lt;t size='1.5' color='#61d6f9'&gt;</span>Mission Briefing<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-br">&lt;br/&gt;</span><span class="syntax-t">&lt;t underline='1'&gt;</span>Briefing text<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span>
+</pre>
+                <textarea id="editor" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_STRUCTURED_TEXT" spellcheck="false" wrap="soft"></textarea>
+            </div>
+
+            <aside class="controls" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_FORMATTING_CONTROLS">
+                <fieldset class="control-group">
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_TEXT">Text:</legend>
+                    <p data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LINEBREAK_HINT">Press Shift + Enter to insert a linebreak tag.</p>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_MARKER">Marker:</legend>
+                    <div class="marker-picker">
+                        <button type="button" id="markerToggle" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_NO_MARKERS">No scenario markers</button>
+                        <div id="markerMenu" class="open"></div>
+                    </div>
+                    <input id="markerName" type="hidden" value="">
+                    <button type="button" data-tag="Marker" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_MARKER_TAG">ADD MARKER TAG</button>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_IMAGE">Image:</legend>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_PATH">Path:</span> <input id="imagePath" value="\a3\data_f\flags\flag_altis_co.paa"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_WIDTH">Width:</span> <input id="imageWidth" type="number" value="300"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_HEIGHT">Height:</span> <input id="imageHeight" type="number" value="150"></label>
+                    <button type="button" data-tag="Image" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_IMAGE_TAG">ADD IMAGE TAG</button>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_FONT">Font:</legend>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_SIZE">Size:</span> <input id="fontSize" type="number" value="1" step="0.1"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_COLOR">Color:</span> <input id="fontColor" type="color" value="#61d6f9"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_FACE">Face:</span>
+                        <select id="fontFace">
+                            <option>EtelkaMonospacePro</option>
+                            <option>EtelkaMonospaceProBold</option>
+                            <option>EtelkaNarrowMediumPro</option>
+                            <option>LCD14</option>
+                            <option>LucidaConsoleB</option>
+                            <option>PuristaBold</option>
+                            <option>PuristaLight</option>
+                            <option>PuristaMedium</option>
+                            <option>PuristaSemibold</option>
+                            <option>RobotoCondensed</option>
+                            <option>RobotoCondensedBold</option>
+                            <option>RobotoCondensedLight</option>
+                            <option>TahomaB</option>
+                        </select>
+                    </label>
+                    <button type="button" data-tag="Font" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_FONT_TAG">ADD FONT TAG</button>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE">Execute:</legend>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE">Execute:</span>
+                        <input id="expression" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION">
+                    </label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE_CLOSE">Execute Close:</span>
+                        <input id="expressionClose" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION">
+                    </label>
+                </fieldset>
+
+                <fieldset class="control-group">
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_TEMPLATES">Templates:</legend>
+                    <div class="template-actions">
+                        <button type="button" id="loadTemplate" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD">Load</button>
+                        <button type="button" id="createTemplate" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_SAVE">Save</button>
+                    </div>
+                </fieldset>
+
+                <button type="button" id="exportButton" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_EXPORT">Export</button>
+            </aside>
+        </div>
+
+        <div id="status"></div>
+    </main>
+
+    <section id="exportOutput" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_EXPORTED_CODE" class="">
+        <div class="export-fields">
+            <div class="export-field">
+                <label for="exportText" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF">SQF</label>
+                <div class="export-editor-shell">
+                    <pre id="exportHighlight" class="export-highlight" aria-hidden="true"></pre>
+                    <textarea id="exportText" class="export-editor" readonly="" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="export-field">
+                <label for="exportStructuredText" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_STRUCTURED_TEXT">Structured Text</label>
+                <div class="export-editor-shell">
+                    <pre id="exportStructuredHighlight" class="export-highlight" aria-hidden="true"></pre>
+                    <textarea id="exportStructuredText" class="export-editor" readonly="" spellcheck="false"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="dialog-actions">
+            <button type="button" id="closeExport" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_CLOSE">CLOSE</button>
+        </div>
+    </section>
+
+    <section id="sqfEditorOutput" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION" class="">
+        <h2 data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION">SQF Expression:</h2>
+        <div class="sqf-editor-shell">
+            <pre id="sqfHighlight" aria-hidden="true">
+</pre>
+            <textarea id="sqfEditor" spellcheck="false"></textarea>
+        </div>
+        <div class="dialog-actions">
+            <button type="button" id="sqfOk" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_OK">OK</button>
+            <button type="button" id="sqfCancel" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_CANCEL">CANCEL</button>
+        </div>
+    </section>
+
+    <section id="templateLoadDialog" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD_TEMPLATE">
+        <div>
+            <h2 data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD_TEMPLATE">Load Template</h2>
+            <div id="templateLoadList"></div>
+        </div>
+        <div id="templatePreviewShell">
+            <pre id="templatePreviewHighlight" aria-hidden="true"></pre>
+            <textarea id="templatePreview" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_PREVIEW" readonly="" spellcheck="false"></textarea>
+        </div>
+        <div class="dialog-actions">
+            <button type="button" id="deleteTemplate" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_DELETETEMPLATE">DELETE</button>
+            <button type="button" id="templateLoad" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD">LOAD</button>
+            <button type="button" id="templateLoadCancel" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_CANCEL">CANCEL</button>
+        </div>
+    </section>
+
+    <script>
+        let keywords = new Set();
+        let functionPrefixes = /$^/i;
+        let preprocessorCommands = new Set();
+        let operators = new Set();
+        let commands = new Set();
+
+        function setSyntaxData(data) {
+            if (typeof data === "string") {
+                data = JSON.parse(data);
+            }
+
+            keywords = new Set(data.keywords);
+            functionPrefixes = new RegExp("^(?:" + data.functionPrefixes.join("|") + ")_fnc_", "i");
+            preprocessorCommands = new Set(data.preprocessorCommands);
+            operators = new Set(data.operators);
+            commands = new Set(data.commands);
+
+            const style = document.documentElement.style;
+            style.setProperty("--sqf-comment", data.colors.colorComments);
+            style.setProperty("--sqf-string", data.colors.colorStrings);
+            style.setProperty("--sqf-variable", data.colors.colorVariables);
+            style.setProperty("--sqf-number", data.colors.colorNumbers);
+            style.setProperty("--sqf-keyword", data.colors.colorKeywords);
+            style.setProperty("--sqf-command", data.colors.colorCommands);
+            style.setProperty("--sqf-function", data.colors.colorFunctions);
+            style.setProperty("--sqf-operator", data.colors.colorOperators);
+            style.setProperty("--sqf-preprocessor", data.colors.colorPreprocessor);
+            style.setProperty("--sqf-selection", data.colors.colorSelection);
+        }
+
+        function escapeHtml(value) {
+            return value
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function highlightSqf(value) {
+            const tokenPattern = /(\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[A-Za-z_][A-Za-z0-9_]*|__[A-Za-z][A-Za-z0-9_]*|\b_[A-Za-z0-9_]+\b|\b\d+(?:\.\d+)?\b|>>|>=|<=|==|!=|&&|\|\||[!#%*+\-/:=<>^]|\b[A-Za-z][A-Za-z0-9_]*\b)/g;
+            let result = "";
+            let position = 0;
+            let match;
+
+            while ((match = tokenPattern.exec(value)) !== null) {
+                result += escapeHtml(value.slice(position, match.index));
+                const token = match[0];
+                let className = "";
+
+                if (token.startsWith("//") || token.startsWith("/*")) {
+                    className = "comment";
+                } else if (token.startsWith("\"") || token.startsWith("'")) {
+                    className = "string";
+                } else if (token.startsWith("_")) {
+                    className = "variable";
+                } else if (/^\d/.test(token)) {
+                    className = "number";
+                } else if (keywords.has(token)) {
+                    className = "keyword";
+                } else if (preprocessorCommands.has(token)) {
+                    className = "preprocessor";
+                } else if (operators.has(token) || operators.has(token.toLowerCase())) {
+                    className = "operator";
+                } else if (functionPrefixes.test(token)) {
+                    className = "function";
+                } else if (commands.has(token.toLowerCase())) {
+                    className = "command";
+                }
+
+                result += className
+                    ? '<span class="' + className + '">' + escapeHtml(token) + "</span>"
+                    : escapeHtml(token);
+                position = tokenPattern.lastIndex;
+            }
+
+            return result + escapeHtml(value.slice(position)) + "\n";
+        }
+
+        function decodeBase64(base64) {
+            const bytes = Uint8Array.from(atob(base64), character => character.charCodeAt(0));
+            return new TextDecoder("utf-8").decode(bytes);
+        }
+    </script>
+    <script>
+        const editor = document.getElementById("editor");
+        const highlight = document.getElementById("highlight");
+        const lineNumbers = document.getElementById("lineNumbers");
+        const subject = document.getElementById("subject");
+        const title = document.getElementById("title");
+        const showTitleToggle = document.getElementById("showTitleToggle");
+        const status = document.getElementById("status");
+        const exportOutput = document.getElementById("exportOutput");
+        const exportText = document.getElementById("exportText");
+        const exportHighlight = document.getElementById("exportHighlight");
+        const exportStructuredText = document.getElementById("exportStructuredText");
+        const exportStructuredHighlight = document.getElementById("exportStructuredHighlight");
+        const sqfEditorOutput = document.getElementById("sqfEditorOutput");
+        const sqfEditor = document.getElementById("sqfEditor");
+        const sqfHighlight = document.getElementById("sqfHighlight");
+        const expression = document.getElementById("expression");
+        const expressionClose = document.getElementById("expressionClose");
+        const markerToggle = document.getElementById("markerToggle");
+        const markerMenu = document.getElementById("markerMenu");
+        const markerName = document.getElementById("markerName");
+        const templateLoadDialog = document.getElementById("templateLoadDialog");
+        const templateLoadList = document.getElementById("templateLoadList");
+        const templatePreview = document.getElementById("templatePreview");
+        const templatePreviewHighlight = document.getElementById("templatePreviewHighlight");
+        let showTitle = true;
+        let activeExpressionField = expression;
+        let scenarioMarkers = [];
+        let templates = [];
+        let selectedTemplateIndex = -1;
+        let localizedTexts = {};
+
+        window.setLocalizedTexts = (data) => {
+            if (typeof data === "string") {
+                data = JSON.parse(data);
+            }
+
+            localizedTexts = data;
+            document.querySelectorAll("[data-i18n]").forEach((element) => {
+                element.textContent = localizedTexts[element.dataset.i18n] || element.textContent;
+            });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+                element.placeholder = localizedTexts[element.dataset.i18nPlaceholder] || element.placeholder;
+            });
+            document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+                element.setAttribute("aria-label", localizedTexts[element.dataset.i18nAria] || element.getAttribute("aria-label"));
+            });
+        };
+        window.setStructuredTextSyntaxData = (data) => {
+            data = JSON.parse(data);
+
+            const style = document.documentElement.style;
+            style.setProperty("--syntax-entity", data.colors.colorEntity);
+            data.tags.forEach((tag) => {
+                const colorName = tag === "executeclose"
+                    ? "colorExecuteClose"
+                    : "color" + tag.charAt(0).toUpperCase() + tag.slice(1);
+                style.setProperty("--syntax-" + tag, data.colors[colorName]);
+            });
+            updateEditor();
+        };
+
+        const encodeBase64 = (value) => {
+            const bytes = new TextEncoder().encode(value);
+            let binary = "";
+            bytes.forEach((byte) => {
+                binary += String.fromCharCode(byte);
+            });
+            return btoa(binary);
+        };
+
+        window.setStoredTemplates = (storedTemplates) => {
+            templates = storedTemplates.map(([title, text, subject, showTitle, created]) => ({
+                title,
+                text,
+                subject,
+                showTitle,
+                created
+            }));
+            status.textContent = formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATES_LOADED", templates.length);
+        };
+
+        const formatLocalized = (key, value) => {
+            const template = localizedTexts[key] || key;
+            return template.replace("%1", value);
+        };
+
+        const persistTemplates = () => {
+            const payload = templates.map((template) => [
+                encodeBase64(template.title),
+                encodeBase64(template.text),
+                encodeBase64(template.subject),
+                encodeBase64(String(template.showTitle)),
+                encodeBase64(template.created || "")
+            ].join("|")).join("~");
+            A3API.SendAlert(`ENH_TEMPLATE_SAVE:${payload}`);
+        };
+
+        const highlightStructuredText = (value) => {
+            const tokenPattern = /<\/?[a-z][^>]*>|&(?:#\d+|#x[\da-f]+|[a-z][\da-z]+);/gi;
+            let result = "";
+            let offset = 0;
+
+            for (const match of value.matchAll(tokenPattern)) {
+                result += escapeHtml(value.slice(offset, match.index));
+                const tagMatch = match[0].match(/^<\/?\s*([a-z]+)/i);
+                const tagName = tagMatch ? tagMatch[1].toLowerCase() : "";
+                const className = match[0].startsWith("&")
+                    ? "syntax-entity"
+                    : `syntax-${tagName || "tag"}`;
+                result += `<span class="${className}">${escapeHtml(match[0])}</span>`;
+                offset = match.index + match[0].length;
+            }
+
+            return result + escapeHtml(value.slice(offset)) + "\n";
+        };
+
+        const updateSqfEditor = () => {
+            sqfHighlight.innerHTML = highlightSqf(sqfEditor.value);
+            sqfHighlight.scrollTop = sqfEditor.scrollTop;
+            sqfHighlight.scrollLeft = sqfEditor.scrollLeft;
+        };
+
+        const openSqfEditor = () => {
+            sqfEditor.value = activeExpressionField.value;
+            updateSqfEditor();
+            sqfEditorOutput.classList.add("open");
+            requestAnimationFrame(() => {
+                sqfEditor.focus();
+                sqfEditor.setSelectionRange(sqfEditor.value.length, sqfEditor.value.length);
+            });
+        };
+
+        const closeSqfEditor = () => {
+            sqfEditorOutput.classList.remove("open");
+        };
+
+        expression.addEventListener("click", () => {
+            activeExpressionField = expression;
+            openSqfEditor();
+        });
+
+        showTitleToggle.addEventListener("click", () => {
+            showTitle = !showTitle;
+            showTitleToggle.setAttribute("aria-pressed", showTitle);
+        });
+        expressionClose.addEventListener("click", () => {
+            activeExpressionField = expressionClose;
+            openSqfEditor();
+        });
+        sqfEditor.addEventListener("input", updateSqfEditor);
+        sqfEditor.addEventListener("scroll", updateSqfEditor);
+        sqfEditor.addEventListener("keydown", (event) => {
+            if (event.key === "Tab") {
+                event.preventDefault();
+                const start = sqfEditor.selectionStart;
+                const end = sqfEditor.selectionEnd;
+                sqfEditor.setRangeText("    ", start, end, "end");
+                updateSqfEditor();
+            }
+        });
+        document.getElementById("sqfOk").addEventListener("click", () => {
+            activeExpressionField.value = sqfEditor.value;
+            replaceSelection(makeTag(activeExpressionField === expression ? "Execute" : "ExecuteClose"));
+            closeSqfEditor();
+        });
+        document.getElementById("sqfCancel").addEventListener("click", closeSqfEditor);
+
+        const updateEditor = () => {
+            highlight.innerHTML = highlightStructuredText(editor.value);
+            highlight.scrollTop = editor.scrollTop;
+            highlight.scrollLeft = editor.scrollLeft;
+            lineNumbers.textContent = Array.from(
+                { length: Math.max(1, editor.value.split("\n").length) },
+                (_, index) => index + 1
+            ).join("\n") + "\n";
+            lineNumbers.scrollTop = editor.scrollTop;
+            status.textContent = formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_CHARACTERS", editor.value.length);
+        };
+
+        const selectedText = () => editor.value.slice(editor.selectionStart, editor.selectionEnd);
+
+        const replaceSelection = (value) => {
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            editor.setRangeText(value, start, end, "end");
+            editor.focus();
+            editor.setSelectionRange(start + value.length, start + value.length);
+            updateEditor();
+        };
+
+        const makeTag = (tag) => {
+            const text = selectedText();
+            switch (tag) {
+                case "Linebreak":
+                    return "<br/>";
+                case "Marker":
+                    return `<marker name='${markerName.value}'>${text}</marker>`;
+                case "Image":
+                    return `<img image='${document.getElementById("imagePath").value}' width='${document.getElementById("imageWidth").value}' height='${document.getElementById("imageHeight").value}'/>`;
+                case "Font":
+                    return `<font color='${document.getElementById("fontColor").value}' size='${document.getElementById("fontSize").value}' face='${document.getElementById("fontFace").value}'>${text}</font>`;
+                case "Execute":
+                    return `<execute expression='${document.getElementById("expression").value}'>${text}</execute>`;
+                case "ExecuteClose":
+                    return `<executeClose expression='${document.getElementById("expressionClose").value}'>${text}</executeClose>`;
+                default:
+                    return text;
+            }
+        };
+
+        const loadMarkerIcon = (image, iconPath) => {
+            if (!iconPath || typeof A3API === "undefined") {
+                return;
+            }
+
+            const normalizedPath = iconPath
+                .replace(/^\\+/, "")
+                .replace(/\//g, "\\");
+
+            A3API.RequestTexture(normalizedPath, 512).then((dataUrl) => {
+                image.src = dataUrl;
+            }).catch(() => {
+                image.removeAttribute("src");
+            });
+        };
+
+        const selectMarker = (marker) => {
+            markerName.value = marker.name;
+            markerToggle.replaceChildren();
+
+            const image = document.createElement("img");
+            image.alt = "";
+            loadMarkerIcon(image, marker.icon);
+            markerToggle.appendChild(image);
+            markerToggle.append(document.createTextNode(marker.text));
+            markerMenu.classList.remove("open");
+        };
+
+        window.setScenarioMarkers = (markers) => {
+            if (typeof markers === "string") {
+                markers = JSON.parse(markers);
+            }
+
+            scenarioMarkers = markers.map(([name, text, icon]) => ({
+                name,
+                text,
+                icon
+            }));
+            markerMenu.replaceChildren();
+
+            scenarioMarkers.forEach(({ name, text, icon }) => {
+                const option = document.createElement("button");
+                option.type = "button";
+                option.className = "marker-option";
+
+                const image = document.createElement("img");
+                image.alt = "";
+                loadMarkerIcon(image, icon);
+                option.appendChild(image);
+                option.appendChild(document.createTextNode(text));
+                option.addEventListener("click", () => selectMarker({ name, text, icon }));
+                markerMenu.appendChild(option);
+            });
+
+            if (scenarioMarkers.length > 0) {
+                selectMarker({
+                    name: scenarioMarkers[0].name,
+                    text: scenarioMarkers[0].text,
+                    icon: scenarioMarkers[0].icon
+                });
+            } else {
+                markerToggle.textContent = localizedTexts.STR_ENH_MAIN_BRIEFINGEDITOR2_NO_MARKERS || "No scenario markers";
+                markerName.value = "";
+            }
+        };
+
+        markerToggle.addEventListener("click", () => {
+            markerMenu.classList.toggle("open");
+        });
+
+        markerMenu.addEventListener("wheel", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            markerMenu.scrollTop += event.deltaY;
+        }, { passive: false });
+
+        document.querySelectorAll("[data-tag]").forEach((button) => {
+            button.addEventListener("click", () => replaceSelection(makeTag(button.dataset.tag)));
+        });
+
+        const escapeSqfString = (value) => value.replaceAll('"', '""');
+
+        const exportBriefing = () => {
+            const briefingSubject = escapeSqfString(subject.value);
+            const briefingTitle = escapeSqfString(title.value);
+            const briefingText = escapeSqfString(editor.value);
+            let code = `player createDiaryRecord ["${briefingSubject}", ["${briefingTitle}", "${briefingText}"], taskNull, "", ${showTitle}];`;
+
+            if (subject.value !== "Diary") {
+                code = `player createDiarySubject ["${briefingSubject}", "${briefingSubject}"];\n${code}`;
+            }
+
+            exportText.value = code;
+            exportStructuredText.value = editor.value;
+            exportHighlight.innerHTML = highlightSqf(code);
+            exportStructuredHighlight.innerHTML = highlightStructuredText(editor.value);
+            exportOutput.classList.add("open");
+        };
+
+        const formatTemplateTimestamp = (value) => {
+            if (!value) {
+                return "";
+            }
+
+            if (Array.isArray(value)) {
+                const [year, month, day, hour, minute, second] = value;
+                return new Date(year, month - 1, day, hour, minute, second).toLocaleString();
+            }
+
+            if (value.startsWith("[")) {
+                const parts = value.match(/\d+/g);
+                if (parts && parts.length >= 6) {
+                    const [year, month, day, hour, minute, second] = parts.map(Number);
+                    return new Date(year, month - 1, day, hour, minute, second).toLocaleString();
+                }
+            }
+
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+        };
+
+        const updateTemplatePreview = () => {
+            const template = templates[selectedTemplateIndex];
+            templatePreview.value = template ? template.text : "";
+            templatePreviewHighlight.innerHTML = highlightStructuredText(templatePreview.value);
+            templatePreviewHighlight.scrollTop = templatePreview.scrollTop;
+            templatePreviewHighlight.scrollLeft = templatePreview.scrollLeft;
+        };
+
+        const refreshTemplateLoadList = () => {
+            templateLoadList.replaceChildren();
+            templates.forEach((template, index) => {
+                const item = document.createElement("button");
+                item.type = "button";
+                item.className = "template-list-item";
+                item.classList.toggle("selected", index === selectedTemplateIndex);
+                item.setAttribute("aria-selected", index === selectedTemplateIndex);
+
+                const titleLabel = document.createElement("span");
+                titleLabel.textContent = template.title || formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_NUMBER", index + 1);
+
+                const timestamp = document.createElement("span");
+                timestamp.className = "template-list-timestamp";
+                timestamp.textContent = formatTemplateTimestamp(template.created);
+
+                item.append(titleLabel, timestamp);
+                item.addEventListener("click", () => {
+                    selectedTemplateIndex = index;
+                    refreshTemplateLoadList();
+                    updateTemplatePreview();
+                });
+                templateLoadList.appendChild(item);
+            });
+        };
+
+        const applyTemplate = (index) => {
+            const template = templates[index];
+            if (!template) {
+                return;
+            }
+
+            title.value = template.title;
+            subject.value = template.subject;
+            showTitle = template.showTitle;
+            showTitleToggle.setAttribute("aria-pressed", showTitle);
+            editor.value = template.text;
+            updateEditor();
+            status.textContent = formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_APPLIED", template.title);
+        };
+
+        const openTemplateLoadDialog = () => {
+            selectedTemplateIndex = templates.length > 0 ? 0 : -1;
+            refreshTemplateLoadList();
+            updateTemplatePreview();
+            templateLoadDialog.classList.add("open");
+        };
+
+        const closeTemplateLoadDialog = () => {
+            templateLoadDialog.classList.remove("open");
+        };
+
+        document.getElementById("loadTemplate").addEventListener("click", openTemplateLoadDialog);
+        document.getElementById("templateLoadCancel").addEventListener("click", closeTemplateLoadDialog);
+        document.getElementById("templateLoad").addEventListener("click", () => {
+            if (selectedTemplateIndex >= 0) {
+                applyTemplate(selectedTemplateIndex);
+            }
+            closeTemplateLoadDialog();
+        });
+        templatePreview.addEventListener("scroll", updateTemplatePreview);
+
+        document.getElementById("createTemplate").addEventListener("click", () => {
+            const templateTitle = title.value;
+            const templateText = editor.value;
+            templates.push({
+                title: templateTitle,
+                subject: subject.value,
+                text: templateText,
+                created: new Date().toISOString(),
+                showTitle
+            });
+            persistTemplates();
+            status.textContent = localizedTexts.STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_SAVED || "Template saved";
+        });
+
+        document.getElementById("deleteTemplate").addEventListener("click", () => {
+            if (selectedTemplateIndex >= 0 && templates[selectedTemplateIndex]) {
+                templates.splice(selectedTemplateIndex, 1);
+                selectedTemplateIndex = Math.min(selectedTemplateIndex, templates.length - 1);
+                persistTemplates();
+                refreshTemplateLoadList();
+                updateTemplatePreview();
+                status.textContent = localizedTexts.STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_DELETED || "Template deleted";
+            }
+        });
+
+        if (typeof A3API !== "undefined") {
+            A3API.SendAlert("ENH_TEMPLATE_LOAD");
+        }
+
+        document.getElementById("exportButton").addEventListener("click", exportBriefing);
+        document.getElementById("closeExport").addEventListener("click", () => {
+            exportOutput.classList.remove("open");
+        });
+
+        exportText.addEventListener("scroll", () => {
+            exportHighlight.scrollTop = exportText.scrollTop;
+            exportHighlight.scrollLeft = exportText.scrollLeft;
+        });
+        exportStructuredText.addEventListener("scroll", () => {
+            exportStructuredHighlight.scrollTop = exportStructuredText.scrollTop;
+            exportStructuredHighlight.scrollLeft = exportStructuredText.scrollLeft;
+        });
+
+        editor.addEventListener("input", updateEditor);
+        editor.addEventListener("paste", () => {
+            requestAnimationFrame(updateEditor);
+        });
+        editor.addEventListener("scroll", updateEditor);
+        editor.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" && event.shiftKey) {
+                event.preventDefault();
+                replaceSelection("<br/>");
+                return;
+            }
+
+            if (event.key !== "Tab") {
+                return;
+            }
+
+            event.preventDefault();
+            replaceSelection("    ");
+        });
+        updateEditor();
+    </script>
+</body></html>

@@ -1,7 +1,5 @@
 #define SIDEBAR_W 70 * GRID_W
 
-class RscWebBrowser;
-
 class ENH_FunctionsViewer
 {
     idd = IDD_FUNCTIONSVIEWER;

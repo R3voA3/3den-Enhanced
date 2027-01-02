@@ -21,29 +21,8 @@ private _ctrlCode = CTRL(IDC_FUNCTIONSVIEWER_CODE);
 
 uiNamespace setVariable ["ENH_FunctionsViewer_SourceText", _text];
 
-private _syntaxData = createHashMapFromArray
-[
-    ["keywords", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "keywords")],
-    ["functionPrefixes", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "functionPrefixes")],
-    ["preprocessorCommands", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "preprocessorCommands")],
-    ["operators", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "operators")],
-    ["commands", getArray (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "commands")],
-    ["colors", createHashMapFromArray
-    [
-        ["colorComments", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorComments")],
-        ["colorStrings", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorStrings")],
-        ["colorVariables", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorVariables")],
-        ["colorNumbers", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorNumbers")],
-        ["colorKeywords", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorKeywords")],
-        ["colorCommands", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorCommands")],
-        ["colorFunctions", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorFunctions")],
-        ["colorOperators", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorOperators")],
-        ["colorPreprocessor", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorPreprocessor")],
-        ["colorSelection", getText (configFile >> "ENH_CfgSQFSyntaxHighlighting" >> "colorSelection")]
-    ]]
-];
+private _syntaxData = ["SQF"] call ENH_fnc_getSyntaxHighlightingData;
 
-// Convert SQF strings first to make sure they are ASCII
 _ctrlCode ctrlWebBrowserAction
 [
     "ExecJS",

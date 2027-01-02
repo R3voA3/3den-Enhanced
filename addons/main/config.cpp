@@ -9,7 +9,7 @@
 #include "\x\enh\addons\main\display3DEN\display3DEN.hpp"
 #include "\x\enh\addons\main\cfgFontFamilies.hpp"
 #include "\x\enh\addons\main\cfgCommands.hpp"
-#include "\x\enh\addons\main\cfgSQFSyntaxHighlighting.hpp"
+#include "\x\enh\addons\main\ENH_SyntaxHighlightingDefinitions.hpp"
 
 // Custom GUIs
 #include "\x\enh\addons\main\GUI\3DENRadio.hpp"
@@ -31,6 +31,7 @@
 #include "\x\enh\addons\main\GUI\textureFinder.hpp"
 #include "\x\enh\addons\main\GUI\variableViewer.hpp"
 #include "\x\enh\addons\main\GUI\zeusAddons.hpp"
+#include "\x\enh\addons\main\GUI\BriefingEditor2.hpp"
 
 // Improved vanilla GUIs
 #include "\x\enh\addons\main\GUI\RscDebugConsole.hpp"
