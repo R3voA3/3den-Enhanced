@@ -1,7 +1,7 @@
 <html lang="en"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>3den Enhanced Briefing Editor</title>
+    <title data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR">3den Enhanced Briefing Editor</title>
     <style>
         :root {
             color-scheme: dark;
@@ -657,7 +657,8 @@
         }
 
         .dialog-actions button {
-            width: 6rem;
+            min-width: 8rem;
+            width: auto;
             text-transform: uppercase;
         }
 
@@ -696,9 +697,9 @@
 <body>
     <main>
         <section class="fields">
-            <label>Subject: <input id="subject" value="Diary" placeholder="Subject..."></label>
-            <label>Title: <input id="title" placeholder="Title..."></label>
-            <label>Show title: <button type="button" id="showTitleToggle" aria-label="Show title" aria-pressed="true"></button></label>
+            <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_SUBJECT">Subject:</span> <input id="subject" value="Diary" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR_SUBJECT"></label>
+            <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_BRIEFINGTITLE">Title:</span> <input id="title" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR_BRIEFINGTITLE"></label>
+            <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_SHOWTITLE">Show title:</span> <button type="button" id="showTitleToggle" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR_SHOWTITLE" aria-pressed="true"></button></label>
         </section>
 
         <div class="work-area">
@@ -706,38 +707,38 @@
                 <pre id="lineNumbers" aria-hidden="true"></pre>
                 <pre id="highlight" aria-hidden="true"><span class="syntax-t">&lt;t size='1.5' color='#61d6f9'&gt;</span>Mission Briefing<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-br">&lt;br/&gt;</span><span class="syntax-t">&lt;t underline='1'&gt;</span>Briefing text<span class="syntax-t">&lt;/t&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span><span class="syntax-marker">&lt;marker name=''&gt;</span><span class="syntax-marker">&lt;/marker&gt;</span>
 </pre>
-                <textarea id="editor" aria-label="Briefing Structured Text" spellcheck="false" wrap="soft"></textarea>
+                <textarea id="editor" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_STRUCTURED_TEXT" spellcheck="false" wrap="soft"></textarea>
             </div>
 
-            <aside class="controls" aria-label="Briefing formatting controls">
+            <aside class="controls" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_FORMATTING_CONTROLS">
                 <fieldset class="control-group">
-                    <legend>Text:</legend>
-                    <p>Press Shift + Enter to insert a linebreak tag.</p>
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_TEXT">Text:</legend>
+                    <p data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LINEBREAK_HINT">Press Shift + Enter to insert a linebreak tag.</p>
                 </fieldset>
 
                 <fieldset class="control-group">
-                    <legend>Marker:</legend>
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_MARKER">Marker:</legend>
                     <div class="marker-picker">
-                        <button type="button" id="markerToggle">No scenario markers</button>
+                        <button type="button" id="markerToggle" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_NO_MARKERS">No scenario markers</button>
                         <div id="markerMenu" class="open"></div>
                     </div>
                     <input id="markerName" type="hidden" value="">
-                    <button type="button" data-tag="Marker">ADD MARKER TAG</button>
+                    <button type="button" data-tag="Marker" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_MARKER_TAG">ADD MARKER TAG</button>
                 </fieldset>
 
                 <fieldset class="control-group">
-                    <legend>Image:</legend>
-                    <label>Path: <input id="imagePath" value="\a3\data_f\flags\flag_altis_co.paa"></label>
-                    <label>Width: <input id="imageWidth" type="number" value="300"></label>
-                    <label>Height: <input id="imageHeight" type="number" value="150"></label>
-                    <button type="button" data-tag="Image">ADD IMAGE TAG</button>
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_IMAGE">Image:</legend>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_PATH">Path:</span> <input id="imagePath" value="\a3\data_f\flags\flag_altis_co.paa"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_WIDTH">Width:</span> <input id="imageWidth" type="number" value="300"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_HEIGHT">Height:</span> <input id="imageHeight" type="number" value="150"></label>
+                    <button type="button" data-tag="Image" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_IMAGE_TAG">ADD IMAGE TAG</button>
                 </fieldset>
 
                 <fieldset class="control-group">
-                    <legend>Font:</legend>
-                    <label>Size: <input id="fontSize" type="number" value="1" step="0.1"></label>
-                    <label>Color: <input id="fontColor" type="color" value="#61d6f9"></label>
-                    <label>Face:
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_FONT">Font:</legend>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_SIZE">Size:</span> <input id="fontSize" type="number" value="1" step="0.1"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_COLOR">Color:</span> <input id="fontColor" type="color" value="#61d6f9"></label>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_FACE">Face:</span>
                         <select id="fontFace">
                             <option>EtelkaMonospacePro</option>
                             <option>EtelkaMonospaceProBold</option>
@@ -754,45 +755,45 @@
                             <option>TahomaB</option>
                         </select>
                     </label>
-                    <button type="button" data-tag="Font">ADD FONT TAG</button>
+                    <button type="button" data-tag="Font" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_ADD_FONT_TAG">ADD FONT TAG</button>
                 </fieldset>
 
                 <fieldset class="control-group">
-                    <legend>Execute:</legend>
-                    <label>Execute:
-                        <input id="expression" placeholder="SQF Expression">
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE">Execute:</legend>
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE">Execute:</span>
+                        <input id="expression" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION">
                     </label>
-                    <label>Execute Close:
-                        <input id="expressionClose" placeholder="SQF Expression">
+                    <label><span data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_EXECUTE_CLOSE">Execute Close:</span>
+                        <input id="expressionClose" data-i18n-placeholder="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION">
                     </label>
                 </fieldset>
 
                 <fieldset class="control-group">
-                    <legend>Templates:</legend>
+                    <legend data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_TEMPLATES">Templates:</legend>
                     <div class="template-actions">
-                        <button type="button" id="loadTemplate">Load</button>
-                        <button type="button" id="createTemplate">Save</button>
+                        <button type="button" id="loadTemplate" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD">Load</button>
+                        <button type="button" id="createTemplate" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_SAVE">Save</button>
                     </div>
                 </fieldset>
 
-                <button type="button" id="exportButton">Export</button>
+                <button type="button" id="exportButton" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_EXPORT">Export</button>
             </aside>
         </div>
 
         <div id="status"></div>
     </main>
 
-    <section id="exportOutput" aria-label="Exported briefing code" class="">
+    <section id="exportOutput" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_EXPORTED_CODE" class="">
         <div class="export-fields">
             <div class="export-field">
-                <label for="exportText">SQF</label>
+                <label for="exportText" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF">SQF</label>
                 <div class="export-editor-shell">
                     <pre id="exportHighlight" class="export-highlight" aria-hidden="true"></pre>
                     <textarea id="exportText" class="export-editor" readonly="" spellcheck="false"></textarea>
                 </div>
             </div>
             <div class="export-field">
-                <label for="exportStructuredText">Structured Text</label>
+                <label for="exportStructuredText" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_STRUCTURED_TEXT">Structured Text</label>
                 <div class="export-editor-shell">
                     <pre id="exportStructuredHighlight" class="export-highlight" aria-hidden="true"></pre>
                     <textarea id="exportStructuredText" class="export-editor" readonly="" spellcheck="false"></textarea>
@@ -800,36 +801,36 @@
             </div>
         </div>
         <div class="dialog-actions">
-            <button type="button" id="closeExport">CLOSE</button>
+            <button type="button" id="closeExport" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_CLOSE">CLOSE</button>
         </div>
     </section>
 
-    <section id="sqfEditorOutput" aria-label="SQF expression editor" class="">
-        <h2>SQF Expression:</h2>
+    <section id="sqfEditorOutput" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION" class="">
+        <h2 data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_SQF_EXPRESSION">SQF Expression:</h2>
         <div class="sqf-editor-shell">
             <pre id="sqfHighlight" aria-hidden="true">
 </pre>
             <textarea id="sqfEditor" spellcheck="false"></textarea>
         </div>
         <div class="dialog-actions">
-            <button type="button" id="sqfOk">OK</button>
-            <button type="button" id="sqfCancel">CANCEL</button>
+            <button type="button" id="sqfOk" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_OK">OK</button>
+            <button type="button" id="sqfCancel" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_CANCEL">CANCEL</button>
         </div>
     </section>
 
-    <section id="templateLoadDialog" aria-label="Load template">
+    <section id="templateLoadDialog" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD_TEMPLATE">
         <div>
-            <h2>Load Template</h2>
+            <h2 data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD_TEMPLATE">Load Template</h2>
             <div id="templateLoadList"></div>
         </div>
         <div id="templatePreviewShell">
             <pre id="templatePreviewHighlight" aria-hidden="true"></pre>
-            <textarea id="templatePreview" aria-label="Template preview" readonly="" spellcheck="false"></textarea>
+            <textarea id="templatePreview" data-i18n-aria="STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_PREVIEW" readonly="" spellcheck="false"></textarea>
         </div>
         <div class="dialog-actions">
-            <button type="button" id="deleteTemplate">DELETE</button>
-            <button type="button" id="templateLoad">LOAD</button>
-            <button type="button" id="templateLoadCancel">CANCEL</button>
+            <button type="button" id="deleteTemplate" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR_DELETETEMPLATE">DELETE</button>
+            <button type="button" id="templateLoad" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_LOAD">LOAD</button>
+            <button type="button" id="templateLoadCancel" data-i18n="STR_ENH_MAIN_BRIEFINGEDITOR2_CANCEL">CANCEL</button>
         </div>
     </section>
 
@@ -946,6 +947,24 @@
         let scenarioMarkers = [];
         let templates = [];
         let selectedTemplateIndex = -1;
+        let localizedTexts = {};
+
+        window.setLocalizedTexts = (data) => {
+            if (typeof data === "string") {
+                data = JSON.parse(data);
+            }
+
+            localizedTexts = data;
+            document.querySelectorAll("[data-i18n]").forEach((element) => {
+                element.textContent = localizedTexts[element.dataset.i18n] || element.textContent;
+            });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+                element.placeholder = localizedTexts[element.dataset.i18nPlaceholder] || element.placeholder;
+            });
+            document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+                element.setAttribute("aria-label", localizedTexts[element.dataset.i18nAria] || element.getAttribute("aria-label"));
+            });
+        };
         window.setStructuredTextSyntaxData = (data) => {
             data = JSON.parse(data);
 
@@ -977,7 +996,12 @@
                 showTitle,
                 created
             }));
-            status.textContent = `${templates.length} saved template(s) loaded`;
+            status.textContent = formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATES_LOADED", templates.length);
+        };
+
+        const formatLocalized = (key, value) => {
+            const template = localizedTexts[key] || key;
+            return template.replace("%1", value);
         };
 
         const persistTemplates = () => {
@@ -1070,7 +1094,7 @@
                 (_, index) => index + 1
             ).join("\n") + "\n";
             lineNumbers.scrollTop = editor.scrollTop;
-            status.textContent = `${editor.value.length} characters`;
+            status.textContent = formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_CHARACTERS", editor.value.length);
         };
 
         const selectedText = () => editor.value.slice(editor.selectionStart, editor.selectionEnd);
@@ -1165,7 +1189,7 @@
                     icon: scenarioMarkers[0].icon
                 });
             } else {
-                markerToggle.textContent = "No scenario markers";
+                markerToggle.textContent = localizedTexts.STR_ENH_MAIN_BRIEFINGEDITOR2_NO_MARKERS || "No scenario markers";
                 markerName.value = "";
             }
         };
@@ -1243,7 +1267,7 @@
                 item.setAttribute("aria-selected", index === selectedTemplateIndex);
 
                 const titleLabel = document.createElement("span");
-                titleLabel.textContent = template.title || `Template ${index + 1}`;
+                titleLabel.textContent = template.title || formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_NUMBER", index + 1);
 
                 const timestamp = document.createElement("span");
                 timestamp.className = "template-list-timestamp";
@@ -1271,7 +1295,7 @@
             showTitleToggle.setAttribute("aria-pressed", showTitle);
             editor.value = template.text;
             updateEditor();
-            status.textContent = `Template applied: ${template.title}`;
+            status.textContent = formatLocalized("STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_APPLIED", template.title);
         };
 
         const openTemplateLoadDialog = () => {
@@ -1306,7 +1330,7 @@
                 showTitle
             });
             persistTemplates();
-            status.textContent = "Template saved";
+            status.textContent = localizedTexts.STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_SAVED || "Template saved";
         });
 
         document.getElementById("deleteTemplate").addEventListener("click", () => {
@@ -1316,7 +1340,7 @@
                 persistTemplates();
                 refreshTemplateLoadList();
                 updateTemplatePreview();
-                status.textContent = "Template deleted";
+                status.textContent = localizedTexts.STR_ENH_MAIN_BRIEFINGEDITOR2_TEMPLATE_DELETED || "Template deleted";
             }
         });
 

@@ -142,6 +142,7 @@ class CfgFunctions
             class loadJSLibrary {};
             class parseShortcut {};
             class getSyntaxHighlightingData {};
+            class sendLocalizedTexts {};
             class systemTimeFormatted {};
         };
         class Debug
