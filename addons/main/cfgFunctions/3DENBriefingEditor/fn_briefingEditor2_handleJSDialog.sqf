@@ -18,8 +18,6 @@
 disableSerialization;
 params ["_ctrlBrowser", "", "_message"];
 
-systemChat _message;
-
 if (_message == "ENH_TEMPLATE_LOAD") exitWith
 {
     [_ctrlBrowser] call ENH_fnc_briefingEditor2_sendTemplates;
@@ -33,19 +31,16 @@ if (_message find "ENH_TEMPLATE_SAVE" == 0) exitWith
 
     {
         private _fields = _x splitString "|";
-        _fields params [["_title", ""], ["_text", ""], ["_subject", ""], ["_date", ""], ["_showTitle", ""]];
-
-        systemChat _title;
+        _fields params [["_title", ""], ["_text", ""], ["_subject", ""], ["_showTitle", ""]];
 
         _title = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _title];
         _text = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _text];
         _subject = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _subject];
         _showTitle = (_ctrlBrowser ctrlWebBrowserAction ["FromBase64", _showTitle]) == "true";
-        _date = _ctrlBrowser ctrlWebBrowserAction ["FromBase64", _date];
 
-        if (_date == "") then {_date = systemTime};
+        private _created = systemTime;
 
-        _templates pushBack [_title, _text, _subject, _date, _showTitle];
+        _templates pushBack [_title, _text, _subject, _created, _showTitle];
     } forEach (_templatesString splitString "~");
 
     profileNamespace setVariable ["ENH_BriefingEditor_Templates", _templates];
