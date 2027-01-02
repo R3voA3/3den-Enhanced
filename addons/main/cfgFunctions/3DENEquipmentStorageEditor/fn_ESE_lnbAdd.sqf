@@ -1,25 +1,23 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-06-14
-
-    Description:
-    Used by the ENH_ESE GUI. Adds an item to a listNbox.
-
-    Parameter(s):
-    0: CONTROL - Control ListNbox
-    1: STRING - Item Data
-    2: STRING - Item Text
-    3: STRING - Image of the first column
-    4: STRING - Image of the fourth column
-    5: NUMBER - Value set in the second column (Text of second column will be that value)
-    6: STRING - Tooltip
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Adds an item to a listNbox.
+ *
+ * Arguments:
+ * 0: Control ListNbox <CONTROL>
+ * 1: Item Data <STRING>
+ * 2: Item Text <STRING>
+ * 3: Image of the first column <STRING>
+ * 4: Image of the fourth column <STRING>
+ * 5: Value set in the second column (Text of second column will be that value) <NUMBER>
+ * 6: Tooltip <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

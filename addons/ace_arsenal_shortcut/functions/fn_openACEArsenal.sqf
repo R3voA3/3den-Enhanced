@@ -1,15 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Description:
-    Opens ACE Arsenal for the selected entity while temporarily hiding the Eden minimap.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Opens ACE Arsenal for the selected entity while temporarily hiding the Eden minimap.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 private _entity = get3DENSelected "Object" param [0, objNull];
 

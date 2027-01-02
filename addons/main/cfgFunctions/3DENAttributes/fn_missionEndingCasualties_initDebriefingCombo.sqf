@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-03-21
-
-    Description:
-    Fills given combo box with all debriefings from CfgDebriefing both from missionConfigFile and configFile.
-
-    Parameter(s):
-    0: CONTROL - Control comboBox
-    1: STRING - Debriefing config name
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Fills given combo box with all debriefings from CfgDebriefing both from missionConfigFile and configFile.
+ *
+ * Arguments:
+ * 0: Control comboBox <CONTROL>
+ * 1: Debriefing config name <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlCombo", "_debriefing"];
 

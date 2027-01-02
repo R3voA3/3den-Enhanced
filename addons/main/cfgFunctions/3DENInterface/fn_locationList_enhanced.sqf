@@ -1,15 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Description:
-    Adds, deletes, views, or initializes locations in the Eden Editor location list.
-
-    Parameter(s):
-    0: STRING - Action: "add", "delete", "view", or "init". Defaults to "add".
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Adds, deletes, views, or initializes locations in the Eden Editor location list.
+ *
+ * Arguments:
+ * 0: Action: "add", "delete", "view", or "init". Defaults to "add". <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

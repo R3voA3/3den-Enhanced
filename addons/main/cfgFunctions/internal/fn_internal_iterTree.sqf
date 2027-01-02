@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-07-23
-
-    Description:
-    Logs all menu strip entries to the RPT.
-
-    Parameter(s):
-    0: CONTROL - A menu strip control
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Logs all menu strip entries to the RPT.
+ *
+ * Arguments:
+ * 0: A menu strip control <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_menuStrip", controlNull]];
 

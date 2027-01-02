@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-09-09
-
-    Description:
-    Adds an entry to the listbox
-
-    Parameter(s):
-    0: CONTROL - Button control
-
-    Returns:
-    BOOLEAN - True if the entry was added, false if the input was empty
-*/
+ * Author: R3vo
+ * Adds an entry to the listbox
+ *
+ * Arguments:
+ * 0: Button control <CONTROL>
+ *
+ * Return Value:
+ * True if the entry was added, false if the input was empty <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_ctrlButton"];
 

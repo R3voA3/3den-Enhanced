@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-02
-
-    Description:
-    Handles dragging of entities when garrison mode is enabled
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True on success, false if failed
-*/
+ * Author: R3vo
+ * Handles dragging of entities when garrison mode is enabled
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True on success, false if failed <BOOLEAN>
+ *
+ * Public: No
+ */
 
 if (get3DENActionState "toggleMap" > 0) exitWith
 {

@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-04-26
-
-    Description:
-    Updates the preview image.
-
-    Parameter(s):
-    0: CONTROL - Tree View
-    1: ARRAY - Path to item
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Updates the preview image.
+ *
+ * Arguments:
+ * 0: Tree View <CONTROL>
+ * 1: Path to item <ARRAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlTV", "_path"];
 

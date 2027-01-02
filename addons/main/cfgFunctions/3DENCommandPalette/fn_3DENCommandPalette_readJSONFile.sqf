@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-07-19
-
-    Description:
-    Reads the JSON file containing the command palette commands.
-
-    Parameter(s):
-    -
-
-    Returns:
-    ARRAY - With all commands or empty array if the file could not be read.
-*/
+ * Author: R3vo
+ * Reads the JSON file containing the command palette commands.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * With all commands or empty array if the file could not be read. <ARRAY>
+ *
+ * Public: No
+ */
 
 if !(isClass (configFile >> "CfgPatches" >> "PY3_Pythia")) exitWith {[]};
 

@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Deletes all empty layers (10 layers deep) and creates a history entry.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Deletes all empty layers (10 layers deep) and creates a history entry.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 [localize "STR_ENH_MAIN_TOOLS_DELETEEMPTYLAYERS", nil, "a3\3DEN\Data\Displays\Display3DEN\PanelLeft\entityList_delete_ca.paa"] collect3DENHistory
 {

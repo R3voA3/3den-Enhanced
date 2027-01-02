@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-11-26
-
-    Description:
-    Updates the timeline control of 3DEN Radio.
-
-    Parameter(s):
-    0: DISPLAY - 3DEN Radio
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Updates the timeline control of 3DEN Radio.
+ *
+ * Arguments:
+ * 0: 3DEN Radio <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define DURATION uiNamespace getVariable ["ENH_3DENRadio_CurrentSongDuration", 0]
 

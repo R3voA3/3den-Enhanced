@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Used by the ENH_TextureFinder GUI. Searches the config file for usable textures.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_TextureFinder GUI. Searches the config file for usable textures.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 startLoadingScreen [""];
 

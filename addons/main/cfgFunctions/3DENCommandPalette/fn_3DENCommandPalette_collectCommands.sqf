@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-07-13
-
-    Description:
-    Collects all commands for the command palette
-
-    Parameter(s):
-    -
-
-    Returns:
-    ARRAY - A list of all commands
-*/
+ * Author: R3vo
+ * Collects all commands for the command palette
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * A list of all commands <ARRAY>
+ *
+ * Public: No
+ */
 
 private _3DENActions =
 [

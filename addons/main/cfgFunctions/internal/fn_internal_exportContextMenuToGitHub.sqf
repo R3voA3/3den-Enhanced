@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-05-09
-
-    Description:
-    Exports all ENH context menu actions in markdown format for the Github 3den Enhanced wiki to the clipboard.
-
-    Parameter(s):
-    -
-
-    Returns:
-    DISPLAY - The context menu documentation display
-*/
+ * Author: R3vo
+ * Exports all ENH context menu actions in markdown format for the Github 3den Enhanced wiki to the clipboard.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * The context menu documentation display <DISPLAY>
+ *
+ * Public: No
+ */
 
 private _contextMenuEntries = "configName _x select [0, 3] == 'ENH' && (getArray (_x >> 'items')) isEqualTo []" configClasses (configFile >> "Display3DEN" >> "ContextMenu" >> "Items");
 private _items = [];

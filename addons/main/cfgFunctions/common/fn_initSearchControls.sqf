@@ -1,24 +1,22 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-03-23
-
-    Description:
-    Inits search controls (button with icon and edit box).
-
-    Parameter(s):
-    0: CONTROL - Edit Control
-    1: CONTROL - Button Control
-    2: CODE - Code executed after the content of the edit control was changed. The edit control is passed to the code in _this
-
-    Returns:
-    BOOLEAN - true
-
-    Examples:
-    [_ctrlEdit, _ctrlButton, ENH_fnc_3DENRadio_searchList] call ENH_fnc_initSearchControls;
-*/
+ * Author: R3vo
+ * Inits search controls (button with icon and edit box).
+ *
+ * Arguments:
+ * 0: Edit Control <CONTROL>
+ * 1: Button Control <CONTROL>
+ * 2: Code executed after the content of the edit control was changed. The edit control is passed to the code in _this <CODE>
+ *
+ * Return Value:
+ * true <BOOLEAN>
+ *
+ * Example:
+ * [_ctrlEdit, _ctrlButton, ENH_fnc_3DENRadio_searchList] call ENH_fnc_initSearchControls;
+ *
+ * Public: Yes
+ */
 
 params
 [

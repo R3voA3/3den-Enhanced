@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: Pixelated_Grunt
-
-    Date: 2024-08-20
-
-    Description:
-    Return all items configuration details.
-
-    Parameter(s):
-    ARRAY - An array of class names or configs to get details for.
-
-    Returns:
-    HASHMAP - A hashmap with the data of all items
-*/
+ * Author: Pixelated_Grunt
+ * Return all items configuration details.
+ *
+ * Arguments:
+ * ARRAY - An array of class names or configs to get details for.
+ *
+ * Return Value:
+ * A hashmap with the data of all items <HASHMAP>
+ *
+ * Public: No
+ */
 
 params [["_input", [], []]];
 

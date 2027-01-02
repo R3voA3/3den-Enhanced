@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-11-15
-
-    Description:
-    Toggles the side panel of the ENH_FunctionsViewer GUI.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Toggles the side panel of the ENH_FunctionsViewer GUI.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define SIDEBAR_W 70 * GRID_W
 #define LEFT (safeZoneX + GRID_W)

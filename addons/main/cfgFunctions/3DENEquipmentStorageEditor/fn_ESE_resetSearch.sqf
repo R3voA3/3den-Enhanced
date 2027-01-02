@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-11-10
-
-    Description:
-    Used to reset search in the ENH_IM GUI.
-
-    Parameter(s):
-    0: CONTROL - Search Button
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used to reset search in the ENH_IM GUI.
+ *
+ * Arguments:
+ * 0: Search Button <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

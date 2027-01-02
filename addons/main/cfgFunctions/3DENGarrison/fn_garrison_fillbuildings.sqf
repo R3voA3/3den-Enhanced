@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-08-03
-
-    Description:
-    Garrison one or multiple buildings in the area. Radius and coverage are taken from the custom UI ENH_Garrison.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Garrison one or multiple buildings in the area. Radius and coverage are taken from the custom UI ENH_Garrison.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

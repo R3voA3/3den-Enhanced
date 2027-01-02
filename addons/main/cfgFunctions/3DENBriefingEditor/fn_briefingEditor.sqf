@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2023-09-19
-
-    Description:
-    Initializes ENH_BriefingEditor GUI.
-
-    Parameter(s):
-    Internal use only.
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Initializes ENH_BriefingEditor GUI.
+ *
+ * Arguments:
+ * Internal use only.
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

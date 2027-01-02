@@ -1,15 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Description:
-    Creates, deletes, previews, or updates equipment storage templates.
-
-    Parameter(s):
-    0: STRING - Action: "create", "delete", "preview", or "update"
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Creates, deletes, previews, or updates equipment storage templates.
+ *
+ * Arguments:
+ * 0: Action: "create", "delete", "preview", or "update" <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_mode"];
 disableSerialization;

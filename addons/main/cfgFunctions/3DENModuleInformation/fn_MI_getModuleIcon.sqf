@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2026-05-24
-
-    Description:
-    Tries every possible way to get the correct module icon.
-
-    Parameter(s):
-    0: CONFIG - Config path to module
-
-    Returns:
-    STRING - Icon path
-*/
+ * Author: R3vo
+ * Tries every possible way to get the correct module icon.
+ *
+ * Arguments:
+ * 0: Config path to module <CONFIG>
+ *
+ * Return Value:
+ * Icon path <STRING>
+ *
+ * Public: No
+ */
 
 params ["_cfgModule"];
 private _configName = configName _cfgModule;

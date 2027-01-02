@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-06-07
-
-    Description:
-    Is called when the group marker attribute is loaded. Properly inits all controls when multiple groups are edited.
-    Needs to be spawned to make sure all controls are loaded.
-
-    Parameter(s):
-    0: CONTROL - Any attribute control
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Is called when the group marker attribute is loaded. Properly inits all controls when multiple groups are edited.
+ * Needs to be spawned to make sure all controls are loaded.
+ *
+ * Arguments:
+ * 0: Any attribute control <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 // Exit if only one group is selected
 if (count (get3DENSelected "Group") == 1) exitWith {};

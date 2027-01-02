@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-06-21
-
-    Description:
-    Handles the Scenario Manager UI.
-
-    Parameter(s):
-    0: DISPLAY - Scenario Manager UI
-    1: STRING - Mode
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Handles the Scenario Manager UI.
+ *
+ * Arguments:
+ * 0: Scenario Manager UI <DISPLAY>
+ * 1: Mode <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

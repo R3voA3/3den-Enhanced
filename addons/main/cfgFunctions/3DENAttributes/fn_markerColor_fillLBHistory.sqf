@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-11-02
-
-    Description:
-    Refills the history combo box for the marker color attribute.
-
-    Parameter(s):
-    0: CONTROL - Listbox
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Refills the history combo box for the marker color attribute.
+ *
+ * Arguments:
+ * 0: Listbox <CONTROL>
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_ctrlComboHistory"];
 

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-06-20
-
-    Description:
-    Adjusts font size of attribute title controls so they fit into their control.
-
-    Parameter(s):
-    0: CONTROL - Title control
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Adjusts font size of attribute title controls so they fit into their control.
+ *
+ * Arguments:
+ * 0: Title control <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlTitle"];
 

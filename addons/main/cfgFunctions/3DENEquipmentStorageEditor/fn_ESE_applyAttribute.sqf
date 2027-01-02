@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-06-14
-
-    Description:
-    Used by the ENH_ESE GUI. Takes items from inventory list and applies the attribute. Can also only return the attribute value.
-
-    Parameter(s):
-    0: BOOLEAN - True to not set the attribute and only return the attribute value. Default: false
-    1: ARRAY - Items details. Same data structure as _itemsHashMap.
-
-    Returns:
-    STRING or NOTHING - Serialized attribute value when requested; otherwise no value
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Takes items from inventory list and applies the attribute. Can also only return the attribute value.
+ *
+ * Arguments:
+ * 0: True to not set the attribute and only return the attribute value. Default: false <BOOLEAN>
+ * 1: Items details. Same data structure as _itemsHashMap. <ARRAY>
+ *
+ * Return Value:
+ * Serialized attribute value when requested; otherwise no value <STRING OR NOTHING>
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

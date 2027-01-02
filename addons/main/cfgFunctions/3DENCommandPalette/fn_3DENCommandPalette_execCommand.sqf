@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-07-13
-
-    Description:
-    Executes a command from 3DEN command palette.
-
-    Parameter(s):
-    0: CONTROL - Action button
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Executes a command from 3DEN command palette.
+ *
+ * Arguments:
+ * 0: Action button <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_ctrlFakeButton", controlNull]];
 

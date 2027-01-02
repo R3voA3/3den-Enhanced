@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-09-09
-
-    Description:
-    Saves attribute value from listbox into an array.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-
-    Returns:
-    ARRAY - Attribute value
-*/
+ * Author: R3vo
+ * Saves attribute value from listbox into an array.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ *
+ * Return Value:
+ * Attribute value <ARRAY>
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup"];
 

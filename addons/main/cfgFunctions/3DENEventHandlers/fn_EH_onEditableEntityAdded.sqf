@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-06-05
-
-    Description:
-    Is called by Eden event handler onEditableEntityAdded.
-
-    Parameter(s):
-    OBJECT: Entity that was added
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Is called by Eden event handler onEditableEntityAdded.
+ *
+ * Arguments:
+ * OBJECT: Entity that was added
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 // When a new mission is loaded all entities
 // are placed by the engine, triggering this event

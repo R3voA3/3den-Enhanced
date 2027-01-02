@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-11-02
-
-    Description:
-    Used by the marker color attribute. Called when attribute is loaded.
-    This is an engine driven attribute.
-
-    Parameter(s):
-    See control event handler onLoad
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the marker color attribute. Called when attribute is loaded.
+ * This is an engine driven attribute.
+ *
+ * Arguments:
+ * See control event handler onLoad
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrl", "_config"];
 

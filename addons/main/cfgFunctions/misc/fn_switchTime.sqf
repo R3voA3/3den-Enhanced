@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Switches time quickly to 12 o'clock and sets fog, overcast and rain to 0 for easier editing. Calling the function again, will reset the time to the original one.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - true / false
-*/
+ * Author: R3vo
+ * Switches time quickly to 12 o'clock and sets fog, overcast and rain to 0 for easier editing. Calling the function again, will reset the time to the original one.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * true / false <BOOLEAN>
+ *
+ * Public: No
+ */
 
 if !(is3DEN) exitWith {false};
 

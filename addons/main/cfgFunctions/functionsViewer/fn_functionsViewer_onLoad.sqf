@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Used by the ENH_FunctionViewer GUI. Called on load.
-
-    Parameter(s):
-    0: DISPLAY - Display
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_FunctionViewer GUI. Called on load.
+ *
+ * Arguments:
+ * 0: Display <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_display"];

@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-05-21
-
-    Description:
-    Draws building positions and building class names for the garrison feature.
-    Also updates garrison values.
-
-    Parameter(s):
-    0: BOOLEAN - True to enable, false to disable
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Draws building positions and building class names for the garrison feature.
+ * Also updates garrison values.
+ *
+ * Arguments:
+ * 0: True to enable, false to disable <BOOLEAN>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_enable", false]];
 

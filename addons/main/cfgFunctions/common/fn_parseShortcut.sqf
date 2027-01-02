@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-06-21
-
-    Description:
-    Parses shortcuts.
-
-    Parameter(s):
-    0: ARRAY - Shortcuts in format ["shortcut1", "shortcut2", "shortcutn"] where shortcut can be number or string
-
-    Returns:
-    STRING - Formatted shortcut, empty string if no shortcut was provided
-*/
+ * Author: R3vo
+ * Parses shortcuts.
+ *
+ * Arguments:
+ * 0: Shortcuts in format ["shortcut1", "shortcut2", "shortcutn"] where shortcut can be number or string <ARRAY>
+ *
+ * Return Value:
+ * Formatted shortcut, empty string if no shortcut was provided <STRING>
+ *
+ * Public: Yes
+ */
 
 params [["_rawShortCuts", [], [[]]]];
 

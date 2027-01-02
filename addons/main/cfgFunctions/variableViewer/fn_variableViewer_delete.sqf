@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-02-11
-
-    Description:
-    Used by the ENH_VariableViewer GUI. Deletes an entry from listNBox.
-
-    Parameter(s):
-    0: CONTROL - Button control
-
-    Returns:
-    BOOLEAN - true / false
-*/
+ * Author: R3vo
+ * Used by the ENH_VariableViewer GUI. Deletes an entry from listNBox.
+ *
+ * Arguments:
+ * 0: Button control <CONTROL>
+ *
+ * Return Value:
+ * true / false <BOOLEAN>
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_ctrlButton"];

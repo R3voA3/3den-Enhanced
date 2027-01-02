@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-04-06
-
-    Description:
-    Toggles enabled state of slider and edit controls.
-
-    Parameter(s):
-    0: CONTROL - Checkbox
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Toggles enabled state of slider and edit controls.
+ *
+ * Arguments:
+ * 0: Checkbox <CONTROL>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlCheckbox"];
 

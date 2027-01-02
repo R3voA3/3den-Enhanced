@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-11-10
-
-    Description:
-    Handles the mod filter in the IM search.
-
-    Parameter(s):
-    0: CONTROL - Combo
-    1: NUMBER - Selected index
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Handles the mod filter in the IM search.
+ *
+ * Arguments:
+ * 0: Combo <CONTROL>
+ * 1: Selected index <NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

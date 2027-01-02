@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-06-14
-
-    Description:
-    Used by the ENH_ESE GUI. Adds an item to the inventory list.
-
-    Parameter(s):
-    0: NUMBER - Amount of items to be added
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Adds an item to the inventory list.
+ *
+ * Arguments:
+ * 0: Amount of items to be added <NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_amount"];

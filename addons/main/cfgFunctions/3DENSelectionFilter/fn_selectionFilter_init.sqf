@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2022-09-17
-
-    Description:
-    Handles the selection filter UI.
-
-    Parameter(s):
-    0: DISPLAY - Selection Filter UI
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Handles the selection filter UI.
+ *
+ * Arguments:
+ * 0: Selection Filter UI <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_display"];
 

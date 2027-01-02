@@ -1,21 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-01-24
-
-    Description:
-    Gets all items available for unit and vehicle loadouts and saves them in the uiNamespace variables ENH_ESE_allItems.
-    See _items array for the format.
-    Furthermore, it stores all addons in the uiNamespace variable ENH_ESE_allAddons.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Gets all items available for unit and vehicle loadouts and saves them in the uiNamespace variables ENH_ESE_allItems.
+ * See _items array for the format.
+ * Furthermore, it stores all addons in the uiNamespace variable ENH_ESE_allAddons.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 private _specialItems =
 [

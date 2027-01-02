@@ -1,21 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-06-14
-
-    Description:
-    Used by the ENH_ESE GUI. Used to fill the inventory listbox with set attribute value.
-
-    Parameter(s):
-    0: BOOLEAN - Mode. False to load attribute value, true to insert external value
-    1: ARRAY - Attribute data to be applied
-    2: BOOLEAN - True to get attribute values from clipboard
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_ESE GUI. Used to fill the inventory listbox with set attribute value.
+ *
+ * Arguments:
+ * 0: Mode. False to load attribute value, true to insert external value <BOOLEAN>
+ * 1: Attribute data to be applied <ARRAY>
+ * 2: True to get attribute values from clipboard <BOOLEAN>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

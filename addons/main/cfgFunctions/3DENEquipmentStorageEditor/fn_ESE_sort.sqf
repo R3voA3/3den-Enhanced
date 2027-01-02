@@ -1,15 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Description:
-    Sorts the inventory list by name, class, count, mod, or type.
-
-    Parameter(s):
-    0: STRING - Sort mode: "name", "class", "count", "mod", or "type". Defaults to "name".
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Sorts the inventory list by name, class, count, mod, or type.
+ *
+ * Arguments:
+ * 0: Sort mode: "name", "class", "count", "mod", or "type". Defaults to "name". <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

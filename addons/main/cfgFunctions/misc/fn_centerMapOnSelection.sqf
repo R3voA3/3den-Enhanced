@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2022-12-31
-
-    Description:
-    Centers the map and camera on last selected context menu position
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Centers the map and camera on last selected context menu position
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 // Get the context menu position
 (uiNamespace getVariable "BIS_fnc_3DENEntityMenu_data") params ["_position3D"];

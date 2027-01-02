@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Retrieves loadout of unit and formats it for CfgRespawnLoadouts. Content is copied to clipboard. Meant to be used with ENH_ExportInventory GUI.
-
-    Parameter(s):
-    0: BOOLEAN - Mode (True for loadout config, false for CfgRespawnLoadout)
-
-    Returns:
-    BOOLEAN - true / false
-*/
+ * Author: R3vo
+ * Retrieves loadout of unit and formats it for CfgRespawnLoadouts. Content is copied to clipboard. Meant to be used with ENH_ExportInventory GUI.
+ *
+ * Arguments:
+ * 0: Mode (True for loadout config, false for CfgRespawnLoadout) <BOOLEAN>
+ *
+ * Return Value:
+ * true / false <BOOLEAN>
+ *
+ * Public: No
+ */
 
 if (!is3DEN) exitWith {false};
 

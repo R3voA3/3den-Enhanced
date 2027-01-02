@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-07-15
-
-    Description:
-    Used by simple slider attributes. Called when attribute is loaded.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-    1: NUMBER - Attribute value
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by simple slider attributes. Called when attribute is loaded.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ * 1: Attribute value <NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup", "_value"];
 

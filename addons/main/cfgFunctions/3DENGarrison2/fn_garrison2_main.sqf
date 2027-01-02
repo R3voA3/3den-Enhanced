@@ -1,21 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-01
-
-    Description:
-    Toggles garrison mode.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True on success, false if failed
-
-    Examples:
-*/
+ * Author: R3vo
+ * Toggles garrison mode.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True on success, false if failed <BOOLEAN>
+ *
+ * Public: No
+ */
 
 private _display3DEN = findDisplay IDD_DISPLAY3DEN;
 

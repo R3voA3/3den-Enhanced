@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-02
-
-    Description:
-    Draws building positions when cursor is in building bounding box.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Draws building positions when cursor is in building bounding box.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 private _display3DEN = findDisplay IDD_DISPLAY3DEN;
 private _building = _display3DEN getVariable ["ENH_CurrentBuilding", objNull];

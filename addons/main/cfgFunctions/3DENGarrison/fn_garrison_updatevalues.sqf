@@ -1,15 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Description:
-    Updates the garrison UI with the number of nearby buildings, positions, and selected entities.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Updates the garrison UI with the number of nearby buildings, positions, and selected entities.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 

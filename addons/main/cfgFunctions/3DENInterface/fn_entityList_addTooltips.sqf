@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2023-02-02
-
-    Description:
-    Loops through the asset browser and adds the item text as tooltip
-    to prevent long texts from being cut off. Function is recursive.
-
-    Parameter(s):
-    ARRAY: Path of current tree view item
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Loops through the asset browser and adds the item text as tooltip
+ * to prevent long texts from being cut off. Function is recursive.
+ *
+ * Arguments:
+ * ARRAY: Path of current tree view item
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_path", []]];
 

@@ -1,27 +1,25 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-12-03
-
-    Description:
-    Logs data to clipboard.
-
-    Parameter(s):
-    0: STRING - Action to be taken. Can be:
-        "IDS":                Logs Eden Editor IDs of selected objects to clipboard
-        "CLASSES":        Logs classes of selected objects to clipboard
-        "FACTIONS":        Logs factions of selected objects to clipboard
-        "GRIDPOS":        Logs grid positions of selected objects to clipboard
-        "2D":                 Logs positions in 2D format of selected objects to clipboard
-        "3D":                 Logs positions in 3D format of selected objects to clipboard
-        "VARNAMES":        Logs variable names of selected objects to clipboard
-        "OBJECTINFO": Collects various information about selected objects and opens Display3DENCopy
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Logs data to clipboard.
+ *
+ * Arguments:
+ * 0: Action to be taken. Can be: <STRING>
+ * "IDS":                Logs Eden Editor IDs of selected objects to clipboard
+ * "CLASSES":        Logs classes of selected objects to clipboard
+ * "FACTIONS":        Logs factions of selected objects to clipboard
+ * "GRIDPOS":        Logs grid positions of selected objects to clipboard
+ * "2D":                 Logs positions in 2D format of selected objects to clipboard
+ * "3D":                 Logs positions in 3D format of selected objects to clipboard
+ * "VARNAMES":        Logs variable names of selected objects to clipboard
+ * "OBJECTINFO": Collects various information about selected objects and opens Display3DENCopy
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_mode", ""]];
 

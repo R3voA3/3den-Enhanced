@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-06-23
-
-    Description:
-    Exports vehicle loadout.
-
-    Parameter(s):
-    0: STRING - Mode, can be: ace, sqf, arsenal
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Exports vehicle loadout.
+ *
+ * Arguments:
+ * 0: Mode, can be: ace, sqf, arsenal <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_mode", "sqf"]];
 

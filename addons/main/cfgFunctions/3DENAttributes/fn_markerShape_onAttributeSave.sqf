@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-11-02
-
-    Description:
-    Used by the marker shape attribute. Called when attribute is saved.
-
-    Parameter(s):
-    0: CONTROL - Controls group
-
-    Returns:
-    STRING - Attribute value
-*/
+ * Author: R3vo
+ * Used by the marker shape attribute. Called when attribute is saved.
+ *
+ * Arguments:
+ * 0: Controls group <CONTROL>
+ *
+ * Return Value:
+ * Attribute value <STRING>
+ *
+ * Public: No
+ */
 
 params ["_ctrlGroup"];
 

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-02-20
-
-    Description:
-    Called onTerrainNew. Collapses all tree views of the asset browser.
-
-    Parameter(s):
-    -
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Called onTerrainNew. Collapses all tree views of the asset browser.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 if (profileNamespace getVariable ["ENH_EditorPreferences_Interface_CollapseAssetBrowser", false]) then
 {

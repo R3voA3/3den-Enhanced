@@ -1,22 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2019-08-31
-
-    Description:
-    Check for duplicated shortcuts in the context menu and menu strip.
-
-    Parameter(s):
-    -
-
-    Returns:
-    ARRAY -
-        0: BOOLEAN - True if no duplicates in context menu
-        1: BOOLEAN - True if no duplicates in menu strip
-
-*/
+ * Author: R3vo
+ * Check for duplicated shortcuts in the context menu and menu strip.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * ARRAY -
+ * True if no duplicates in context menu <0: BOOLEAN>
+ * True if no duplicates in menu strip <1: BOOLEAN>
+ *
+ * Public: No
+ */
 
 private _contextMenuEntries = "true" configClasses (configFile >> "Display3DEN" >> "ContextMenu" >> "Items");
 private _contextMenuShortCuts = [];

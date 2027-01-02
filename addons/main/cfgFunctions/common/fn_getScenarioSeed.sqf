@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2026-11-21
-
-    Description:
-    Returns the scenario seed from mission.sqm.
-
-    Parameter(s):
-    -
-
-    Returns:
-    STRING - Scenario seed, or an empty string if mission.sqm or the seed is unavailable
-*/
+ * Author: R3vo
+ * Returns the scenario seed from mission.sqm.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * Scenario seed, or an empty string if mission.sqm or the seed is unavailable <STRING>
+ *
+ * Public: Yes
+ */
 
 if (!fileExists "mission.sqm") exitWith {""};
 

@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-07-15
-
-    Description:
-    Spaces all selected entities equally.
-
-    Parameter(s):
-    0: NUMBER - Position index, 0 = x, 1 = y, >=2 = z.
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Spaces all selected entities equally.
+ *
+ * Arguments:
+ * 0: Position index, 0 = x, 1 = y, >=2 = z. <NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_index", 0]];
 

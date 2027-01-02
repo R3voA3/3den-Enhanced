@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2022-04-11
-
-    Description:
-    Moves selected entities into selected layer.
-
-    Parameter(s):
-    0: CONTROL - Button control
-
-    Returns:
-    BOOLEAN - True if the entities were moved, false if no layer was selected
-*/
+ * Author: R3vo
+ * Moves selected entities into selected layer.
+ *
+ * Arguments:
+ * 0: Button control <CONTROL>
+ *
+ * Return Value:
+ * True if the entities were moved, false if no layer was selected <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_ctrlButton"];
 

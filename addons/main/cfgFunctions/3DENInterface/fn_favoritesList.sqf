@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-09-30
-
-    Description:
-    Handles the favorites panel in Eden Editor.
-
-    Parameter(s):
-    0: STRING - Action to be taken
-    1: ARRAY - Arguments
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Handles the favorites panel in Eden Editor.
+ *
+ * Arguments:
+ * 0: Action to be taken <STRING>
+ * 1: Arguments <ARRAY>
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 #define FAVORITES_DATA (profileNamespace getVariable ["ENH_HashMap_Favorites", createHashMap])
 

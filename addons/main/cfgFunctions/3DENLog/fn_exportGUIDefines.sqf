@@ -1,24 +1,22 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-11-24
-
-    Description:
-    Exports all commonly used GUI defines using either the class keyword or import keyword. Furthermore, the kind of classes to export can also be defined.
-    The function will also include commonly used files like control styles and types and will also add links to the documentation.
-
-    Parameter(s):
-    0: NUMBER - 0 for mod (class), 1 for scenario (import)
-    1: NUMBER - Which classes should be exported (Default: "")
-        0 - all GUI base classes, including more exotic ones and Eden Editor ones
-        1 - Eden Editor base classes like ctrlStatic or ctrlStaticPicture
-        2 - classic base classes like RscText or RscPicture
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Exports all commonly used GUI defines using either the class keyword or import keyword. Furthermore, the kind of classes to export can also be defined.
+ * The function will also include commonly used files like control styles and types and will also add links to the documentation.
+ *
+ * Arguments:
+ * 0: 0 for mod (class), 1 for scenario (import) <NUMBER>
+ * 1: Which classes should be exported (Default: "") <NUMBER>
+ * 0 - all GUI base classes, including more exotic ones and Eden Editor ones
+ * 1 - Eden Editor base classes like ctrlStatic or ctrlStaticPicture
+ * 2 - classic base classes like RscText or RscPicture
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_mode", 0], ["_classes", 0]];
 _mode = ["class", "import"] select _mode;

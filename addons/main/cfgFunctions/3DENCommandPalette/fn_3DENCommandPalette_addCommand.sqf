@@ -2,26 +2,24 @@
 #include "\x\enh\addons\main\cfgFunctions\3DENCommandPalette\defines.inc"
 
 /*
-    Author: R3vo
-
-    Date: 2025-07-13
-
-    Description:
-    Adds a command to the command palette.
-
-    Parameter(s):
-    0: STRING - Command action
-    1: STRING - Command picture
-    2: STRING - Command shortcuts (only two are supported, comma separated)
-    3: STRING - Command text
-    4: STRING - Command description, optional, default is auto generated
-    5: STRING - Hash Value for fast lookup of priority
-    6: NUMBER - Priority, smaller value = higher priority
-    7: BOOLEAN - Whether the _action should be called or just copied to clipboard
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Adds a command to the command palette.
+ *
+ * Arguments:
+ * 0: Command action <STRING>
+ * 1: Command picture <STRING>
+ * 2: Command shortcuts (only two are supported, comma separated) <STRING>
+ * 3: Command text <STRING>
+ * 4: Command description, optional, default is auto generated <STRING>
+ * 5: Hash Value for fast lookup of priority <STRING>
+ * 6: Priority, smaller value = higher priority <NUMBER>
+ * 7: Whether the _action should be called or just copied to clipboard <BOOLEAN>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["_action", "_picture", "_shortcuts", "_text", ["_description", ""], "", "", "_copyToClipboard"];
 

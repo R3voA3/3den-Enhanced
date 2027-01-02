@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Used to filter/search the song list of 3den Radio.
-
-    Parameter(s):
-    0: DISPLAY - 3DEN Radio
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used to filter/search the song list of 3den Radio.
+ *
+ * Arguments:
+ * 0: 3DEN Radio <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 #define IN_PLAYLIST [_songName, _class, str _duration] in _playlist
 

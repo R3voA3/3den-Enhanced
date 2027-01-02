@@ -1,21 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-05-02
-
-    Description:
-    Checks if  position is in bounding box of object.
-
-    Parameter(s):
-    0: OBJECT - The object
-    1: ARRAY - Cursor position
-    2: NUMBER - Bounding box type see boundingBoxReal on biki
-
-    Returns:
-    BOOLEAN - True if in BB, false if not
-*/
+ * Author: R3vo
+ * Checks if  position is in bounding box of object.
+ *
+ * Arguments:
+ * 0: The object <OBJECT>
+ * 1: Cursor position <ARRAY>
+ * 2: Bounding box type see boundingBoxReal on biki <NUMBER>
+ *
+ * Return Value:
+ * True if in BB, false if not <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params [["_object", objNull], ["_position", [0, 0, 0]], ["_bbType", 0]];
 

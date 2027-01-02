@@ -1,27 +1,25 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2025-06-07
-
-    Description:
-    An icon picker UI. The selected icon is saved in the uiNamespace variable "ENH_IconPicker_Icon" when the
-    UI was closed by pressing OK.
-
-    Parameter(s):
-    0: DISPLAY - Parent display
-    1: CONTROL - Target control. The selected image will be set as text to this control when UI is closed
-    2: ARRAY - Default icons to fill the UI with
-    3: STRING - Default icon. This icon will be selected when the UI is opened
-    4: NUMBER - Margin size in pixel count
-    5: NUMBER - Number of icons displayed in one row. The UI's width is adjusted accordingly
-    6: NUMBER - Size of each tile in GRID_W
-    7: NUMBER - Maximum height of the UI in GRID_H
-
-    Returns:
-    BOOLEAN - True on success, false if failed
-*/
+ * Author: R3vo
+ * An icon picker UI. The selected icon is saved in the uiNamespace variable "ENH_IconPicker_Icon" when the
+ * UI was closed by pressing OK.
+ *
+ * Arguments:
+ * 0: Parent display <DISPLAY>
+ * 1: Target control. The selected image will be set as text to this control when UI is closed <CONTROL>
+ * 2: Default icons to fill the UI with <ARRAY>
+ * 3: Default icon. This icon will be selected when the UI is opened <STRING>
+ * 4: Margin size in pixel count <NUMBER>
+ * 5: Number of icons displayed in one row. The UI's width is adjusted accordingly <NUMBER>
+ * 6: Size of each tile in GRID_W <NUMBER>
+ * 7: Maximum height of the UI in GRID_H <NUMBER>
+ *
+ * Return Value:
+ * True on success, false if failed <BOOLEAN>
+ *
+ * Public: Yes
+ */
 
 params
 [

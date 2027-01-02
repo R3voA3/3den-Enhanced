@@ -1,20 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-02-11
-
-    Description:
-    Used by the ENH_VariableViewer GUI. Called when a different namespace was selected.
-
-    Parameter(s):
-    0: CONTROL - ComboBox control
-    1: NUMBER - Selected index
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_VariableViewer GUI. Called when a different namespace was selected.
+ *
+ * Arguments:
+ * 0: ComboBox control <CONTROL>
+ * 1: Selected index <NUMBER>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params ["", "_index"];
 

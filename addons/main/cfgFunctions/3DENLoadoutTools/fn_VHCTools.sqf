@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2021-08-29
-
-    Description:
-    Tools to customize vehicle appearance in Eden Editor.
-
-    Parameter(s):
-    0: STRING - Action to be taken. Can be "copy", "apply", "random"
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Tools to customize vehicle appearance in Eden Editor.
+ *
+ * Arguments:
+ * 0: Action to be taken. Can be "copy", "apply", "random" <STRING>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 params [["_mode", "copy"]];
 

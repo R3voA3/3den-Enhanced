@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Measures the distance between two positions.
-
-    Parameter(s):
-    -
-
-    Returns:
-    BOOLEAN - true
-*/
+ * Author: R3vo
+ * Measures the distance between two positions.
+ *
+ * Arguments:
+ * -
+ *
+ * Return Value:
+ * true <BOOLEAN>
+ *
+ * Public: No
+ */
 
 disableSerialization;// For BIS_fnc_3DENNotification
 

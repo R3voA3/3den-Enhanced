@@ -1,21 +1,19 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2024-11-02
-
-    Description:
-    Updates the slider and color preview control when the edit text is changed.
-    Input is validated.
-
-    Parameter(s):
-    0: CONTROL - Edit
-    1: STRING - New Text
-
-    Returns:
-    BOOLEAN - True
-*/
+ * Author: R3vo
+ * Updates the slider and color preview control when the edit text is changed.
+ * Input is validated.
+ *
+ * Arguments:
+ * 0: Edit <CONTROL>
+ * 1: New Text <STRING>
+ *
+ * Return Value:
+ * True <BOOLEAN>
+ *
+ * Public: No
+ */
 
 params ["_ctrlEdit", "_newText"];
 

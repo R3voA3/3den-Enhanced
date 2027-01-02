@@ -1,19 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Date: 2020-02-11
-
-    Description:
-    Used by the ENH_VariableViewer GUI. Called on load.
-
-    Parameter(s):
-    0: Display - ENH_VariableViewer GUI
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_VariableViewer GUI. Called on load.
+ *
+ * Arguments:
+ * 0: ENH_VariableViewer GUI <DISPLAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 params ["_display"];

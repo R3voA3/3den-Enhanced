@@ -1,18 +1,18 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Used by the ENH_FunctionViewer GUI. Called when selection of tv tree control has changed.
-
-    Parameter(s):
-    0: CONTROL - Tree Control
-    1: ARRAY - Path
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Used by the ENH_FunctionViewer GUI. Called when selection of tv tree control has changed.
+ *
+ * Arguments:
+ * 0: Tree Control <CONTROL>
+ * 1: Path <ARRAY>
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 forceUnicode 0;

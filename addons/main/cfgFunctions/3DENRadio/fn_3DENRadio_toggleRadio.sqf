@@ -1,17 +1,17 @@
 #include "\x\enh\addons\main\script_component.hpp"
 
 /*
-    Author: R3vo
-
-    Description:
-    Enable or disables the radio and updates other controls accordingly.
-
-    Parameter(s):
-    BOOLEAN: True if called from Eden Event Handler, false if called from within GUI. Default: true
-
-    Returns:
-    -
-*/
+ * Author: R3vo
+ * Enable or disables the radio and updates other controls accordingly.
+ *
+ * Arguments:
+ * BOOLEAN: True if called from Eden Event Handler, false if called from within GUI. Default: true
+ *
+ * Return Value:
+ * -
+ *
+ * Public: No
+ */
 
 disableSerialization;
 
