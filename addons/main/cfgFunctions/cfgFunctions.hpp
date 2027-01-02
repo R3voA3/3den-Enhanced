@@ -139,6 +139,7 @@ class CfgFunctions
             class hasStorage {};
             class initSearchControls {};
             class isObjSelectionIdentical {};
+            class loadJSLibrary {};
             class parseShortcut {};
             class getSyntaxHighlightingData {};
             class systemTimeFormatted {};
