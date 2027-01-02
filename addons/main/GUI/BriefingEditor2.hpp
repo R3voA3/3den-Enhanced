@@ -37,7 +37,7 @@ class ENH_BriefingEditor2
             y = QUOTE(WINDOW_TOPAbs + CTRL_DEFAULT_H);
             w = QUOTE(WINDOW_W_WIDE * GRID_W);
             h = QUOTE(WINDOW_HAbs - 2 * CTRL_DEFAULT_H - 2 * GRID_H);
-            url = "file://x/enh/addons/main/GUI/BriefingEditor2/BriefingEditor2.html";
+            url = "file://x/enh/addons/main/GUI/BriefingEditor2.html";
             colorBackground[] = {0, 0, 0, 1};
         };
         class Close: ctrlButtonClose
