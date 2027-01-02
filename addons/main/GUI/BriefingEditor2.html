@@ -238,6 +238,19 @@
             box-shadow: none;
         }
 
+        input,
+        select,
+        textarea {
+            caret-color: auto;
+        }
+
+        #editor,
+        #sqfEditor,
+        #templatePreview,
+        .export-editor {
+            caret-color: var(--text);
+        }
+
         .fields {
             padding: 0.55rem;
             border-bottom: 1px solid #000;
@@ -648,6 +661,14 @@
             text-transform: uppercase;
         }
 
+        #deleteTemplate {
+            background: #b3261e;
+        }
+
+        #deleteTemplate:hover {
+            background: #d32f2f;
+        }
+
         @media (max-width: 900px) {
             .work-area {
                 grid-template-columns: minmax(0, 1fr) 20rem;
@@ -791,8 +812,8 @@
             <textarea id="sqfEditor" spellcheck="false"></textarea>
         </div>
         <div class="dialog-actions">
-            <button type="button" id="sqfCancel">CANCEL</button>
             <button type="button" id="sqfOk">OK</button>
+            <button type="button" id="sqfCancel">CANCEL</button>
         </div>
     </section>
 
@@ -807,8 +828,8 @@
         </div>
         <div class="dialog-actions">
             <button type="button" id="deleteTemplate">DELETE</button>
-            <button type="button" id="templateLoadCancel">CANCEL</button>
             <button type="button" id="templateLoad">LOAD</button>
+            <button type="button" id="templateLoadCancel">CANCEL</button>
         </div>
     </section>
 
@@ -999,7 +1020,10 @@
             sqfEditor.value = activeExpressionField.value;
             updateSqfEditor();
             sqfEditorOutput.classList.add("open");
-            sqfEditor.focus();
+            requestAnimationFrame(() => {
+                sqfEditor.focus();
+                sqfEditor.setSelectionRange(sqfEditor.value.length, sqfEditor.value.length);
+            });
         };
 
         const closeSqfEditor = () => {
@@ -1056,6 +1080,7 @@
             const end = editor.selectionEnd;
             editor.setRangeText(value, start, end, "end");
             editor.focus();
+            editor.setSelectionRange(start + value.length, start + value.length);
             updateEditor();
         };
 
