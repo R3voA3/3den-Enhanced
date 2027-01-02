@@ -36,7 +36,6 @@ private _functionsData = [];
                 private _postInit = getNumber (_configPath >> "postInit");
                 private _recompile = getNumber (_configPath >> "recompile");
                 private _extension = getText (_configPath >> "ext");
-                private _public = getNumber (_configPath >> "public") == 1;
 
                 if (_extension isEqualTo "") then {_extension = ".sqf"};
 
@@ -62,14 +61,7 @@ private _functionsData = [];
                     _path = format ["Functions\%1\fn_%2%3", _category, _fncShort, _extension];
                 };
 
-                if (!_public && _path != "") then
-                {
-                    private _source = toLower loadFile _path;
-                    private _normalizedSource = _source splitString " \t\r\n:=" joinString "";
-                    _public = _normalizedSource find "publicyes" >= 0;
-                };
-
-                _functionsData pushBack [_configStr, _addon, _category, _fncShort, _fncLong, _path, _preInit, _preStart, _postInit, _recompile, _public, _logo];
+                _functionsData pushBack [_configStr, _addon, _category, _fncShort, _fncLong, _path, _preInit, _preStart, _postInit, _recompile, _logo];
             } forEach ("true" configClasses (_config >> "CfgFunctions" >> _addon >> _category));
         } forEach ("true" configClasses (_config >> "CfgFunctions" >> _addon));
     } forEach ("true" configClasses (_config >> "CfgFunctions"));

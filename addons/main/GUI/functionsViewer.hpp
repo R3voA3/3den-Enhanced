@@ -62,7 +62,7 @@ class ENH_FunctionsViewer
                 class FolderFilter
                 {
                     text = "Filter";
-                    items[] = {"ConfigFile", "MissionConfigFile", "CampaignConfigFile", "OtherFiles", "Separator", "Full", "Categories", "Functions", "PublicOnly", "Separator", "LoadFile", "PreprocessFile", "PreprocessFileLineNumbers"};
+                    items[] = {"ConfigFile", "MissionConfigFile", "CampaignConfigFile", "OtherFiles", "Separator", "Full", "Categories", "Functions", "Separator", "LoadFile", "PreprocessFile", "PreprocessFileLineNumbers"};
                 };
                 class FolderEdit
                 {
@@ -177,11 +177,6 @@ class ENH_FunctionsViewer
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_FUNCTIONS";
                     action = "profileNamespace setVariable ['ENH_FunctionsViewer_ModeIndex', 2]; call ENH_fnc_functionsViewer_fillCtrlTV";
                     shortcuts[] = {INPUT_ALT_OFFSET + DIK_3};
-                };
-                class PublicOnly
-                {
-                    text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_PUBLICONLY";
-                    action = "profileNamespace setVariable ['ENH_FunctionsViewer_PublicOnly', !(profileNamespace getVariable ['ENH_FunctionsViewer_PublicOnly', false])]; call ENH_fnc_functionsViewer_fillCtrlTV";
                 };
                 // Loading Method
                 class LoadFile
