@@ -106,13 +106,41 @@
         }
 
         #showTitleToggle {
-            min-width: 6.5rem;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 3.25rem;
+            min-width: 3.25rem;
+            height: 1.75rem;
+            min-height: 1.75rem;
+            padding: 0;
+            overflow: hidden;
             border: 0;
-            background: #000;
+            border-radius: 1rem;
+            background: #555;
+            text-indent: -9999px;
+            transition: background-color 0.2s ease;
         }
 
         #showTitleToggle[aria-pressed="true"] {
-            color: var(--accent);
+            background: var(--accent);
+        }
+
+        #showTitleToggle::after {
+            content: "";
+            position: absolute;
+            top: 0.2rem;
+            left: 0.2rem;
+            width: 1.35rem;
+            height: 1.35rem;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        #showTitleToggle[aria-pressed="true"]::after {
+            transform: translateX(1.5rem);
         }
 
         .marker-picker {
@@ -649,7 +677,7 @@
         <section class="fields">
             <label>Subject: <input id="subject" value="Diary" placeholder="Subject..."></label>
             <label>Title: <input id="title" placeholder="Title..."></label>
-            <button type="button" id="showTitleToggle" aria-pressed="true">Show title: Yes</button>
+            <label>Show title: <button type="button" id="showTitleToggle" aria-label="Show title" aria-pressed="true"></button></label>
         </section>
 
         <div class="work-area">
@@ -733,7 +761,7 @@
         <div id="status"></div>
     </main>
 
-    <section id="exportOutput" class="">
+    <section id="exportOutput" aria-label="Exported briefing code" class="">
         <div class="export-fields">
             <div class="export-field">
                 <label for="exportText">SQF</label>
@@ -750,10 +778,8 @@
                 </div>
             </div>
         </div>
-        <div>
-            <div class="dialog-actions">
-                <button type="button" id="closeExport">CLOSE</button>
-            </div>
+        <div class="dialog-actions">
+            <button type="button" id="closeExport">CLOSE</button>
         </div>
     </section>
 
@@ -984,7 +1010,6 @@
         showTitleToggle.addEventListener("click", () => {
             showTitle = !showTitle;
             showTitleToggle.setAttribute("aria-pressed", showTitle);
-            showTitleToggle.textContent = `Show title: ${showTitle ? "Yes" : "No"}`;
         });
         expressionClose.addEventListener("click", () => {
             activeExpressionField = expressionClose;
@@ -1136,8 +1161,7 @@
             const briefingSubject = escapeSqfString(subject.value);
             const briefingTitle = escapeSqfString(title.value);
             const briefingText = escapeSqfString(editor.value);
-            const briefingShowTitle = showTitle;
-            let code = `player createDiaryRecord ["${briefingSubject}", ["${briefingTitle}", "${briefingText}"], taskNull, "", ${briefingShowTitle}];`;
+            let code = `player createDiaryRecord ["${briefingSubject}", ["${briefingTitle}", "${briefingText}"], taskNull, "", ${showTitle}];`;
 
             if (subject.value !== "Diary") {
                 code = `player createDiarySubject ["${briefingSubject}", "${briefingSubject}"];\n${code}`;
@@ -1216,7 +1240,6 @@
             subject.value = template.subject;
             showTitle = template.showTitle;
             showTitleToggle.setAttribute("aria-pressed", showTitle);
-            showTitleToggle.textContent = `Show title: ${showTitle ? "Yes" : "No"}`;
             editor.value = template.text;
             updateEditor();
             status.textContent = `Template applied: ${template.title}`;
