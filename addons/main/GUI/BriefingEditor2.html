@@ -812,6 +812,7 @@
         </div>
     </section>
 
+    <script src="JSLibrary.js"></script>
     <script>
         const editor = document.getElementById("editor");
         const highlight = document.getElementById("highlight");
@@ -842,35 +843,6 @@
         let scenarioMarkers = [];
         let templates = [];
         let selectedTemplateIndex = -1;
-        let keywords = new Set();
-        let functionPrefixes = /$^/i;
-        let preprocessorCommands = new Set();
-        let operators = new Set();
-        let commands = new Set();
-
-        function setSyntaxData(data) {
-            if (typeof data === "string") {
-                data = JSON.parse(data);
-            }
-
-            keywords = new Set(data.keywords);
-            functionPrefixes = new RegExp("^(?:" + data.functionPrefixes.join("|") + ")_fnc_", "i");
-            preprocessorCommands = new Set(data.preprocessorCommands);
-            operators = new Set(data.operators);
-            commands = new Set(data.commands);
-            const style = document.documentElement.style;
-            style.setProperty("--sqf-comment", data.colors.colorComments);
-            style.setProperty("--sqf-string", data.colors.colorStrings);
-            style.setProperty("--sqf-variable", data.colors.colorVariables);
-            style.setProperty("--sqf-number", data.colors.colorNumbers);
-            style.setProperty("--sqf-keyword", data.colors.colorKeywords);
-            style.setProperty("--sqf-command", data.colors.colorCommands);
-            style.setProperty("--sqf-function", data.colors.colorFunctions);
-            style.setProperty("--sqf-operator", data.colors.colorOperators);
-            style.setProperty("--sqf-preprocessor", data.colors.colorPreprocessor);
-            style.setProperty("--sqf-selection", data.colors.colorSelection);
-        }
-
         window.setStructuredTextSyntaxData = (data) => {
             data = JSON.parse(data);
 
@@ -892,12 +864,6 @@
                 binary += String.fromCharCode(byte);
             });
             return btoa(binary);
-        };
-
-        const decodeBase64 = (value) => {
-            const binary = atob(value);
-            const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-            return new TextDecoder().decode(bytes);
         };
 
         window.setStoredTemplates = (storedTemplates) => {
@@ -922,11 +888,6 @@
             A3API.SendAlert(`ENH_TEMPLATE_SAVE:${payload}`);
         };
 
-        const escapeHtml = (value) => value
-            .replaceAll("&", "&amp;")
-            .replaceAll("<", "&lt;")
-            .replaceAll(">", "&gt;");
-
         const highlightStructuredText = (value) => {
             const tokenPattern = /<\/?[a-z][^>]*>|&(?:#\d+|#x[\da-f]+|[a-z][\da-z]+);/gi;
             let result = "";
@@ -940,45 +901,6 @@
                     ? "syntax-entity"
                     : `syntax-${tagName || "tag"}`;
                 result += `<span class="${className}">${escapeHtml(match[0])}</span>`;
-                offset = match.index + match[0].length;
-            }
-
-            return result + escapeHtml(value.slice(offset)) + "\n";
-        };
-
-        const highlightSqf = (value) => {
-            const tokenPattern = /(\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[A-Za-z_][A-Za-z0-9_]*|__[A-Za-z][A-Za-z0-9_]*|\b_[A-Za-z0-9_]+\b|\b\d+(?:\.\d+)?\b|>>|>=|<=|==|!=|&&|\|\||[!#%*+\-/:=<>^]|\b[A-Za-z][A-Za-z0-9_]*\b)/g;
-            let result = "";
-            let offset = 0;
-
-            for (const match of value.matchAll(tokenPattern)) {
-                result += escapeHtml(value.slice(offset, match.index));
-                const token = match[0];
-                let className = "";
-
-                if (token.startsWith("//") || token.startsWith("/*")) {
-                    className = "comment";
-                } else if (token.startsWith("\"") || token.startsWith("'")) {
-                    className = "string";
-                } else if (token.startsWith("_")) {
-                    className = "variable";
-                } else if (/^\d/.test(token)) {
-                    className = "number";
-                } else if (keywords.has(token)) {
-                    className = "keyword";
-                } else if (preprocessorCommands.has(token)) {
-                    className = "preprocessor";
-                } else if (operators.has(token) || operators.has(token.toLowerCase())) {
-                    className = "operator";
-                } else if (functionPrefixes.test(token)) {
-                    className = "function";
-                } else if (commands.has(token.toLowerCase())) {
-                    className = "command";
-                }
-
-                result += className
-                    ? `<span class="${className}">${escapeHtml(token)}</span>`
-                    : escapeHtml(token);
                 offset = match.index + match[0].length;
             }
 
