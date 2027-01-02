@@ -21,23 +21,36 @@ uiNamespace setVariable ["ENH_Display_FunctionsViewer", _display];
 ENH_FunctionsData = call ENH_fnc_functionsViewer_getFunctionsData;
 
 CTRL(IDC_FUNCTIONSVIEWER_LIST) ctrlAddEventHandler ["TreeSelChanged", ENH_fnc_functionsViewer_onTreeSelChanged];
+CTRL(IDC_FUNCTIONSVIEWER_CODE) ctrlAddEventHandler ["PageLoaded",
+{
+    params ["_ctrlCode"];
+
+    _ctrlCode ctrlWebBrowserAction
+    [
+        "ExecJS",
+        format
+        [
+            "setFontSize(%1)",
+            profileNamespace getVariable ["ENH_FunctionsViewer_FontSize", 18]
+        ]
+    ];
+
+    [
+        uiNamespace getVariable ["ENH_FunctionsViewer_SourceText", ""]
+    ] call ENH_fnc_functionsViewer_setCode;
+}];
 
 _display displayAddEventHandler ["KeyDown", // Focus Search
 {
     params ["_display", "_key", "_shift", "_ctrl"];
-    if (_key isEqualTo 33 && _ctrl && !_shift) then
+    if (_key isEqualTo DIK_F && _ctrl && !_shift) then
     {
         ctrlSetFocus CTRL(IDC_FUNCTIONSVIEWER_SEARCH);
-    }
-}];
-
-_display displayAddEventHandler ["KeyDown", // Focus Search Key
-{
-    params ["_display", "_key", "_shift", "_ctrl"];
-    if (_key isEqualTo 33 && _ctrl && _shift) then
+    };
+    if (_key isEqualTo DIK_F && _ctrl && _shift) then
     {
         ctrlSetFocus CTRL(IDC_FUNCTIONSVIEWER_SEARCHCODE);
-    }
+    };
 }];
 
 call ENH_fnc_functionsViewer_fillCtrlTV;

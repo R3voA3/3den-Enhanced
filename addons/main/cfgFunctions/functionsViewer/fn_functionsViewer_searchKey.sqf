@@ -21,7 +21,7 @@ params ["_ctrlSearchCode"];
 private _display = ctrlParent _ctrlSearchCode;
 
 private _key = toLower ctrlText CTRL(IDC_FUNCTIONSVIEWER_SEARCHCODE);
-private _text = toLower ctrlText CTRL(IDC_FUNCTIONSVIEWER_CODE);
+private _text = toLower (uiNamespace getVariable ["ENH_FunctionsViewer_SourceText", ""]);
 
 private _fnc_findStringsInString =
 {

@@ -1,5 +1,7 @@
 #define SIDEBAR_W 70 * GRID_W
 
+class RscWebBrowser;
+
 class ENH_FunctionsViewer
 {
     idd = IDD_FUNCTIONSVIEWER;
@@ -60,12 +62,12 @@ class ENH_FunctionsViewer
                 class FolderFilter
                 {
                     text = "Filter";
-                    items[] = {"ConfigFile", "MissionConfigFile", "CampaignConfigFile", "OtherFiles", "Separator", "Full", "Categories", "Functions", "PublicOnly", "Separator", "LoadFile", "PreprocessFile", "PreprocessFileLineNumbers"};
+                    items[] = {"ConfigFile", "MissionConfigFile", "CampaignConfigFile", "OtherFiles", "Separator", "Full", "Categories", "Functions", "Separator", "LoadFile", "PreprocessFile", "PreprocessFileLineNumbers"};
                 };
                 class FolderEdit
                 {
                     text = "Edit";
-                    items[] = {"ToggleSidebar", "CollapseAll", "ExpandAll", "Separator", "RecompileSelected", "RecompileAll", "Separator", "Copy", "Separator", "LegacyFunctionsViewer"};
+                    items[] = {"ToggleSidebar", "CollapseAll", "ExpandAll", "Separator", "ZoomIn", "ZoomOut", "Separator", "RecompileSelected", "RecompileAll", "Separator", "Copy", "Separator", "LegacyFunctionsViewer"};
                 };
                 class FolderHelp
                 {
@@ -93,6 +95,18 @@ class ENH_FunctionsViewer
                     shortcuts[] = {INPUT_ALT_OFFSET + DIK_DOWN};
                     action = QUOTE(tvExpandAll (ctrlParent (_this # 0) displayCtrl IDC_RSCDISPLAYFUNCTIONSVIEWER_FUNCTIONS));
                     picture = "\a3\3den\data\displays\display3den\tree_collapse_ca.paa";
+                };
+                class ZoomIn
+                {
+                    text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_ZOOMIN";
+                    shortcuts[] = {INPUT_CTRL_OFFSET + DIK_ADD};
+                    action = "[2] call ENH_fnc_functionsViewer_zoom";
+                };
+                class ZoomOut
+                {
+                    text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_ZOOMOUT";
+                    shortcuts[] = {INPUT_CTRL_OFFSET + DIK_SUBTRACT};
+                    action = "[-2] call ENH_fnc_functionsViewer_zoom";
                 };
                 class RecompileSelected
                 {
@@ -163,11 +177,6 @@ class ENH_FunctionsViewer
                     text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_FUNCTIONS";
                     action = "profileNamespace setVariable ['ENH_FunctionsViewer_ModeIndex', 2]; call ENH_fnc_functionsViewer_fillCtrlTV";
                     shortcuts[] = {INPUT_ALT_OFFSET + DIK_3};
-                };
-                class PublicOnly
-                {
-                    text = "$STR_ENH_MAIN_FUNCTIONSVIEWER_PUBLICONLY";
-                    action = "profileNamespace setVariable ['ENH_FunctionsViewer_PublicOnly', !(profileNamespace getVariable ['ENH_FunctionsViewer_PublicOnly', false])]; call ENH_fnc_functionsViewer_fillCtrlTV";
                 };
                 // Loading Method
                 class LoadFile
@@ -262,18 +271,10 @@ class ENH_FunctionsViewer
             h = QUOTE(CTRL_DEFAULT_H);
             onKeyUp = "call ENH_fnc_functionsViewer_searchKey";
         };
-        class SearchText: ctrlStatic
-        {
-            idc = IDC_FUNCTIONSVIEWER_SEARCHTEXT;
-            x = QUOTE(safeZoneX + 113 * GRID_W);
-            y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
-            w = QUOTE(30 * GRID_W);
-            h = QUOTE(CTRL_DEFAULT_H);
-        };
         class SearchButtonUp: ctrlButtonPictureKeepAspect
         {
             text = "\a3\ui_f\data\gui\rsc\rscdisplaymultiplayer\arrow_up_ca.paa";
-            x = QUOTE(safeZoneX + 135 * GRID_W);
+            x = QUOTE(safeZoneX + 113 * GRID_W);
             y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
             w = QUOTE(5 * GRID_W);
             h = QUOTE(CTRL_DEFAULT_H);
@@ -282,42 +283,29 @@ class ENH_FunctionsViewer
         class SearchButtonDown: SearchButtonUp
         {
             text = "\a3\ui_f\data\gui\rsc\rscdisplaymultiplayer\arrow_down_ca.paa";
-            x = QUOTE(safeZoneX + 129 * GRID_W);
+            x = QUOTE(safeZoneX + (113 + 6) * GRID_W);
             onButtonClick = "[_this # 0, 1] call ENH_fnc_functionsViewer_incrementKey";
         };
-        class Preview: ctrlControlsGroup
+        class SearchText: ctrlStatic
         {
-            idc = IDC_FUNCTIONSVIEWER_GROUP;
+            idc = IDC_FUNCTIONSVIEWER_SEARCHTEXT;
+            x = QUOTE(safeZoneX + (113 + 6 + 5) * GRID_W);
+            y = QUOTE(safeZoneY + safeZoneH - 6 * GRID_H);
+            w = QUOTE(30 * GRID_W);
+            h = QUOTE(CTRL_DEFAULT_H);
+        };
+        class Code: RscWebBrowser
+        {
+            idc = IDC_FUNCTIONSVIEWER_CODE;
+            type = 106;
+            style = 0;
             x = QUOTE(safeZoneX + 72 * GRID_W);
             y = QUOTE(safeZoneY + 3 * CTRL_DEFAULT_H + 2 * GRID_H);
             w = QUOTE(safeZoneW - 73 * GRID_W);
             h = QUOTE(safeZoneH - 4 * CTRL_DEFAULT_H - 4 * GRID_H);
-            class Controls
-            {
-                class Lines: ctrlStructuredText
-                {
-                    idc = IDC_FUNCTIONSVIEWER_LINES;
-                    canModify = 0;
-                    x = QUOTE(0);
-                    y = QUOTE(0);
-                    w = QUOTE(0.070);
-                    h = QUOTE(2);
-                    font = "EtelkaMonospacePro";
-                    shadow = 0;
-                    colorBackground[] = {COLOR_OVERLAY_RGBA};
-                };
-                class Code: ctrlEditMulti
-                {
-                    idc = IDC_FUNCTIONSVIEWER_CODE;
-                    canModify = 0;
-                    x = QUOTE(0.075);
-                    w = QUOTE(4);
-                    h = QUOTE(2);
-                    font = "EtelkaMonospacePro";
-                    shadow = 0;
-                    style = ST_NO_RECT + ST_MULTI;
-                };
-            };
+            allowExternalURL = 0;
+            url = "file://x/enh/addons/main/GUI/functionsViewer.html";
+            colorBackground[] = {COLOR_BACKGROUND_RGBA};
         };
         class Close: ctrlButtonClose
         {
